@@ -16,6 +16,8 @@
     "@capacitor/android": "8",
     "@capacitor/cli": "8",
     "@capacitor/core": "8",
+    "@capacitor/filesystem": "8",
+    "@capacitor/share": "8",
     "@firebase/eslint-plugin-security-rules": "^0.0.2",
     "@fontsource/jetbrains-mono": "^5.3.1",
     "@fontsource/plus-jakarta-sans": "^5.3.1",
