@@ -5,13 +5,26 @@ import {
   ENZYME_MATRIX,
   PRESET_RECIPES,
   SPECIES_OPTIONS,
-  formatMoney,
   isIngredientRelevantForSpecies,
 } from '../data';
+import {
+  CURRENCY_LIST,
+  NUTRITION_STANDARDS,
+  formatEnergy,
+  formatMoneyIntl,
+  type AppPreferences,
+} from '../domain/preferences';
+import { t } from '../i18n';
 import { calculateEconomics } from '../core/analytics';
 import { getCategoriesForSpecies, getPhasesForCategory } from '../core/requirements';
-import { buildFormulaCSV, buildFormulaJSON, downloadTextFile, exportFormulaPDF } from '../io/exporters';
+import {
+  exportFormulaCSVAsync,
+  exportFormulaJSONAsync,
+  exportFormulaPDFAsync,
+} from '../io/exporters';
+import type { ExportOutcome } from '../io/native-export';
 import type {
+  Currency,
   EnzymeType,
   FixedValueItem,
   FormulationConfig,
@@ -21,8 +34,10 @@ import type {
 } from '../domain/types';
 import { CostBreakdownChart, NutrientBalanceChart } from './Charts';
 import BatchOrderPanel from './BatchOrderPanel';
+import EngineModeSelector from './EngineModeSelector';
 import FieldToolsPanel from './FieldToolsPanel';
 import Lab3DPanel from './Lab3DPanel';
+import ParetoFrontierChart from './ParetoFrontierChart';
 import RationStudio3D, { type StudioViewMode } from './RationStudio3D';
 import SensitivityPanel from './SensitivityPanel';
 
@@ -31,11 +46,14 @@ interface FormulateViewProps {
   result: FormulationResult;
   catalog: Ingredient[];
   stockTons?: Record<string, number>;
+  prefs: AppPreferences;
+  onChangePrefs: (next: AppPreferences) => void;
   onChangeConfig: (next: FormulationConfig) => void;
   onChangeSpecies: (species: Species) => void;
   onPriceChange: (id: string, pricePYG: number) => void;
   onFormulateNow: () => void;
   onSaveScenario: (nombre: string) => void;
+  onExportOutcome: (outcome: ExportOutcome) => void;
   onEditIngredient: (id: string) => void;
 }
 
@@ -44,14 +62,17 @@ export default function FormulateView({
   result,
   catalog,
   stockTons = {},
+  prefs,
+  onChangePrefs,
   onChangeConfig,
   onChangeSpecies,
   onPriceChange,
   onFormulateNow,
   onSaveScenario,
+  onExportOutcome,
   onEditIngredient,
 }: FormulateViewProps) {
-  const [rightTab, setRightTab] = useState<'formula' | 'nutrientes' | 'sensibilidad' | 'batida' | 'lab3d' | 'campo' | 'economia'>('formula');
+  const [rightTab, setRightTab] = useState<'formula' | 'nutrientes' | 'pareto' | 'sensibilidad' | 'batida' | 'lab3d' | 'campo' | 'economia'>('formula');
   const [addIngQuery, setAddIngQuery] = useState('');
   const [showAddIng, setShowAddIng] = useState(false);
   const [showSaveBox, setShowSaveBox] = useState(false);
@@ -59,6 +80,7 @@ export default function FormulateView({
   const [studioMode, setStudioMode] = useState<StudioViewMode>('mezcla');
   const [selected3dId, setSelected3dId] = useState<string | null>(null);
   const [feedback, setFeedback] = useState<string | null>(null);
+  const [exportBusy, setExportBusy] = useState<'csv' | 'pdf' | 'json' | null>(null);
 
   // Economics state
   const [econIntake, setEconIntake] = useState(config.species === 'vacunos' ? 10 : config.species === 'cerdos' ? 2.4 : 0.12);
@@ -66,6 +88,17 @@ export default function FormulateView({
   const [econSale, setEconSale] = useState(config.species === 'vacunos' ? 18500 : config.species === 'cerdos' ? 13500 : 12800);
   const [econHead, setEconHead] = useState(config.species === 'aves' ? 5000 : 100);
   const [econDays, setEconDays] = useState(config.species === 'aves' ? 42 : config.species === 'cerdos' ? 90 : 120);
+
+  const lang = prefs.language;
+  const en = lang === 'en';
+  const cur = prefs.currency;
+  const activeStandard = useMemo(
+    () => NUTRITION_STANDARDS.find((s) => s.id === prefs.standard) ?? NUTRITION_STANDARDS[0],
+    [prefs.standard]
+  );
+
+  const speciesLabel = (sp: Species) =>
+    sp === 'aves' ? t(lang, 'speciesAves') : sp === 'cerdos' ? t(lang, 'speciesCerdos') : t(lang, 'speciesVacunos');
 
   const categories = useMemo(() => getCategoriesForSpecies(config.species), [config.species]);
   const phases = useMemo(() => getPhasesForCategory(config.species, config.category), [config.species, config.category]);
@@ -106,14 +139,14 @@ export default function FormulateView({
 
   const flash = (msg: string) => {
     setFeedback(msg);
-    window.setTimeout(() => setFeedback(null), 2600);
+    window.setTimeout(() => setFeedback(null), 2800);
   };
 
   const handleAddFixed = (type: FixedValueItem['type']) => {
     const id = `fv_${Date.now()}`;
     const item: FixedValueItem =
       type === 'fitasa'
-        ? { id, name: 'Fitasa 500 FTU/kg', type: 'fitasa', pct: 0.01, price: 45000, fitasaFtu: 500 }
+        ? { id, name: 'Phytase 500 FTU/kg', type: 'fitasa', pct: 0.01, price: 45000, fitasaFtu: 500 }
         : type === 'enzima'
         ? {
             id,
@@ -124,7 +157,7 @@ export default function FormulateView({
             enzima: 'xilanasa',
             matrix: { ...(config.species === 'cerdos' ? ENZYME_MATRIX.xilanasa.cerdos : ENZYME_MATRIX.xilanasa.aves) },
           }
-        : { id, name: 'Premix vitamínico-mineral', type: 'premix', pct: 0.4, price: 18500 };
+        : { id, name: en ? 'Vitamin-mineral premix' : 'Premix vitamínico-mineral', type: 'premix', pct: 0.4, price: 18500 };
     onChangeConfig({ ...config, fixedValues: [...config.fixedValues, item] });
   };
 
@@ -146,18 +179,50 @@ export default function FormulateView({
     onChangeConfig({ ...config, activeIngredientIds: next });
   };
 
+  const handleExport = async (kind: 'csv' | 'pdf' | 'json') => {
+    setExportBusy(kind);
+    try {
+      const title = `${speciesLabel(config.species)} · ${config.phase}`;
+      if (kind === 'csv') {
+        const outcome = await exportFormulaCSVAsync(result, config, prefs);
+        onExportOutcome(outcome);
+        flash(t(lang, 'exportCsvOk'));
+      } else if (kind === 'pdf') {
+        const outcome = await exportFormulaPDFAsync(result, config, title, prefs);
+        onExportOutcome(outcome);
+        flash(t(lang, 'exportPdfOk'));
+      } else {
+        const outcome = await exportFormulaJSONAsync(result, config, prefs);
+        onExportOutcome(outcome);
+        flash(t(lang, 'exportJsonOk'));
+      }
+    } catch (err) {
+      flash(err instanceof Error ? err.message : 'Export error');
+    } finally {
+      setExportBusy(null);
+    }
+  };
+
   const labelCls = 'text-xs font-medium text-[var(--color-ink-muted)] block mb-1';
   const inputCls =
     'w-full h-10 px-3 rounded-lg bg-[var(--color-surface)] border border-[var(--color-hairline)] text-sm text-[var(--color-ink)] focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)]/25 focus:border-[var(--color-accent)]';
 
-  const cur = config.currency;
-  const ex = config.exchangeRate;
+  const modeLabels: Record<StudioViewMode, string> = {
+    silos: t(lang, 'studioModeSilos'),
+    mezcla: t(lang, 'studioModeMezcla'),
+    despiece: t(lang, 'studioModeDespiece'),
+    batida: t(lang, 'studioModeBatida'),
+  };
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-28 md:pb-12">
-      {/* Species segmented switcher + currency */}
+      {/* Species segmented switcher + international currency selector */}
       <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-[var(--color-hairline)]">
-        <div className="flex items-center gap-1 p-1 rounded-xl bg-[var(--color-surface-muted)]" role="tablist" aria-label="Especie">
+        <div
+          className="flex items-center gap-1 p-1 rounded-xl bg-[var(--color-surface-muted)] border border-[var(--color-hairline)]"
+          role="tablist"
+          aria-label="Species"
+        >
           {SPECIES_OPTIONS.map((sp) => (
             <button
               key={sp.id}
@@ -167,49 +232,57 @@ export default function FormulateView({
               onClick={() => onChangeSpecies(sp.id)}
               className={`min-h-[40px] px-4 text-sm font-medium rounded-lg whitespace-nowrap shrink-0 transition-colors ${
                 config.species === sp.id
-                  ? 'bg-[var(--color-surface)] text-[var(--color-ink)] shadow-xs'
+                  ? 'bg-[var(--color-surface)] text-[var(--color-ink)]'
                   : 'text-[var(--color-ink-muted)] hover:text-[var(--color-ink)]'
               }`}
             >
-              {sp.label}
+              {speciesLabel(sp.id)}
             </button>
           ))}
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <div className="flex items-center gap-1 p-1 rounded-lg bg-[var(--color-surface-muted)]">
-            {(['PYG', 'USD'] as const).map((c) => (
-              <button
-                key={c}
-                type="button"
-                onClick={() => onChangeConfig({ ...config, currency: c })}
-                className={`min-h-[34px] px-3 text-xs font-medium rounded-md whitespace-nowrap ${
-                  config.currency === c ? 'bg-[var(--color-surface)] text-[var(--color-ink)]' : 'text-[var(--color-ink-muted)]'
-                }`}
-              >
-                {c === 'PYG' ? 'Gs (PYG)' : 'USD'}
-              </button>
-            ))}
+          <div className="flex items-center gap-1.5">
+            <select
+              aria-label="Currency"
+              value={prefs.currency}
+              onChange={(e) =>
+                onChangePrefs({
+                  ...prefs,
+                  currency: e.target.value as Currency,
+                })
+              }
+              className="h-[40px] px-3 rounded-lg border border-[var(--color-hairline)] bg-[var(--color-surface)] text-xs font-mono font-medium text-[var(--color-ink)]"
+            >
+              {CURRENCY_LIST.map((c) => (
+                <option key={c} value={c}>
+                  {c}
+                </option>
+              ))}
+            </select>
+            <span className="hidden xl:inline text-xs font-mono text-[var(--color-brass)] px-1 whitespace-nowrap">
+              {activeStandard.shortLabel}
+            </span>
           </div>
 
           <button
             type="button"
             onClick={() => {
-              setScenarioName(`${SPECIES_OPTIONS.find((s) => s.id === config.species)?.label} · ${config.phase}`);
+              setScenarioName(`${speciesLabel(config.species)} · ${config.phase}`);
               setShowSaveBox(true);
             }}
             className="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 rounded-lg border border-[var(--color-hairline)] bg-[var(--color-surface)] text-sm font-medium text-[var(--color-ink)] hover:bg-[var(--color-surface-muted)] whitespace-nowrap"
           >
             <Save className="w-4 h-4" />
-            Guardar
+            {t(lang, 'btnSave')}
           </button>
 
           <button
             type="button"
             onClick={onFormulateNow}
-            className="inline-flex items-center gap-1.5 min-h-[40px] px-5 rounded-lg bg-[var(--color-accent)] text-sm font-medium text-white hover:bg-[var(--color-accent-hover)] whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 min-h-[40px] px-5 rounded-lg bg-[var(--color-accent)] text-sm font-semibold text-white dark:text-[#04140e] hover:bg-[var(--color-accent-hover)] whitespace-nowrap transition-colors"
           >
-            Formular ración
+            {t(lang, 'btnFormulateNow')}
           </button>
         </div>
       </div>
@@ -221,7 +294,7 @@ export default function FormulateView({
             if (!scenarioName.trim()) return;
             onSaveScenario(scenarioName.trim());
             setShowSaveBox(false);
-            flash(`Escenario "${scenarioName.trim()}" guardado`);
+            flash(`${t(lang, 'scenarioSaved')}: "${scenarioName.trim()}"`);
           }}
           className="mt-4 flex flex-wrap items-center gap-2 p-3 rounded-xl bg-[var(--color-surface)] border border-[var(--color-hairline)]"
         >
@@ -229,46 +302,55 @@ export default function FormulateView({
             type="text"
             value={scenarioName}
             onChange={(e) => setScenarioName(e.target.value)}
-            placeholder="Nombre del escenario"
-            className="flex-1 min-w-[200px] h-10 px-3 rounded-lg border border-[var(--color-hairline)] text-sm focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)]/25"
+            placeholder={t(lang, 'scenarioNamePlaceholder')}
+            className="flex-1 min-w-[200px] h-10 px-3 rounded-lg border border-[var(--color-hairline)] bg-[var(--color-canvas)] text-sm text-[var(--color-ink)] focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)]/25"
             autoFocus
           />
           <button
             type="submit"
-            className="min-h-[40px] px-4 rounded-lg bg-[var(--color-accent)] text-white text-sm font-medium"
+            className="min-h-[40px] px-4 rounded-lg bg-[var(--color-accent)] text-white dark:text-[#04140e] text-sm font-semibold"
           >
-            Confirmar guardado
+            {t(lang, 'btnConfirmSave')}
           </button>
           <button
             type="button"
             onClick={() => setShowSaveBox(false)}
             className="min-h-[40px] px-3 rounded-lg text-sm text-[var(--color-ink-muted)] hover:bg-[var(--color-surface-muted)]"
           >
-            Cancelar
+            {t(lang, 'btnCancel')}
           </button>
         </form>
       )}
 
       {feedback && (
-        <div role="status" className="mt-4 px-4 py-2.5 rounded-lg bg-[var(--color-ink)] text-white text-sm">
+        <div
+          role="status"
+          className="mt-4 px-4 py-2.5 rounded-lg bg-[var(--color-ink)] text-[var(--color-canvas)] text-sm font-medium"
+        >
           {feedback}
         </div>
       )}
 
       {/* Main 2-column workspace */}
       <div className="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        {/* LEFT: Formulation Parameters & Ingredients */}
+        {/* LEFT: Mathematical Engine Mode + Formulation Parameters & Ingredients */}
         <section className="lg:col-span-5 space-y-6">
-          {/* Category / Phase / Biometrics */}
+          <EngineModeSelector
+            config={config}
+            meta={result.optimizationMeta}
+            prefs={prefs}
+            onChangeConfig={onChangeConfig}
+          />
+
           <div className="space-y-4">
             <h2 className="text-base font-semibold text-[var(--color-ink)] flex items-center gap-2">
-              <SlidersHorizontal className="w-4 h-4 text-[var(--color-ink-muted)]" />
-              Parámetros nutricionales
+              <SlidersHorizontal className="w-4 h-4 text-[var(--color-accent)]" />
+              {t(lang, 'nutritionalParams')}
             </h2>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <label className="block">
-                <span className={labelCls}>Categoría</span>
+                <span className={labelCls}>{t(lang, 'category')}</span>
                 <select
                   value={config.category}
                   onChange={(e) => {
@@ -287,7 +369,7 @@ export default function FormulateView({
               </label>
 
               <label className="block">
-                <span className={labelCls}>Fase</span>
+                <span className={labelCls}>{t(lang, 'phase')}</span>
                 <select
                   value={config.phase}
                   onChange={(e) => onChangeConfig({ ...config, phase: e.target.value })}
@@ -303,29 +385,29 @@ export default function FormulateView({
 
               {config.species === 'aves' && config.category === 'broilers' && (
                 <label className="block">
-                  <span className={labelCls}>Sexo</span>
+                  <span className={labelCls}>{t(lang, 'sex')}</span>
                   <select
                     value={config.sex}
                     onChange={(e) => onChangeConfig({ ...config, sex: e.target.value })}
                     className={inputCls}
                   >
-                    <option value="Mixto">Mixto</option>
-                    <option value="Macho">Macho</option>
-                    <option value="Hembra">Hembra</option>
+                    <option value="Mixto">{t(lang, 'sexMixed')}</option>
+                    <option value="Macho">{t(lang, 'sexMale')}</option>
+                    <option value="Hembra">{t(lang, 'sexFemale')}</option>
                   </select>
                 </label>
               )}
 
               {config.species !== 'vacunos' && (
                 <label className="block">
-                  <span className={labelCls}>Desempeño</span>
+                  <span className={labelCls}>{t(lang, 'performance')}</span>
                   <select
                     value={config.performance}
                     onChange={(e) => onChangeConfig({ ...config, performance: e.target.value })}
                     className={inputCls}
                   >
-                    <option value="superior">Superior</option>
-                    <option value="medio">Medio</option>
+                    <option value="superior">{t(lang, 'perfSuperior')}</option>
+                    <option value="medio">{t(lang, 'perfMedium')}</option>
                   </select>
                 </label>
               )}
@@ -333,10 +415,10 @@ export default function FormulateView({
               {config.species !== 'vacunos' && (
                 <>
                   <label className="block">
-                    <span className={labelCls}>Temp. ambiente (°C, opcional)</span>
+                    <span className={labelCls}>{t(lang, 'ambientTemp')} (°C)</span>
                     <input
                       type="number"
-                      placeholder="22 (neutro)"
+                      placeholder="22"
                       value={config.ambientTemp ?? ''}
                       onChange={(e) =>
                         onChangeConfig({
@@ -348,7 +430,7 @@ export default function FormulateView({
                     />
                   </label>
                   <label className="block">
-                    <span className={labelCls}>dEB objetivo (mEq/kg, opcional)</span>
+                    <span className={labelCls}>{t(lang, 'debTarget')}</span>
                     <input
                       type="number"
                       placeholder="220 (±40)"
@@ -368,7 +450,7 @@ export default function FormulateView({
               {config.species === 'vacunos' && (
                 <>
                   <label className="block">
-                    <span className={labelCls}>Peso vivo (kg)</span>
+                    <span className={labelCls}>{t(lang, 'liveWeight')} (kg)</span>
                     <input
                       type="number"
                       min={80}
@@ -380,7 +462,7 @@ export default function FormulateView({
                   </label>
                   {config.category === 'vacas_lactantes' ? (
                     <label className="block">
-                      <span className={labelCls}>Producción de leche (L/d)</span>
+                      <span className={labelCls}>{t(lang, 'milkProd')}</span>
                       <input
                         type="number"
                         min={5}
@@ -393,7 +475,7 @@ export default function FormulateView({
                     </label>
                   ) : (
                     <label className="block">
-                      <span className={labelCls}>GMD objetivo (kg/día)</span>
+                      <span className={labelCls}>{t(lang, 'adgTarget')} (kg/d)</span>
                       <input
                         type="number"
                         min={0.1}
@@ -409,7 +491,6 @@ export default function FormulateView({
               )}
             </div>
 
-            {/* Technical constraint switches */}
             <div className="flex flex-wrap gap-x-5 gap-y-2 pt-1 text-xs text-[var(--color-ink-muted)]">
               <label className="inline-flex items-center gap-2 cursor-pointer select-none">
                 <input
@@ -420,7 +501,7 @@ export default function FormulateView({
                   }
                   className="w-4 h-4 accent-[var(--color-accent)]"
                 />
-                Topes de recomendación (tablas)
+                {t(lang, 'enforceLimits')}
               </label>
 
               {config.species !== 'vacunos' && (
@@ -433,7 +514,7 @@ export default function FormulateView({
                     }
                     className="w-4 h-4 accent-[var(--color-accent)]"
                   />
-                  Proteína ideal (AA/Lys)
+                  {t(lang, 'idealProtein')}
                 </label>
               )}
             </div>
@@ -462,19 +543,19 @@ export default function FormulateView({
             </div>
           </div>
 
-          {/* Active ingredients + inline price edit */}
+          {/* Active ingredients */}
           <div className="pt-5 border-t border-[var(--color-hairline)] space-y-3">
             <div className="flex items-center justify-between gap-2">
               <h2 className="text-base font-semibold text-[var(--color-ink)]">
-                Ingredientes activos ({config.activeIngredientIds.length})
+                {t(lang, 'activeIngredients')} ({config.activeIngredientIds.length})
               </h2>
               <button
                 type="button"
                 onClick={() => setShowAddIng((v) => !v)}
-                className="inline-flex items-center gap-1 min-h-[36px] px-3 rounded-lg text-xs font-medium bg-[var(--color-surface-muted)] text-[var(--color-ink)] hover:bg-[var(--color-hairline)]"
+                className="inline-flex items-center gap-1 min-h-[36px] px-3 rounded-lg text-xs font-medium bg-[var(--color-surface-muted)] border border-[var(--color-hairline)] text-[var(--color-ink)] hover:border-[var(--color-accent)]"
               >
                 <Plus className="w-3.5 h-3.5" />
-                Agregar
+                {t(lang, 'btnAdd')}
               </button>
             </div>
 
@@ -484,7 +565,7 @@ export default function FormulateView({
                   type="search"
                   value={addIngQuery}
                   onChange={(e) => setAddIngQuery(e.target.value)}
-                  placeholder="Buscar ingrediente para sumar..."
+                  placeholder={t(lang, 'searchIngPlaceholder')}
                   className={inputCls}
                 />
                 <div className="max-h-48 overflow-y-auto divide-y divide-[var(--color-hairline)]">
@@ -499,13 +580,13 @@ export default function FormulateView({
                       className="w-full flex items-center justify-between gap-2 py-2 px-1 text-left text-sm hover:bg-[var(--color-surface-muted)] rounded"
                     >
                       <span className="truncate text-[var(--color-ink)]">{ing.name}</span>
-                      <span className="text-xs font-mono tabular-nums text-[var(--color-ink-muted)] shrink-0">
-                        + Sumar
+                      <span className="text-xs font-mono tabular-nums text-[var(--color-accent)] shrink-0">
+                        {t(lang, 'addLabel')}
                       </span>
                     </button>
                   ))}
                   {availableToAdd.length === 0 && (
-                    <p className="text-xs text-[var(--color-ink-muted)] py-3">Sin coincidencias.</p>
+                    <p className="text-xs text-[var(--color-ink-muted)] py-3">{t(lang, 'noMatches')}</p>
                   )}
                 </div>
               </div>
@@ -527,7 +608,6 @@ export default function FormulateView({
                       type="button"
                       onClick={() => onEditIngredient(id)}
                       className="flex-1 min-w-0 text-left text-sm text-[var(--color-ink)] hover:text-[var(--color-accent)] truncate"
-                      title="Editar nutrientes y precio"
                     >
                       {ing.name}
                     </button>
@@ -535,7 +615,7 @@ export default function FormulateView({
                       type="number"
                       min={0}
                       step={50}
-                      aria-label={`Precio de ${ing.name} en guaraníes por kg`}
+                      aria-label={`${t(lang, 'colPrice')} ${ing.name} PYG/kg`}
                       value={pricePYG}
                       onChange={(e) => onPriceChange(id, Math.max(0, Number(e.target.value) || 0))}
                       className="w-24 h-8 px-2 text-right rounded-md bg-[var(--color-surface)] border border-[var(--color-hairline)] font-mono text-xs tabular-nums text-[var(--color-ink)]"
@@ -543,8 +623,8 @@ export default function FormulateView({
                     <button
                       type="button"
                       onClick={() => toggleIngredient(id)}
-                      aria-label={`Quitar ${ing.name}`}
-                      className="min-h-[32px] min-w-[32px] flex items-center justify-center rounded-md text-[var(--color-ink-muted)] hover:text-[#b43c32] hover:bg-[var(--color-surface-muted)]"
+                      aria-label={`Remove ${ing.name}`}
+                      className="min-h-[32px] min-w-[32px] flex items-center justify-center rounded-md text-[var(--color-ink-muted)] hover:text-[var(--color-danger)] hover:bg-[var(--color-surface-muted)]"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                     </button>
@@ -558,34 +638,34 @@ export default function FormulateView({
           {config.species !== 'vacunos' && (
             <div className="pt-5 border-t border-[var(--color-hairline)] space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h2 className="text-base font-semibold text-[var(--color-ink)]">Valores fijos y enzimas</h2>
+                <h2 className="text-base font-semibold text-[var(--color-ink)]">{t(lang, 'fixedValues')}</h2>
                 <div className="flex gap-1.5">
                   <button
                     type="button"
                     onClick={() => handleAddFixed('premix')}
-                    className="text-xs px-2.5 py-1.5 rounded-lg bg-[var(--color-surface-muted)] hover:bg-[var(--color-hairline)] text-[var(--color-ink)]"
+                    className="text-xs px-2.5 py-1.5 rounded-lg bg-[var(--color-surface-muted)] border border-[var(--color-hairline)] hover:border-[var(--color-accent)] text-[var(--color-ink)]"
                   >
                     + Premix
                   </button>
                   <button
                     type="button"
                     onClick={() => handleAddFixed('fitasa')}
-                    className="text-xs px-2.5 py-1.5 rounded-lg bg-[var(--color-surface-muted)] hover:bg-[var(--color-hairline)] text-[var(--color-ink)]"
+                    className="text-xs px-2.5 py-1.5 rounded-lg bg-[var(--color-surface-muted)] border border-[var(--color-hairline)] hover:border-[var(--color-accent)] text-[var(--color-ink)]"
                   >
-                    + Fitasa
+                    + {en ? 'Phytase' : 'Fitasa'}
                   </button>
                   <button
                     type="button"
                     onClick={() => handleAddFixed('enzima')}
-                    className="text-xs px-2.5 py-1.5 rounded-lg bg-[var(--color-surface-muted)] hover:bg-[var(--color-hairline)] text-[var(--color-ink)]"
+                    className="text-xs px-2.5 py-1.5 rounded-lg bg-[var(--color-surface-muted)] border border-[var(--color-hairline)] hover:border-[var(--color-accent)] text-[var(--color-ink)]"
                   >
-                    + Enzima
+                    + {en ? 'Enzyme' : 'Enzima'}
                   </button>
                 </div>
               </div>
 
               {config.fixedValues.length === 0 ? (
-                <p className="text-xs text-[var(--color-ink-muted)]">Sin aditivos fijos configurados.</p>
+                <p className="text-xs text-[var(--color-ink-muted)]">{t(lang, 'noFixed')}</p>
               ) : (
                 <div className="space-y-2.5">
                   {config.fixedValues.map((fv, idx) => (
@@ -595,20 +675,20 @@ export default function FormulateView({
                           type="text"
                           value={fv.name}
                           onChange={(e) => updateFixed(idx, { name: e.target.value })}
-                          className="flex-1 h-8 px-2 text-sm rounded border border-[var(--color-hairline)] bg-[var(--color-canvas)]"
+                          className="flex-1 h-8 px-2 text-sm rounded border border-[var(--color-hairline)] bg-[var(--color-canvas)] text-[var(--color-ink)]"
                         />
                         <button
                           type="button"
                           onClick={() => removeFixed(idx)}
-                          aria-label={`Eliminar ${fv.name}`}
-                          className="min-h-[32px] min-w-[32px] flex items-center justify-center rounded text-[var(--color-ink-muted)] hover:text-[#b43c32]"
+                          aria-label={`Remove ${fv.name}`}
+                          className="min-h-[32px] min-w-[32px] flex items-center justify-center rounded text-[var(--color-ink-muted)] hover:text-[var(--color-danger)]"
                         >
                           <Trash2 className="w-4 h-4" />
                         </button>
                       </div>
                       <div className="grid grid-cols-3 gap-2">
                         <label className="block">
-                          <span className="text-[11px] text-[var(--color-ink-muted)]">% inclusión</span>
+                          <span className="text-[11px] text-[var(--color-ink-muted)]">{t(lang, 'inclusionPct')}</span>
                           <input
                             type="number"
                             step="0.01"
@@ -616,23 +696,25 @@ export default function FormulateView({
                             max={20}
                             value={fv.pct}
                             onChange={(e) => updateFixed(idx, { pct: parseFloat(e.target.value) || 0 })}
-                            className="w-full h-8 px-2 rounded border border-[var(--color-hairline)] font-mono text-xs tabular-nums"
+                            className="w-full h-8 px-2 rounded border border-[var(--color-hairline)] bg-[var(--color-canvas)] font-mono text-xs tabular-nums text-[var(--color-ink)]"
                           />
                         </label>
                         <label className="block">
-                          <span className="text-[11px] text-[var(--color-ink-muted)]">Precio ({cur}/kg)</span>
+                          <span className="text-[11px] text-[var(--color-ink-muted)]">
+                            {t(lang, 'pricePerKg')} (PYG/kg)
+                          </span>
                           <input
                             type="number"
                             step="any"
                             min={0}
                             value={fv.price}
                             onChange={(e) => updateFixed(idx, { price: parseFloat(e.target.value) || 0 })}
-                            className="w-full h-8 px-2 rounded border border-[var(--color-hairline)] font-mono text-xs tabular-nums"
+                            className="w-full h-8 px-2 rounded border border-[var(--color-hairline)] bg-[var(--color-canvas)] font-mono text-xs tabular-nums text-[var(--color-ink)]"
                           />
                         </label>
                         {fv.type === 'fitasa' ? (
                           <label className="block">
-                            <span className="text-[11px] text-[var(--color-ink-muted)]">Dosis FTU/kg</span>
+                            <span className="text-[11px] text-[var(--color-ink-muted)]">{t(lang, 'doseFtu')}</span>
                             <input
                               type="number"
                               step={100}
@@ -640,12 +722,12 @@ export default function FormulateView({
                               max={2000}
                               value={fv.fitasaFtu ?? 500}
                               onChange={(e) => updateFixed(idx, { fitasaFtu: parseFloat(e.target.value) || 0 })}
-                              className="w-full h-8 px-2 rounded border border-[var(--color-hairline)] font-mono text-xs tabular-nums"
+                              className="w-full h-8 px-2 rounded border border-[var(--color-hairline)] bg-[var(--color-canvas)] font-mono text-xs tabular-nums text-[var(--color-ink)]"
                             />
                           </label>
                         ) : fv.type === 'enzima' ? (
                           <label className="block">
-                            <span className="text-[11px] text-[var(--color-ink-muted)]">Tipo</span>
+                            <span className="text-[11px] text-[var(--color-ink-muted)]">{t(lang, 'typeLabel')}</span>
                             <select
                               value={fv.enzima ?? 'xilanasa'}
                               onChange={(e) => {
@@ -656,15 +738,17 @@ export default function FormulateView({
                                   matrix: { ...(config.species === 'cerdos' ? ENZYME_MATRIX[et].cerdos : ENZYME_MATRIX[et].aves) },
                                 });
                               }}
-                              className="w-full h-8 px-2 rounded border border-[var(--color-hairline)] text-xs"
+                              className="w-full h-8 px-2 rounded border border-[var(--color-hairline)] bg-[var(--color-canvas)] text-xs text-[var(--color-ink)]"
                             >
-                              <option value="xilanasa">Xilanasa</option>
-                              <option value="carbohidrasa">Carbohidrasa</option>
-                              <option value="proteasa">Proteasa</option>
+                              <option value="xilanasa">Xylanase</option>
+                              <option value="carbohidrasa">Carbohydrase</option>
+                              <option value="proteasa">Protease</option>
                             </select>
                           </label>
                         ) : (
-                          <div className="flex items-end pb-1 text-[11px] text-[var(--color-ink-muted)]">Fijo en mezcla</div>
+                          <div className="flex items-end pb-1 text-[11px] text-[var(--color-ink-muted)]">
+                            {t(lang, 'fixedInMix')}
+                          </div>
                         )}
                       </div>
                     </div>
@@ -680,53 +764,53 @@ export default function FormulateView({
           {/* KPI Row */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-5 pb-6 border-b border-[var(--color-hairline)]">
             <div className="min-w-0">
-              <p className="text-xs text-[var(--color-ink-muted)]">Costo ({result.basis})</p>
+              <p className="text-xs text-[var(--color-ink-muted)]">{t(lang, 'kpiCostKg')} ({result.basis})</p>
               <p className="text-lg xl:text-xl font-semibold font-mono tabular-nums text-[var(--color-ink)] mt-1 whitespace-nowrap" data-testid="kpi-cost-kg">
-                {result.feasible ? formatMoney(result.costPerKgBasisPYG, cur, ex) : '—'}
+                {result.feasible ? formatMoneyIntl(result.costPerKgBasisPYG, cur, prefs.fxRatesPYG, undefined, lang) : '—'}
               </p>
-              <p className="text-xs text-[var(--color-ink-muted)]">por kg</p>
+              <p className="text-xs text-[var(--color-ink-muted)]">{t(lang, 'kpiPerUnit')} kg</p>
             </div>
             <div className="min-w-0">
-              <p className="text-xs text-[var(--color-ink-muted)]">Costo por tonelada</p>
+              <p className="text-xs text-[var(--color-ink-muted)]">{t(lang, 'kpiCostTon')}</p>
               <p className="text-lg xl:text-xl font-semibold font-mono tabular-nums text-[var(--color-ink)] mt-1 whitespace-nowrap">
-                {result.feasible ? formatMoney(result.costPerTonBasisPYG, cur, ex, 0) : '—'}
+                {result.feasible ? formatMoneyIntl(result.costPerTonBasisPYG, cur, prefs.fxRatesPYG, cur === 'PYG' ? 0 : 2, lang) : '—'}
               </p>
-              <p className="text-xs text-[var(--color-ink-muted)]">base {result.basis}</p>
+              <p className="text-xs text-[var(--color-ink-muted)]">{result.basis}</p>
             </div>
             <div className="min-w-0">
               <p className="text-xs text-[var(--color-ink-muted)]">
-                {result.species === 'vacunos' ? 'Costo MN (ofrecido)' : 'Balance nutricional'}
+                {result.species === 'vacunos' ? t(lang, 'kpiCostMN') : t(lang, 'kpiBalance')}
               </p>
-              <p className="text-lg xl:text-xl font-semibold font-mono tabular-nums text-[var(--color-ink)] mt-1 whitespace-nowrap">
+              <p className="text-lg xl:text-xl font-semibold font-mono tabular-nums text-[var(--color-accent)] mt-1 whitespace-nowrap">
                 {result.species === 'vacunos'
                   ? result.feasible
-                    ? formatMoney(result.costPerKgMNPYG, cur, ex)
+                    ? formatMoneyIntl(result.costPerKgMNPYG, cur, prefs.fxRatesPYG, undefined, lang)
                     : '—'
                   : `${result.semaphore.ok}/${result.nutrients.length}`}
               </p>
               <p className="text-xs text-[var(--color-ink-muted)]">
-                {result.species === 'vacunos' ? 'por kg en comedero' : 'metas cumplidas'}
+                {result.species === 'vacunos' ? t(lang, 'kpiBunk') : t(lang, 'kpiTargetsMet')}
               </p>
             </div>
             <div>
-              <p className="text-xs text-[var(--color-ink-muted)]">Estado</p>
+              <p className="text-xs text-[var(--color-ink-muted)]">{t(lang, 'kpiStatus')}</p>
               <p className="text-lg font-semibold text-[var(--color-ink)] mt-1.5">
                 {result.feasibilityLevel === 'factible'
-                  ? 'Factible'
+                  ? t(lang, 'statusFeasible')
                   : result.feasibilityLevel === 'relajado'
-                  ? 'Relajado'
-                  : 'Inviable'}
+                  ? t(lang, 'statusRelaxed')
+                  : t(lang, 'statusInfeasible')}
               </p>
-              <p className="text-xs text-[var(--color-ink-muted)]">
+              <p className="text-xs text-[var(--color-ink-muted)] font-mono tabular-nums">
                 {result.species === 'vacunos' && result.cmsKgDay
-                  ? `CMS ${result.cmsKgDay} kg/d`
-                  : `${result.rows.length} componentes`}
+                  ? `DMI ${result.cmsKgDay} kg/d`
+                  : `${result.rows.length} ${t(lang, 'componentsCount')}`}
               </p>
             </div>
           </div>
 
           {result.warnings.length > 0 && (
-            <div className="px-4 py-3 rounded-xl bg-[var(--color-surface-muted)] text-xs text-[var(--color-ink)] space-y-1">
+            <div className="px-4 py-3 rounded-xl bg-[var(--color-surface-muted)] border border-[var(--color-hairline)] text-xs text-[var(--color-ink)] space-y-1">
               {result.warnings.map((w, i) => (
                 <p key={i}>{w}</p>
               ))}
@@ -749,9 +833,9 @@ export default function FormulateView({
                   key={a.id}
                   className={`px-3.5 py-2.5 rounded-xl border text-xs ${
                     a.severity === 'bad'
-                      ? 'bg-[#b43c32]/8 border-[#b43c32]/30 text-[#7d251e]'
+                      ? 'bg-[var(--color-danger)]/10 border-[var(--color-danger)]/35 text-[var(--color-danger)]'
                       : a.severity === 'warn'
-                      ? 'bg-[#b79049]/10 border-[#b79049]/35 text-[#5d471f]'
+                      ? 'bg-[var(--color-warn)]/12 border-[var(--color-warn)]/35 text-[var(--color-warn)]'
                       : 'bg-[var(--color-surface-muted)] border-[var(--color-hairline)] text-[var(--color-ink-muted)]'
                   }`}
                 >
@@ -763,31 +847,34 @@ export default function FormulateView({
 
           {/* Compact interactive 3D Ration Breakdown */}
           {result.feasible && (
-            <div className="relative h-[220px] sm:h-[260px] rounded-2xl overflow-hidden border border-[var(--color-hairline)] bg-[#ECEEE9]">
+            <div className="relative h-[220px] sm:h-[260px] rounded-2xl overflow-hidden border border-[var(--color-hairline)] bg-[var(--color-studio-bg)]">
               <RationStudio3D
                 rows={result.rows}
                 viewMode={studioMode}
                 selectedId={selected3dId}
                 onSelectRow={setSelected3dId}
+                theme={prefs.theme}
                 compact
               />
               <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2 pointer-events-none">
-                <div className="flex gap-1 p-1 rounded-lg bg-white/95 border border-[var(--color-hairline)] pointer-events-auto">
+                <div className="flex gap-1 p-1 rounded-lg bg-[var(--color-surface)]/95 border border-[var(--color-hairline)] pointer-events-auto">
                   {(['silos', 'mezcla', 'despiece', 'batida'] as const).map((m) => (
                     <button
                       key={m}
                       type="button"
                       onClick={() => setStudioMode(m)}
-                      className={`px-2 py-1 text-[11px] sm:text-xs font-medium rounded-md capitalize ${
-                        studioMode === m ? 'bg-[var(--color-ink)] text-white' : 'text-[var(--color-ink-muted)]'
+                      className={`px-2 py-1 text-[11px] sm:text-xs font-medium rounded-md whitespace-nowrap ${
+                        studioMode === m
+                          ? 'bg-[var(--color-ink)] text-[var(--color-canvas)]'
+                          : 'text-[var(--color-ink-muted)] hover:text-[var(--color-ink)]'
                       }`}
                     >
-                      {m}
+                      {modeLabels[m]}
                     </button>
                   ))}
                 </div>
                 {selected3dId && (
-                  <div className="px-3 py-1.5 rounded-lg bg-white/95 border border-[var(--color-hairline)] text-xs text-[var(--color-ink)] pointer-events-auto truncate max-w-[60%]">
+                  <div className="px-3 py-1.5 rounded-lg bg-[var(--color-surface)]/95 border border-[var(--color-hairline)] text-xs text-[var(--color-ink)] pointer-events-auto truncate max-w-[55%]">
                     {result.rows.find((r) => r.id === selected3dId)?.name} ·{' '}
                     <span className="font-mono tabular-nums">
                       {result.rows.find((r) => r.id === selected3dId)?.pct.toFixed(2)}%
@@ -798,18 +885,19 @@ export default function FormulateView({
             </div>
           )}
 
-          {/* Tabs + export controls */}
+          {/* Tabs + resilient native-ready export controls */}
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--color-hairline)] pb-3">
             <div className="flex gap-1 overflow-x-auto max-w-full pb-1" role="tablist">
               {(
                 [
-                  ['formula', 'Fórmula'],
-                  ['nutrientes', 'Balance'],
-                  ['sensibilidad', 'Sensibilidad'],
-                  ['batida', 'Batida'],
-                  ['lab3d', 'Lab 3D'],
-                  ['campo', 'Campo'],
-                  ['economia', 'ROI'],
+                  ['formula', t(lang, 'tabFormula')],
+                  ['nutrientes', t(lang, 'tabNutrients')],
+                  ['pareto', t(lang, 'tabPareto')],
+                  ['sensibilidad', t(lang, 'tabSensitivity')],
+                  ['batida', t(lang, 'tabBatch')],
+                  ['lab3d', t(lang, 'tabLab3D')],
+                  ['campo', t(lang, 'tabField')],
+                  ['economia', t(lang, 'tabRoi')],
                 ] as const
               ).map(([id, label]) => (
                 <button
@@ -818,9 +906,9 @@ export default function FormulateView({
                   role="tab"
                   aria-selected={rightTab === id}
                   onClick={() => setRightTab(id)}
-                  className={`min-h-[38px] px-3 text-sm font-medium rounded-lg whitespace-nowrap shrink-0 ${
+                  className={`min-h-[38px] px-3 text-sm font-medium rounded-lg whitespace-nowrap shrink-0 transition-colors ${
                     rightTab === id
-                      ? 'bg-[var(--color-ink)] text-white'
+                      ? 'bg-[var(--color-ink)] text-[var(--color-canvas)]'
                       : 'text-[var(--color-ink-muted)] hover:bg-[var(--color-surface-muted)]'
                   }`}
                 >
@@ -833,41 +921,27 @@ export default function FormulateView({
               <div className="flex items-center gap-1.5">
                 <button
                   type="button"
-                  onClick={() => {
-                    downloadTextFile(
-                      `AgroFeed_${config.species}_${config.phase}.csv`,
-                      buildFormulaCSV(result, config),
-                      'text/csv;charset=utf-8'
-                    );
-                    flash('CSV descargado');
-                  }}
-                  className="inline-flex items-center gap-1 min-h-[36px] px-3 rounded-lg border border-[var(--color-hairline)] bg-[var(--color-surface)] text-xs font-medium text-[var(--color-ink)] hover:bg-[var(--color-surface-muted)]"
+                  disabled={exportBusy !== null}
+                  onClick={() => void handleExport('csv')}
+                  className="inline-flex items-center gap-1.5 min-h-[36px] px-3 rounded-lg border border-[var(--color-hairline)] bg-[var(--color-surface)] text-xs font-medium text-[var(--color-ink)] hover:border-[var(--color-accent)] disabled:opacity-50 whitespace-nowrap"
                 >
                   <Download className="w-3.5 h-3.5" />
-                  CSV
+                  {exportBusy === 'csv' ? '...' : 'CSV'}
                 </button>
                 <button
                   type="button"
-                  onClick={() => {
-                    exportFormulaPDF(result, config, `${SPECIES_OPTIONS.find((s) => s.id === config.species)?.label} · ${config.phase}`);
-                    flash('PDF generado');
-                  }}
-                  className="inline-flex items-center gap-1 min-h-[36px] px-3 rounded-lg border border-[var(--color-hairline)] bg-[var(--color-surface)] text-xs font-medium text-[var(--color-ink)] hover:bg-[var(--color-surface-muted)]"
+                  disabled={exportBusy !== null}
+                  onClick={() => void handleExport('pdf')}
+                  className="inline-flex items-center gap-1.5 min-h-[36px] px-3 rounded-lg bg-[var(--color-accent)] text-xs font-semibold text-white dark:text-[#04140e] hover:bg-[var(--color-accent-hover)] disabled:opacity-50 whitespace-nowrap"
                 >
                   <FileText className="w-3.5 h-3.5" />
-                  PDF
+                  {exportBusy === 'pdf' ? '...' : 'PDF'}
                 </button>
                 <button
                   type="button"
-                  onClick={() => {
-                    downloadTextFile(
-                      `AgroFeed_${config.species}_${config.phase}.json`,
-                      buildFormulaJSON(result, config),
-                      'application/json'
-                    );
-                    flash('JSON descargado');
-                  }}
-                  className="inline-flex items-center gap-1 min-h-[36px] px-3 rounded-lg border border-[var(--color-hairline)] bg-[var(--color-surface)] text-xs font-medium text-[var(--color-ink)] hover:bg-[var(--color-surface-muted)]"
+                  disabled={exportBusy !== null}
+                  onClick={() => void handleExport('json')}
+                  className="inline-flex items-center gap-1 min-h-[36px] px-3 rounded-lg border border-[var(--color-hairline)] bg-[var(--color-surface)] text-xs font-medium text-[var(--color-ink)] hover:border-[var(--color-accent)] disabled:opacity-50 whitespace-nowrap"
                 >
                   JSON
                 </button>
@@ -881,24 +955,26 @@ export default function FormulateView({
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs py-3 border-b border-[var(--color-hairline)]">
                   {result.enEstimate && (
                     <div>
-                      <span className="text-[var(--color-ink-muted)] block">EN estimada ({result.enEstimate.source})</span>
+                      <span className="text-[var(--color-ink-muted)] block">
+                        {t(lang, 'enEstimated')} ({result.enEstimate.source})
+                      </span>
                       <span className="font-mono tabular-nums font-medium text-[var(--color-ink)]">
-                        {result.enEstimate.enKcalKg} kcal/kg ({Math.round(result.enEstimate.enRatio * 100)}% EM)
+                        {formatEnergy(result.enEstimate.enKcalKg, prefs.energyUnit)} ({Math.round(result.enEstimate.enRatio * 100)}% EM)
                       </span>
                     </div>
                   )}
                   {result.debActual != null && (
                     <div>
-                      <span className="text-[var(--color-ink-muted)] block">Balance electrolítico (dEB)</span>
+                      <span className="text-[var(--color-ink-muted)] block">{t(lang, 'electrolyteBalance')}</span>
                       <span className="font-mono tabular-nums font-medium text-[var(--color-ink)]">
                         {result.debActual} mEq/kg
                       </span>
                     </div>
                   )}
                   <div>
-                    <span className="text-[var(--color-ink-muted)] block">Proteína ideal</span>
+                    <span className="text-[var(--color-ink-muted)] block">{t(lang, 'idealProtein')}</span>
                     <span className="font-mono tabular-nums font-medium text-[var(--color-ink)]">
-                      {config.idealProteinActive ? 'Bloqueada (AA/Lys)' : 'Libre'}
+                      {config.idealProteinActive ? t(lang, 'lockedIdeal') : t(lang, 'freeIdeal')}
                     </span>
                   </div>
                 </div>
@@ -907,25 +983,25 @@ export default function FormulateView({
               {result.rumen && (
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs py-3 border-b border-[var(--color-hairline)]">
                   <div>
-                    <span className="text-[var(--color-ink-muted)] block">FDN / peFDN</span>
+                    <span className="text-[var(--color-ink-muted)] block">NDF / peNDF</span>
                     <span className="font-mono tabular-nums font-medium text-[var(--color-ink)]">
                       {result.rumen.fdnPct}% / {result.rumen.peFdnPct}%
                     </span>
                   </div>
                   <div>
-                    <span className="text-[var(--color-ink-muted)] block">PDR / PNDR</span>
+                    <span className="text-[var(--color-ink-muted)] block">RDP / RUP</span>
                     <span className="font-mono tabular-nums font-medium text-[var(--color-ink)]">
                       {result.rumen.pdrPctPb}% / {result.rumen.pndrPctPb}%
                     </span>
                   </div>
                   <div>
-                    <span className="text-[var(--color-ink-muted)] block">Relación Ca:P / N:S</span>
+                    <span className="text-[var(--color-ink-muted)] block">Ca:P / N:S</span>
                     <span className="font-mono tabular-nums font-medium text-[var(--color-ink)]">
                       {result.rumen.caPRatio ?? '—'} / {result.rumen.nsRatio != null ? `${result.rumen.nsRatio}:1` : '—'}
                     </span>
                   </div>
                   <div>
-                    <span className="text-[var(--color-ink-muted)] block">DCAD / Riesgo acidosis</span>
+                    <span className="text-[var(--color-ink-muted)] block">{t(lang, 'acidosisRisk')}</span>
                     <span className="font-mono tabular-nums font-medium text-[var(--color-ink)]">
                       {result.rumen.dcadMeqKg != null ? `${result.rumen.dcadMeqKg} mEq` : '—'} ·{' '}
                       <span className="capitalize">{result.rumen.acidosisRisk}</span>
@@ -938,7 +1014,7 @@ export default function FormulateView({
                 <table className="w-full text-sm border-collapse">
                   <thead>
                     <tr className="text-left text-xs text-[var(--color-ink-muted)] border-b border-[var(--color-hairline)]">
-                      <th className="py-2.5 pr-3 font-medium">Ingrediente</th>
+                      <th className="py-2.5 pr-3 font-medium">{t(lang, 'colIngredient')}</th>
                       <th className="py-2.5 px-2 font-medium text-right">% {result.basis}</th>
                       <th className="py-2.5 px-2 font-medium text-right hidden sm:table-cell">
                         % {result.basis === 'MN' ? 'MS' : 'MN'}
@@ -946,8 +1022,8 @@ export default function FormulateView({
                       {result.species === 'vacunos' && (
                         <th className="py-2.5 px-2 font-medium text-right hidden sm:table-cell">kg MN/d</th>
                       )}
-                      <th className="py-2.5 px-2 font-medium text-right">Precio/kg</th>
-                      <th className="py-2.5 pl-2 font-medium text-right">Aporte</th>
+                      <th className="py-2.5 px-2 font-medium text-right">{t(lang, 'colPrice')}/kg</th>
+                      <th className="py-2.5 pl-2 font-medium text-right">{t(lang, 'colContribution')}</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-[var(--color-hairline)]">
@@ -962,7 +1038,7 @@ export default function FormulateView({
                             />
                             <span className="truncate max-w-[210px]">{r.name}</span>
                             {r.isFixed && (
-                              <span className="text-[11px] text-[var(--color-ink-muted)]">· fijo</span>
+                              <span className="text-[11px] text-[var(--color-brass)]">· {t(lang, 'fixedTag')}</span>
                             )}
                           </div>
                         </td>
@@ -978,10 +1054,10 @@ export default function FormulateView({
                           </td>
                         )}
                         <td className="py-2.5 px-2 text-right font-mono tabular-nums text-[var(--color-ink-muted)]">
-                          {formatMoney(r.pricePerKgBasisPYG, cur, ex)}
+                          {formatMoneyIntl(r.pricePerKgBasisPYG, cur, prefs.fxRatesPYG, undefined, lang)}
                         </td>
                         <td className="py-2.5 pl-2 text-right font-mono tabular-nums font-medium text-[var(--color-ink)]">
-                          {formatMoney(r.costPerKgBasisPYG, cur, ex)}
+                          {formatMoneyIntl(r.costPerKgBasisPYG, cur, prefs.fxRatesPYG, undefined, lang)}
                         </td>
                       </tr>
                     ))}
@@ -994,14 +1070,38 @@ export default function FormulateView({
           {rightTab === 'nutrientes' && (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 pt-2">
               <div>
-                <h3 className="text-sm font-semibold text-[var(--color-ink)] mb-4">Aporte vs. requerimiento</h3>
-                <NutrientBalanceChart nutrients={result.nutrients} />
+                <h3 className="text-sm font-semibold text-[var(--color-ink)] mb-4">
+                  {t(lang, 'supplyVsReq')}
+                </h3>
+                <NutrientBalanceChart nutrients={result.nutrients} lang={lang} />
               </div>
               <div>
-                <h3 className="text-sm font-semibold text-[var(--color-ink)] mb-4">Participación en el costo ({result.basis})</h3>
-                <CostBreakdownChart rows={result.rows} currency={cur} exchangeRate={ex} />
+                <h3 className="text-sm font-semibold text-[var(--color-ink)] mb-4">
+                  {t(lang, 'costShareHeading')} ({result.basis})
+                </h3>
+                <CostBreakdownChart rows={result.rows} currency={cur} fxRatesPYG={prefs.fxRatesPYG} lang={lang} />
               </div>
             </div>
+          )}
+
+          {rightTab === 'pareto' && (
+            <ParetoFrontierChart
+              config={config}
+              catalog={catalog}
+              prefs={prefs}
+              onAdoptBudgetPoint={(budgetCapPYGPerKg) => {
+                onChangeConfig({
+                  ...config,
+                  solverStrategy: {
+                    ...(config.solverStrategy ?? { mode: 'min_cost' }),
+                    mode: 'max_quality',
+                    budgetCapPYGPerKg,
+                  },
+                });
+                setRightTab('formula');
+                flash(`${t(lang, 'modeMaxQuality')} · ${formatMoneyIntl(budgetCapPYGPerKg, cur, prefs.fxRatesPYG, undefined, lang)}/kg`);
+              }}
+            />
           )}
 
           {rightTab === 'sensibilidad' && (
@@ -1009,18 +1109,17 @@ export default function FormulateView({
               config={config}
               result={result}
               catalog={catalog}
-              currency={cur}
-              exchangeRate={ex}
+              prefs={prefs}
             />
           )}
 
           {rightTab === 'batida' && (
             <BatchOrderPanel
               result={result}
-              title={`${SPECIES_OPTIONS.find((s) => s.id === config.species)?.label} · ${config.phase}`}
-              currency={cur}
-              exchangeRate={ex}
+              title={`${speciesLabel(config.species)} · ${config.phase}`}
+              prefs={prefs}
               stockTons={stockTons}
+              onExportOutcome={onExportOutcome}
               onNotify={flash}
             />
           )}
@@ -1030,19 +1129,17 @@ export default function FormulateView({
               config={config}
               result={result}
               catalog={catalog}
-              currency={cur}
-              exchangeRate={ex}
+              prefs={prefs}
             />
           )}
 
           {rightTab === 'campo' && (
             <FieldToolsPanel
-              currency={cur}
-              exchangeRate={ex}
+              prefs={prefs}
               ambientTemp={config.ambientTemp}
               onApplyThermalToFormula={(tempC, debMeq) => {
                 onChangeConfig({ ...config, ambientTemp: tempC, debTarget: debMeq });
-                flash(`Aplicado ${tempC}°C y dEB ${debMeq} mEq/kg a la fórmula`);
+                flash(`${tempC}°C · dEB ${debMeq} mEq/kg`);
               }}
             />
           )}
@@ -1051,7 +1148,7 @@ export default function FormulateView({
             <div className="space-y-6 pt-2">
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                 <label className="block">
-                  <span className={labelCls}>Consumo (kg/cabeza/d)</span>
+                  <span className={labelCls}>{t(lang, 'intakeHead')}</span>
                   <input
                     type="number"
                     step="0.01"
@@ -1063,7 +1160,7 @@ export default function FormulateView({
                 </label>
                 {econMode === 'carne' && (
                   <label className="block">
-                    <span className={labelCls}>Ganancia diaria (kg/d)</span>
+                    <span className={labelCls}>{t(lang, 'dailyGain')} (kg/d)</span>
                     <input
                       type="number"
                       step="0.01"
@@ -1076,7 +1173,7 @@ export default function FormulateView({
                 )}
                 <label className="block">
                   <span className={labelCls}>
-                    Precio venta ({econMode === 'huevos' ? 'Gs/doc.' : econMode === 'leche' ? 'Gs/L' : 'Gs/kg'})
+                    {t(lang, 'salePrice')} (PYG/{econMode === 'huevos' ? 'doz' : econMode === 'leche' ? 'L' : 'kg'})
                   </span>
                   <input
                     type="number"
@@ -1088,7 +1185,7 @@ export default function FormulateView({
                   />
                 </label>
                 <label className="block">
-                  <span className={labelCls}>Cabezas</span>
+                  <span className={labelCls}>{t(lang, 'headCount')}</span>
                   <input
                     type="number"
                     min={1}
@@ -1098,7 +1195,7 @@ export default function FormulateView({
                   />
                 </label>
                 <label className="block">
-                  <span className={labelCls}>Días de ciclo</span>
+                  <span className={labelCls}>{t(lang, 'cycleDays')}</span>
                   <input
                     type="number"
                     min={1}
@@ -1111,27 +1208,27 @@ export default function FormulateView({
 
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4 border-t border-[var(--color-hairline)]">
                 <div>
-                  <span className="text-xs text-[var(--color-ink-muted)]">Costo / unidad</span>
+                  <span className="text-xs text-[var(--color-ink-muted)]">{t(lang, 'costPerOutput')}</span>
                   <p className="text-lg font-mono tabular-nums font-semibold text-[var(--color-ink)] mt-1">
-                    {formatMoney(econResult.costPerUnitOutputPYG, cur, ex)}
+                    {formatMoneyIntl(econResult.costPerUnitOutputPYG, cur, prefs.fxRatesPYG, undefined, lang)}
                   </p>
                 </div>
                 <div>
-                  <span className="text-xs text-[var(--color-ink-muted)]">Conversión</span>
+                  <span className="text-xs text-[var(--color-ink-muted)]">{t(lang, 'conversion')}</span>
                   <p className="text-lg font-mono tabular-nums font-semibold text-[var(--color-ink)] mt-1">
                     {econResult.feedConversion != null ? `${econResult.feedConversion}:1` : '—'}
                   </p>
                 </div>
                 <div>
-                  <span className="text-xs text-[var(--color-ink-muted)]">IOFC diario</span>
+                  <span className="text-xs text-[var(--color-ink-muted)]">{t(lang, 'dailyIofc')}</span>
                   <p className="text-lg font-mono tabular-nums font-semibold text-[var(--color-ink)] mt-1">
-                    {formatMoney(econResult.iofcPerDayPYG, cur, ex)}
+                    {formatMoneyIntl(econResult.iofcPerDayPYG, cur, prefs.fxRatesPYG, undefined, lang)}
                   </p>
                 </div>
                 <div>
-                  <span className="text-xs text-[var(--color-ink-muted)]">Resultado ciclo</span>
-                  <p className="text-lg font-mono tabular-nums font-semibold text-[var(--color-ink)] mt-1">
-                    {formatMoney(econResult.totalPeriodProfitPYG, cur, ex, 0)}
+                  <span className="text-xs text-[var(--color-ink-muted)]">{t(lang, 'cycleProfit')}</span>
+                  <p className="text-lg font-mono tabular-nums font-semibold text-[var(--color-accent)] mt-1">
+                    {formatMoneyIntl(econResult.totalPeriodProfitPYG, cur, prefs.fxRatesPYG, cur === 'PYG' ? 0 : 2, lang)}
                   </p>
                 </div>
               </div>

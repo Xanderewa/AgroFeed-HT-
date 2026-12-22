@@ -1,8 +1,10 @@
 import { useState } from 'react';
 import { Download, X } from 'lucide-react';
 import { usePWAInstall } from '../hooks/usePWAInstall';
+import type { Language } from '../domain/preferences';
+import { t } from '../i18n';
 
-export default function PWAInstallButton() {
+export default function PWAInstallButton({ lang = 'es' }: { lang?: Language }) {
   const { isInstallable, isInstalled, isIOS, install } = usePWAInstall();
   const [showIOSGuide, setShowIOSGuide] = useState(false);
 
@@ -13,11 +15,11 @@ export default function PWAInstallButton() {
       <button
         type="button"
         onClick={install}
-        className="inline-flex items-center gap-1.5 min-h-[36px] px-3 rounded-lg border border-[var(--color-hairline)] bg-[var(--color-surface)] text-xs font-medium text-[var(--color-ink)] hover:bg-[var(--color-surface-muted)] whitespace-nowrap shrink-0 transition-colors"
+        className="inline-flex items-center gap-1.5 min-h-[36px] px-3 rounded-lg border border-[var(--color-hairline)] bg-[var(--color-canvas)] text-xs font-medium text-[var(--color-ink)] hover:bg-[var(--color-surface-muted)] whitespace-nowrap shrink-0 transition-colors"
       >
         <Download className="w-3.5 h-3.5" />
-        <span className="hidden sm:inline">Instalar app</span>
-        <span className="sm:hidden">App</span>
+        <span className="hidden sm:inline">{t(lang, 'installApp')}</span>
+        <span className="sm:hidden">{t(lang, 'installShort')}</span>
       </button>
     );
   }
@@ -28,17 +30,17 @@ export default function PWAInstallButton() {
         <button
           type="button"
           onClick={() => setShowIOSGuide(true)}
-          className="inline-flex items-center gap-1.5 min-h-[36px] px-3 rounded-lg border border-[var(--color-hairline)] bg-[var(--color-surface)] text-xs font-medium text-[var(--color-ink)] hover:bg-[var(--color-surface-muted)] whitespace-nowrap shrink-0"
+          className="inline-flex items-center gap-1.5 min-h-[36px] px-3 rounded-lg border border-[var(--color-hairline)] bg-[var(--color-canvas)] text-xs font-medium text-[var(--color-ink)] hover:bg-[var(--color-surface-muted)] whitespace-nowrap shrink-0"
         >
           <Download className="w-3.5 h-3.5" />
-          <span className="hidden sm:inline">Instalar</span>
+          <span className="hidden sm:inline">{t(lang, 'installShort')}</span>
         </button>
 
         {showIOSGuide && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-4" role="dialog" aria-modal="true" aria-label="Instalar en iOS">
-            <div className="w-full max-w-sm rounded-2xl bg-[var(--color-surface)] border border-[var(--color-hairline)] p-5 shadow-lg space-y-3">
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4" role="dialog" aria-modal="true" aria-label={t(lang, 'installApp')}>
+            <div className="w-full max-w-sm rounded-2xl bg-[var(--color-surface)] border border-[var(--color-hairline)] p-5 shadow-xl space-y-3">
               <div className="flex items-center justify-between">
-                <h3 className="text-base font-semibold text-[var(--color-ink)]">Instalar AgroFeed Studio</h3>
+                <h3 className="text-base font-semibold text-[var(--color-ink)]">{t(lang, 'installApp')}</h3>
                 <button
                   type="button"
                   onClick={() => setShowIOSGuide(false)}

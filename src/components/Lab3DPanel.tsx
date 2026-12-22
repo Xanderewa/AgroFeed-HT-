@@ -1,12 +1,12 @@
 import { useMemo, useState } from 'react';
-import { formatMoney } from '../data';
+import { formatMoneyIntl, type AppPreferences } from '../domain/preferences';
+import { t } from '../i18n';
 import {
   buildCostValueScatter,
   buildRadar3DMetrics,
   computeSensitivitySurface,
 } from '../core/lab3d';
 import type {
-  Currency,
   FormulationConfig,
   FormulationResult,
   Ingredient,
@@ -21,18 +21,18 @@ interface Lab3DPanelProps {
   config: FormulationConfig;
   result: FormulationResult;
   catalog: Ingredient[];
-  currency: Currency;
-  exchangeRate: number;
+  prefs: AppPreferences;
 }
 
 export default function Lab3DPanel({
   config,
   result,
   catalog,
-  currency,
-  exchangeRate,
+  prefs,
 }: Lab3DPanelProps) {
   const [labTab, setLabTab] = useState<LabTab>('surface');
+  const lang = prefs.language;
+  const en = lang === 'en';
 
   const selectableRows = useMemo(
     () => result.rows.filter((r) => !r.isFixed),
@@ -85,14 +85,17 @@ export default function Lab3DPanel({
 
   return (
     <div className="space-y-4 pt-2">
-      {/* Compact switcher */}
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex gap-1 p-1 rounded-xl bg-[var(--color-surface-muted)]" role="tablist" aria-label="Análisis del laboratorio 3D">
+        <div
+          className="flex gap-1 p-1 rounded-xl bg-[var(--color-surface-muted)] border border-[var(--color-hairline)]"
+          role="tablist"
+          aria-label={t(lang, 'tabLab3D')}
+        >
           {(
             [
-              ['surface', 'Superficie 3D'],
-              ['radar', 'Radar 3D'],
-              ['cost', 'Costo / Nutriente'],
+              ['surface', t(lang, 'labSurface')],
+              ['radar', t(lang, 'labRadar')],
+              ['cost', t(lang, 'labCostValue')],
             ] as const
           ).map(([id, label]) => (
             <button
@@ -103,7 +106,7 @@ export default function Lab3DPanel({
               onClick={() => setLabTab(id)}
               className={`min-h-[34px] px-3 text-xs font-medium rounded-lg whitespace-nowrap transition-colors ${
                 labTab === id
-                  ? 'bg-[var(--color-surface)] text-[var(--color-ink)] shadow-xs'
+                  ? 'bg-[var(--color-surface)] text-[var(--color-ink)]'
                   : 'text-[var(--color-ink-muted)] hover:text-[var(--color-ink)]'
               }`}
             >
@@ -113,7 +116,7 @@ export default function Lab3DPanel({
         </div>
 
         <span className="text-[11px] text-[var(--color-ink-muted)]">
-          {labTab === 'cost' ? 'Clic en cada punto para ver detalle' : 'Arrastrá para rotar · Rueda para zoom'}
+          {labTab === 'cost' ? t(lang, 'clickPointDetail') : t(lang, 'dragRotate')}
         </span>
       </div>
 
@@ -122,7 +125,7 @@ export default function Lab3DPanel({
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <label className="block">
               <span className="text-[11px] font-medium text-[var(--color-ink-muted)] block mb-1">
-                Eje X — Ingrediente A
+                {en ? 'X Axis — Ingredient A' : 'Eje X — Ingrediente A'}
               </span>
               <select
                 value={resolvedA}
@@ -138,7 +141,7 @@ export default function Lab3DPanel({
             </label>
             <label className="block">
               <span className="text-[11px] font-medium text-[var(--color-ink-muted)] block mb-1">
-                Eje Z — Ingrediente B
+                {en ? 'Z Axis — Ingredient B' : 'Eje Z — Ingrediente B'}
               </span>
               <select
                 value={resolvedB}
@@ -156,52 +159,62 @@ export default function Lab3DPanel({
 
           {!result.feasible ? (
             <p className="text-xs text-[var(--color-ink-muted)] py-6">
-              Formule una dieta factible para calcular la superficie de sensibilidad de precios.
+              {en
+                ? 'Formulate a feasible ration to compute the 3D price sensitivity surface.'
+                : 'Formule una dieta factible para calcular la superficie de sensibilidad de precios.'}
             </p>
           ) : surfaceData ? (
             <>
-              <div className="h-[290px] sm:h-[330px] rounded-2xl overflow-hidden border border-[var(--color-hairline)] bg-[#ECEEE9]">
-                <Surface3DChart data={surfaceData} />
+              <div className="h-[290px] sm:h-[330px] rounded-2xl overflow-hidden border border-[var(--color-hairline)] bg-[var(--color-studio-bg)]">
+                <Surface3DChart data={surfaceData} theme={prefs.theme} />
               </div>
 
               <div className="grid grid-cols-3 gap-3 pt-1">
                 <div className="p-3 rounded-xl border border-[var(--color-hairline)] bg-[var(--color-surface)]">
-                  <span className="text-[11px] text-[var(--color-ink-muted)] block">Mínimo (-30%)</span>
-                  <span className="font-mono tabular-nums text-sm font-semibold text-[#1d4d3c]">
-                    {formatMoney(surfaceData.minCost, currency, exchangeRate, 0)}
+                  <span className="text-[11px] text-[var(--color-ink-muted)] block">
+                    {en ? 'Min (-30%)' : 'Mínimo (-30%)'}
+                  </span>
+                  <span className="font-mono tabular-nums text-sm font-semibold text-[var(--color-accent)]">
+                    {formatMoneyIntl(surfaceData.minCost, prefs.currency, prefs.fxRatesPYG, prefs.currency === 'PYG' ? 0 : 2, lang)}
                   </span>
                   <span className="text-[10px] text-[var(--color-ink-muted)] block">/ton</span>
                 </div>
                 <div className="p-3 rounded-xl border border-[var(--color-hairline)] bg-[var(--color-surface)]">
-                  <span className="text-[11px] text-[var(--color-ink-muted)] block">Actual (base)</span>
+                  <span className="text-[11px] text-[var(--color-ink-muted)] block">
+                    {en ? 'Base (current)' : 'Actual (base)'}
+                  </span>
                   <span className="font-mono tabular-nums text-sm font-semibold text-[var(--color-ink)]">
-                    {formatMoney(surfaceData.baseCost, currency, exchangeRate, 0)}
+                    {formatMoneyIntl(surfaceData.baseCost, prefs.currency, prefs.fxRatesPYG, prefs.currency === 'PYG' ? 0 : 2, lang)}
                   </span>
                   <span className="text-[10px] text-[var(--color-ink-muted)] block">/ton</span>
                 </div>
                 <div className="p-3 rounded-xl border border-[var(--color-hairline)] bg-[var(--color-surface)]">
-                  <span className="text-[11px] text-[var(--color-ink-muted)] block">Máximo (+45%)</span>
-                  <span className="font-mono tabular-nums text-sm font-semibold text-[#b43c32]">
-                    {formatMoney(surfaceData.maxCost, currency, exchangeRate, 0)}
+                  <span className="text-[11px] text-[var(--color-ink-muted)] block">
+                    {en ? 'Max (+45%)' : 'Máximo (+45%)'}
+                  </span>
+                  <span className="font-mono tabular-nums text-sm font-semibold text-[var(--color-danger)]">
+                    {formatMoneyIntl(surfaceData.maxCost, prefs.currency, prefs.fxRatesPYG, prefs.currency === 'PYG' ? 0 : 2, lang)}
                   </span>
                   <span className="text-[10px] text-[var(--color-ink-muted)] block">/ton</span>
                 </div>
               </div>
 
               <div className="flex items-center gap-2 text-[11px] text-[var(--color-ink-muted)]">
-                <span>Menor costo</span>
+                <span>{t(lang, 'lowerCost')}</span>
                 <div
                   className="h-2 flex-1 rounded-full"
                   style={{
-                    background: 'linear-gradient(90deg, #1d4d3c 0%, #b79049 50%, #b43c32 100%)',
+                    background: 'linear-gradient(90deg, #10b981 0%, #c9a45c 50%, #e05a4f 100%)',
                   }}
                 />
-                <span>Mayor costo</span>
+                <span>{t(lang, 'higherCost')}</span>
               </div>
             </>
           ) : (
             <p className="text-xs text-[var(--color-ink-muted)] py-6">
-              Seleccione dos ingredientes distintos con precio mayor a cero para generar la malla 3D.
+              {en
+                ? 'Select two distinct ingredients with price greater than zero.'
+                : 'Seleccione dos ingredientes distintos con precio mayor a cero para generar la malla 3D.'}
             </p>
           )}
         </div>
@@ -211,22 +224,24 @@ export default function Lab3DPanel({
         <div className="space-y-4">
           {radarMetrics.length < 3 ? (
             <p className="text-xs text-[var(--color-ink-muted)] py-6">
-              Se necesitan al menos 3 nutrientes con requerimiento mínimo para construir el radar 3D.
+              {en
+                ? 'At least 3 nutrients with minimum targets are needed to draw the 3D radar.'
+                : 'Se necesitan al menos 3 nutrientes con requerimiento mínimo para construir el radar 3D.'}
             </p>
           ) : (
             <>
-              <div className="h-[290px] sm:h-[330px] rounded-2xl overflow-hidden border border-[var(--color-hairline)] bg-[#ECEEE9]">
-                <Radar3DChart metrics={radarMetrics} />
+              <div className="h-[290px] sm:h-[330px] rounded-2xl overflow-hidden border border-[var(--color-hairline)] bg-[var(--color-studio-bg)]">
+                <Radar3DChart metrics={radarMetrics} theme={prefs.theme} />
               </div>
 
               <div className="overflow-x-auto">
                 <table className="w-full text-xs border-collapse">
                   <thead>
                     <tr className="text-left text-[var(--color-ink-muted)] border-b border-[var(--color-hairline)]">
-                      <th className="py-2 pr-2 font-medium">Nutriente</th>
-                      <th className="py-2 px-2 font-medium text-right">Aporte</th>
-                      <th className="py-2 px-2 font-medium text-right">Meta mín.</th>
-                      <th className="py-2 pl-2 font-medium text-right">Cumplimiento</th>
+                      <th className="py-2 pr-2 font-medium">{en ? 'Nutrient' : 'Nutriente'}</th>
+                      <th className="py-2 px-2 font-medium text-right">{en ? 'Supply' : 'Aporte'}</th>
+                      <th className="py-2 px-2 font-medium text-right">{t(lang, 'targetMinCol')}</th>
+                      <th className="py-2 pl-2 font-medium text-right">{t(lang, 'complianceCol')}</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-[var(--color-hairline)]">
@@ -239,14 +254,14 @@ export default function Lab3DPanel({
                         <td className="py-2 px-2 text-right font-mono tabular-nums text-[var(--color-ink-muted)]">
                           {m.target.toFixed(2)}
                         </td>
-                        <td className="py-2 pl-2 text-right font-mono tabular-nums font-medium">
+                        <td className="py-2 pl-2 text-right font-mono tabular-nums font-semibold">
                           <span
                             className={
                               m.status === 'bad'
-                                ? 'text-[#b43c32]'
+                                ? 'text-[var(--color-danger)]'
                                 : m.status === 'warn'
-                                ? 'text-[#9c7328]'
-                                : 'text-[#1d4d3c]'
+                                ? 'text-[var(--color-warn)]'
+                                : 'text-[var(--color-accent)]'
                             }
                           >
                             {Math.round(m.rawRatio * 100)}%
@@ -264,11 +279,7 @@ export default function Lab3DPanel({
 
       {labTab === 'cost' && (
         <div className="p-4 rounded-2xl border border-[var(--color-hairline)] bg-[var(--color-surface)]">
-          <CostValueChart
-            points={costValuePoints}
-            currency={currency}
-            exchangeRate={exchangeRate}
-          />
+          <CostValueChart points={costValuePoints} prefs={prefs} />
         </div>
       )}
     </div>

@@ -1,0 +1,254 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Pillar 1: Global Default-Deny Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Pillar 3: Reusable Hardened Primitives
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isVerifiedOwner(userId) {
+      return isVerifiedUser() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid)) ||
+        request.auth.token.email == 'alexanderwwa@gmail.com'
+      );
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    // Validation Blueprints matching firebase-blueprint.json
+    function isValidUserAccount(data, userId) {
+      return data.keys().hasAll(['uid', 'role', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'role', 'createdAt', 'updatedAt'])
+        && data.uid is string && data.uid.size() >= 1 && data.uid.size() <= 128
+        && data.uid == userId
+        && data.role is string && data.role in ['owner', 'nutritionist', 'operator']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidPrivateProfile(data, userId) {
+      return data.keys().hasAll(['uid', 'email', 'displayName', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'email', 'displayName', 'facilityName', 'createdAt', 'updatedAt'])
+        && data.uid is string && data.uid.size() >= 1 && data.uid.size() <= 128
+        && data.uid == userId
+        && data.email is string && data.email.size() <= 254
+        && data.displayName is string && data.displayName.size() <= 120
+        && (!('facilityName' in data) || (data.facilityName is string && data.facilityName.size() <= 120))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidWorkspaceState(data, userId) {
+      return data.keys().hasAll(['ownerId', 'preferences', 'prices', 'stockTons', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'preferences', 'prices', 'stockTons', 'createdAt', 'updatedAt'])
+        && data.ownerId is string && data.ownerId.size() >= 1 && data.ownerId.size() <= 128
+        && data.ownerId == userId
+        && data.preferences is map && data.preferences.size() <= 20
+        && data.prices is map && data.prices.size() <= 400
+        && data.stockTons is map && data.stockTons.size() <= 400
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidCloudScenario(data, userId, scenarioId) {
+      return data.keys().hasAll([
+          'ownerId', 'id', 'nombre', 'fecha', 'species',
+          'costPerKgBasisPYG', 'config', 'result', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'id', 'nombre', 'fecha', 'species', 'mode',
+          'costPerKgBasisPYG', 'config', 'result', 'createdAt', 'updatedAt'
+        ])
+        && data.ownerId is string && data.ownerId.size() >= 1 && data.ownerId.size() <= 128
+        && data.ownerId == userId
+        && data.id is string && data.id.size() >= 1 && data.id.size() <= 128
+        && data.id == scenarioId
+        && data.nombre is string && data.nombre.size() >= 1 && data.nombre.size() <= 140
+        && data.fecha is string && data.fecha.size() >= 1 && data.fecha.size() <= 64
+        && data.species is string && data.species in ['aves', 'cerdos', 'vacunos']
+        && (!('mode' in data) || (data.mode is string && data.mode in ['min_cost', 'max_quality', 'max_roi', 'goal_eco', 'robust']))
+        && data.costPerKgBasisPYG is number && data.costPerKgBasisPYG >= 0
+        && data.config is map && data.config.size() <= 40
+        && data.result is map && data.result.size() <= 35
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidCloudIngredient(data, userId, ingredientId) {
+      return data.keys().hasAll([
+          'ownerId', 'id', 'name', 'category', 'isCustom',
+          'composition', 'energy', 'minerals', 'aminoAcids', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'id', 'name', 'category', 'source', 'forRuminants', 'isCustom',
+          'composition', 'energy', 'minerals', 'aminoAcids', 'fattyAcids', 'note',
+          'createdAt', 'updatedAt'
+        ])
+        && data.ownerId is string && data.ownerId.size() >= 1 && data.ownerId.size() <= 128
+        && data.ownerId == userId
+        && data.id is string && data.id.size() >= 1 && data.id.size() <= 128
+        && data.id == ingredientId
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 140
+        && data.category is string && data.category.size() >= 1 && data.category.size() <= 40
+        && (!('source' in data) || (data.source is string && data.source.size() <= 120))
+        && (!('forRuminants' in data) || data.forRuminants is bool)
+        && data.isCustom is bool
+        && data.composition is map && data.composition.size() <= 30
+        && data.energy is map && data.energy.size() <= 20
+        && data.minerals is map && data.minerals.size() <= 25
+        && data.aminoAcids is map && data.aminoAcids.size() <= 35
+        && (!('fattyAcids' in data) || (data.fattyAcids is map && data.fattyAcids.size() <= 15))
+        && (!('note' in data) || (data.note is string && data.note.size() <= 500))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // Connectivity ping endpoint (strictly non-PII, single document)
+    match /test/connection {
+      allow get: if true;
+      allow list, create, update, delete: if false;
+    }
+
+    // Admin registry (read self only; server/console managed)
+    match /admins/{adminId} {
+      allow get: if isValidId(adminId) && isOwner(adminId);
+      allow list, create, update, delete: if false;
+    }
+
+    // Root user account (non-PII)
+    match /users/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isValidId(userId)
+        && isVerifiedOwner(userId)
+        && isValidUserAccount(incoming(), userId)
+        && incoming().role == 'owner'
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(userId)
+        && isValidUserAccount(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin()
+          || (
+            isVerifiedOwner(userId)
+            && incoming().role == existing().role
+            && incoming().diff(existing()).affectedKeys().hasOnly(['updatedAt'])
+          )
+        );
+      allow delete: if false;
+
+      // Isolated PII profile singleton
+      match /private/{docId} {
+        allow get: if isValidId(userId) && isValidId(docId) && docId == 'profile' && (isOwner(userId) || isAdmin());
+        allow list: if false;
+        allow create: if isValidId(userId) && isValidId(docId) && docId == 'profile'
+          && isVerifiedOwner(userId)
+          && isValidPrivateProfile(incoming(), userId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time;
+        allow update: if isValidId(userId) && isValidId(docId) && docId == 'profile'
+          && isVerifiedOwner(userId)
+          && isValidPrivateProfile(incoming(), userId)
+          && incoming().uid == existing().uid
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'facilityName', 'email', 'updatedAt']);
+        allow delete: if false;
+      }
+
+      // Workspace state singleton (preferences, prices, silo stocks)
+      match /workspace/{docId} {
+        allow get: if isValidId(userId) && isValidId(docId) && docId == 'state' && (isOwner(userId) || isAdmin());
+        allow list: if false;
+        allow create: if isValidId(userId) && isValidId(docId) && docId == 'state'
+          && isVerifiedOwner(userId)
+          && isValidWorkspaceState(incoming(), userId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time;
+        allow update: if isValidId(userId) && isValidId(docId) && docId == 'state'
+          && isVerifiedOwner(userId)
+          && isValidWorkspaceState(incoming(), userId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['preferences', 'prices', 'stockTons', 'updatedAt']);
+        allow delete: if false;
+      }
+
+      // Saved scenarios subcollection
+      match /scenarios/{scenarioId} {
+        allow get: if isValidId(userId) && isValidId(scenarioId) && (isOwner(userId) || isAdmin());
+        allow list: if isOwner(userId) && resource.data.ownerId == request.auth.uid;
+        allow create: if isValidId(userId) && isValidId(scenarioId)
+          && isVerifiedOwner(userId)
+          && isValidCloudScenario(incoming(), userId, scenarioId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time;
+        allow update: if isValidId(userId) && isValidId(scenarioId)
+          && isVerifiedOwner(userId)
+          && isValidCloudScenario(incoming(), userId, scenarioId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().id == existing().id
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'nombre', 'fecha', 'species', 'mode', 'costPerKgBasisPYG', 'config', 'result', 'updatedAt'
+          ]);
+        allow delete: if isValidId(userId) && isValidId(scenarioId) && isVerifiedOwner(userId);
+      }
+
+      // Custom / edited ingredients subcollection
+      match /ingredients/{ingredientId} {
+        allow get: if isValidId(userId) && isValidId(ingredientId) && (isOwner(userId) || isAdmin());
+        allow list: if isOwner(userId) && resource.data.ownerId == request.auth.uid;
+        allow create: if isValidId(userId) && isValidId(ingredientId)
+          && isVerifiedOwner(userId)
+          && isValidCloudIngredient(incoming(), userId, ingredientId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time;
+        allow update: if isValidId(userId) && isValidId(ingredientId)
+          && isVerifiedOwner(userId)
+          && isValidCloudIngredient(incoming(), userId, ingredientId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().id == existing().id
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'name', 'category', 'source', 'forRuminants', 'isCustom',
+            'composition', 'energy', 'minerals', 'aminoAcids', 'fattyAcids', 'note', 'updatedAt'
+          ]);
+        allow delete: if isValidId(userId) && isValidId(ingredientId) && isVerifiedOwner(userId);
+      }
+    }
+  }
+}

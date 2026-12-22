@@ -398,3 +398,162 @@ test('batch order metadata exports cleanly to CSV and WhatsApp summary', () => {
   const wa = buildWhatsAppBatchSummary(order, 'Broiler Inicial', 'PYG', 7800, { lotNumber: 'L-042' });
   assert.ok(wa.includes('AgroFeed Studio') && wa.includes('L-042'));
 });
+
+import {
+  DEFAULT_FX_RATES_PYG,
+  convertEnergyFromKcal,
+  formatEnergy,
+  formatMoneyIntl,
+  formatTempFromC,
+  formatWeightFromKg,
+} from '../domain/preferences';
+import { buildFormulaPdfDoc } from '../io/exporters';
+import { computeParetoFrontier } from './solver/pareto';
+
+test('vacunos CSV keeps exact 11-column alignment across header, rows, and TOTAL', () => {
+  const cfg = buildConfigFromPreset(getDefaultPreset('vacunos'), REFERENCE_PRICES_PYG);
+  const res = formulateRation(cfg, BASE_INGREDIENTS);
+  assert.equal(res.feasible, true);
+  const csv = buildFormulaCSV(res, cfg, { language: 'en', currency: 'USD', fxRatesPYG: DEFAULT_FX_RATES_PYG });
+  const lines = csv.replace(/^\uFEFF/, '').split('\r\n').filter((l) => l.length > 0);
+  const countCols = (line: string) => line.split('","').length;
+  const headerCols = countCols(lines[0]);
+  const totalCols = countCols(lines[lines.length - 1]);
+  assert.equal(headerCols, 11, `Expected 11 vacunos CSV columns, got ${headerCols}`);
+  assert.equal(totalCols, 11, `Expected 11 TOTAL columns, got ${totalCols}`);
+  assert.ok(lines[0].includes('Ingredient') && lines[0].includes('USD/kg'));
+});
+
+test('international preferences convert energy, weight, temperature, and 5 currencies accurately', () => {
+  assert.equal(Math.round(convertEnergyFromKcal(3000, 'kcal')), 3000);
+  assert.equal(convertEnergyFromKcal(3000, 'Mcal'), 3);
+  assert.ok(Math.abs(convertEnergyFromKcal(3000, 'MJ') - 12.552) < 0.001);
+  assert.equal(formatEnergy(3000, 'MJ'), '12.55 MJ/kg');
+  assert.ok(formatWeightFromKg(100, 'imperial', 1).endsWith(' lb'));
+  assert.equal(formatTempFromC(0, 'imperial'), '32.0 °F');
+  assert.ok(formatMoneyIntl(8450, 'EUR', DEFAULT_FX_RATES_PYG, 2, 'en').includes('€ 1.00'));
+  assert.ok(formatMoneyIntl(1380, 'BRL', DEFAULT_FX_RATES_PYG, 2, 'es').includes('R$'));
+
+  const cfgPyg = buildConfigFromPreset(getDefaultPreset('aves'), REFERENCE_PRICES_PYG);
+  const cfgUsd = { ...cfgPyg, currency: 'USD' as const, exchangeRate: 7800 };
+  const resPyg = formulateRation(cfgPyg, BASE_INGREDIENTS);
+  const resUsd = formulateRation(cfgUsd, BASE_INGREDIENTS);
+  assert.ok(
+    Math.abs(resPyg.costPerKgBasisPYG - resUsd.costPerKgBasisPYG) < 0.01,
+    'Canonical PYG diet cost must remain invariant when switching display currency'
+  );
+});
+
+test('buildFormulaPdfDoc outputs valid PDF binary in both ES and EN', () => {
+  const cfg = buildConfigFromPreset(getDefaultPreset('aves'), REFERENCE_PRICES_PYG);
+  const res = formulateRation(cfg, BASE_INGREDIENTS);
+  const pdfEs = buildFormulaPdfDoc(res, cfg, 'Broiler Inicial', {
+    language: 'es',
+    currency: 'PYG',
+    energyUnit: 'kcal',
+    facilityName: 'Planta Central',
+  });
+  const pdfEn = buildFormulaPdfDoc(res, cfg, 'Broiler Starter', {
+    language: 'en',
+    currency: 'USD',
+    energyUnit: 'MJ',
+    standard: 'cvb_eu',
+    facilityName: 'Global Nutrition Lab',
+  });
+  assert.ok(pdfEs.output('datauristring').startsWith('data:application/pdf'));
+  assert.ok(pdfEn.output('datauristring').startsWith('data:application/pdf'));
+  assert.ok(pdfEs.output('arraybuffer').byteLength > 2000);
+  assert.ok(pdfEn.output('arraybuffer').byteLength > 2000);
+});
+
+test('v4 optimization engines (min_cost, max_quality, max_roi, robust, goal_eco) solve cleanly across species', () => {
+  const baseCfg = buildConfigFromPreset(getDefaultPreset('aves'), REFERENCE_PRICES_PYG);
+  const minRes = formulateRation(baseCfg, BASE_INGREDIENTS);
+  assert.equal(minRes.feasible, true);
+  assert.equal(minRes.optimizationMeta?.mode, 'min_cost');
+
+  const cap = Math.round(minRes.costPerKgBasisPYG * 1.12);
+  const qualRes = formulateRation(
+    {
+      ...baseCfg,
+      solverStrategy: { mode: 'max_quality', budgetCapPYGPerKg: cap },
+    },
+    BASE_INGREDIENTS
+  );
+  assert.equal(qualRes.feasible, true);
+  assert.equal(qualRes.optimizationMeta?.mode, 'max_quality');
+  assert.ok(
+    (qualRes.optimizationMeta?.qualityIndexPct ?? 0) >=
+      (minRes.optimizationMeta?.qualityIndexPct ?? 0) - 0.1,
+    'Max quality should achieve at least baseline quality index'
+  );
+  assert.ok(qualRes.costPerKgBasisPYG <= cap + 5, 'Max quality must honor budget cap');
+
+  const roiRes = formulateRation(
+    { ...baseCfg, solverStrategy: { mode: 'max_roi' } },
+    BASE_INGREDIENTS
+  );
+  assert.equal(roiRes.feasible, true);
+  assert.equal(roiRes.optimizationMeta?.mode, 'max_roi');
+  assert.ok((roiRes.optimizationMeta?.valuePerCostRatio ?? 0) > 0);
+
+  const robustRes = formulateRation(
+    { ...baseCfg, solverStrategy: { mode: 'robust', confidenceLevel: 0.9 } },
+    BASE_INGREDIENTS
+  );
+  assert.equal(robustRes.feasible, true);
+  assert.equal(robustRes.optimizationMeta?.mode, 'robust');
+  assert.equal(robustRes.optimizationMeta?.confidencePct, 90);
+  assert.ok(
+    robustRes.costPerKgBasisPYG >= minRes.costPerKgBasisPYG - 5,
+    'Robust P90 formulation should not undercut nominal min-cost unless relaxed'
+  );
+
+  const ecoRes = formulateRation(
+    { ...baseCfg, solverStrategy: { mode: 'goal_eco' } },
+    BASE_INGREDIENTS
+  );
+  assert.equal(ecoRes.feasible, true);
+  assert.equal(ecoRes.optimizationMeta?.mode, 'goal_eco');
+  assert.ok((ecoRes.optimizationMeta?.ecoLoadScore ?? 0) > 0);
+
+  const pigEco = formulateRation(
+    {
+      ...buildConfigFromPreset(getDefaultPreset('cerdos'), REFERENCE_PRICES_PYG),
+      solverStrategy: { mode: 'max_roi' },
+    },
+    BASE_INGREDIENTS
+  );
+  assert.equal(pigEco.feasible, true);
+
+  const cowQuality = formulateRation(
+    {
+      ...buildConfigFromPreset(getDefaultPreset('vacunos'), REFERENCE_PRICES_PYG),
+      solverStrategy: { mode: 'max_quality' },
+    },
+    BASE_INGREDIENTS
+  );
+  assert.equal(cowQuality.feasible, true);
+});
+
+test('EN energyBasis solves directly in Net Energy and Pareto frontier yields valid knee point', () => {
+  const pigBase = buildConfigFromPreset(getDefaultPreset('cerdos'), REFERENCE_PRICES_PYG);
+  const pigEnRes = formulateRation(
+    { ...pigBase, energyBasis: 'EN' },
+    BASE_INGREDIENTS
+  );
+  assert.equal(pigEnRes.feasible, true);
+  assert.equal(pigEnRes.optimizationMeta?.energyBasisUsed, 'EN');
+  const enNutrient = pigEnRes.nutrients.find((n) => n.id === 'em_kcal_kg');
+  assert.ok(enNutrient && (enNutrient.actual ?? 0) > 1800 && (enNutrient.actual ?? 0) < 2800);
+
+  const broilerCfg = buildConfigFromPreset(getDefaultPreset('aves'), REFERENCE_PRICES_PYG);
+  const frontier = computeParetoFrontier(broilerCfg, BASE_INGREDIENTS);
+  assert.equal(frontier.length, 8);
+  const feasiblePts = frontier.filter((p) => p.feasible);
+  assert.ok(feasiblePts.length >= 4, `Expected >=4 feasible Pareto points, got ${feasiblePts.length}`);
+  const kneePts = feasiblePts.filter((p) => p.isKnee);
+  assert.equal(kneePts.length, 1, 'Pareto frontier should mark exactly one ROI knee point');
+});
+
+

@@ -1,8 +1,8 @@
 export type Species = 'aves' | 'cerdos' | 'vacunos';
 export type Basis = 'MN' | 'MS';
-export type Currency = 'PYG' | 'USD';
+export type Currency = 'PYG' | 'USD' | 'BRL' | 'EUR' | 'ARS';
 export type PriceUnit = 'kg' | 'ton';
-export type AppView = 'studio' | 'formulate' | 'ingredients' | 'scenarios';
+export type AppView = 'studio' | 'formulate' | 'ingredients' | 'scenarios' | 'settings';
 export type EnzymeType = 'xilanasa' | 'carbohidrasa' | 'proteasa';
 
 export interface Ingredient {
@@ -67,6 +67,53 @@ export interface RestrictionBound {
   max?: number | null;
 }
 
+export type OptimizationMode =
+  | 'min_cost'
+  | 'max_quality'
+  | 'max_roi'
+  | 'goal_eco'
+  | 'robust';
+
+export type ConfidenceLevel = 0.5 | 0.8 | 0.9 | 0.95;
+
+export interface QualityWeights {
+  energy: number;
+  aminoAcids: number;
+  minerals: number;
+}
+
+export interface SolverStrategyConfig {
+  mode: OptimizationMode;
+  budgetCapPYGPerKg?: number | null;
+  confidenceLevel?: ConfidenceLevel;
+  qualityWeights?: QualityWeights;
+  ecoPenalty?: { nWeight: number; pWeight: number };
+  advancedAAProfile?: boolean;
+  strictRumenGuards?: boolean;
+}
+
+export interface ParetoPoint {
+  factor: number;
+  qualityIndexPct: number;
+  costPerKgBasisPYG: number;
+  costPerTonBasisPYG: number;
+  valuePerCostRatio: number;
+  feasible: boolean;
+  isKnee?: boolean;
+}
+
+export interface OptimizationMeta {
+  mode: OptimizationMode;
+  qualityIndexPct: number;
+  valuePerCostRatio: number;
+  ecoLoadScore: number;
+  confidencePct: number;
+  energyBasisUsed: 'EM' | 'EN';
+  iterations: number;
+  budgetCapAppliedPYG: number | null;
+  note?: string;
+}
+
 export interface FormulationConfig {
   species: Species;
   category: string;
@@ -93,6 +140,7 @@ export interface FormulationConfig {
   enforceMinMaxByIngredient?: boolean;
   enforceRecommendationLimits?: boolean;
   energyBasis?: 'EM' | 'EN';
+  solverStrategy?: SolverStrategyConfig;
 }
 
 export interface FormulaRow {
@@ -223,6 +271,7 @@ export interface FormulationResult {
   rumen?: RumenSummary;
   cmsKgDay?: number | null;
   solvedAt: string;
+  optimizationMeta?: OptimizationMeta;
 }
 
 export type BatchStage =

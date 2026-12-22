@@ -1,0 +1,22 @@
+{
+  "byCategoryCVPct": {
+    "energetico": { "pb": 6.5, "em": 3.5, "ca": 12.0, "p": 8.0, "aa": 6.5, "fdn": 9.0 },
+    "proteico_veg": { "pb": 4.2, "em": 4.5, "ca": 10.0, "p": 7.5, "aa": 5.0, "fdn": 8.5 },
+    "proteico_anim": { "pb": 5.8, "em": 5.5, "ca": 11.5, "p": 10.5, "aa": 6.5, "fdn": 0.0 },
+    "grasa": { "pb": 0.0, "em": 2.0, "ca": 0.0, "p": 0.0, "aa": 0.0, "fdn": 0.0 },
+    "mineral": { "pb": 0.0, "em": 0.0, "ca": 2.5, "p": 2.5, "aa": 0.0, "fdn": 0.0 },
+    "lacteo": { "pb": 3.0, "em": 2.5, "ca": 5.0, "p": 4.0, "aa": 3.5, "fdn": 0.0 },
+    "levadura": { "pb": 4.5, "em": 4.0, "ca": 8.0, "p": 6.0, "aa": 5.0, "fdn": 6.0 },
+    "aa": { "pb": 0.5, "em": 0.5, "ca": 0.0, "p": 0.0, "aa": 0.5, "fdn": 0.0 },
+    "forraj": { "pb": 11.0, "em": 7.5, "ca": 14.0, "p": 12.0, "aa": 10.0, "fdn": 8.5 },
+    "aditivo": { "pb": 0.0, "em": 0.0, "ca": 1.0, "p": 1.0, "aa": 0.0, "fdn": 0.0 }
+  },
+  "byIngredientOverridesCVPct": {
+    "ddgs_maiz": { "pb": 8.5, "em": 6.5, "aa": 8.0 },
+    "expeller_soja": { "pb": 5.5, "em": 5.5, "aa": 6.0 },
+    "afrecho_trigo": { "pb": 7.0, "em": 6.0, "fdn": 8.0 },
+    "harina_carne_45": { "pb": 6.5, "em": 6.0, "ca": 12.5, "p": 11.5 },
+    "harina_plumas_80": { "pb": 6.0, "em": 5.5, "aa": 7.5 },
+    "silaje_maiz_planta": { "pb": 12.0, "em": 8.5, "fdn": 9.5 }
+  }
+}

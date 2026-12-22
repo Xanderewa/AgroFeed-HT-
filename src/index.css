@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 @import "@fontsource/plus-jakarta-sans/400.css";
 @import "@fontsource/plus-jakarta-sans/500.css";
 @import "@fontsource/plus-jakarta-sans/600.css";
@@ -10,15 +11,46 @@
 @theme {
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
-  --color-canvas: #f5f5f2;
+}
+
+/* Clinical Lab Light Theme */
+:root {
+  --color-canvas: #f2f4f3;
   --color-surface: #ffffff;
-  --color-surface-muted: #eeefe9;
-  --color-ink: #11211b;
-  --color-ink-muted: #52615b;
-  --color-accent: #1d4d3c;
-  --color-accent-hover: #14382b;
+  --color-surface-elevated: #f8faf9;
+  --color-surface-muted: #e6ebe8;
+  --color-ink: #0f1c18;
+  --color-ink-muted: #4b5c56;
+  --color-accent: #0f6e52;
+  --color-accent-hover: #0a523d;
+  --color-accent-soft: rgba(15, 110, 82, 0.12);
   --color-brass: #b08840;
-  --color-hairline: #dde0d8;
+  --color-hairline: #d4dcd7;
+  --color-studio-bg: #e7ebe8;
+  --color-danger: #c0392b;
+  --color-danger-soft: rgba(192, 57, 43, 0.1);
+  --color-warn: #b07a14;
+  --color-warn-soft: rgba(176, 122, 20, 0.12);
+}
+
+/* Obsidian Precision Dark Theme (Default Flagship) */
+.dark {
+  --color-canvas: #090d10;
+  --color-surface: #10161b;
+  --color-surface-elevated: #151d23;
+  --color-surface-muted: #1b252c;
+  --color-ink: #eef3f5;
+  --color-ink-muted: #8fa1ab;
+  --color-accent: #10b981;
+  --color-accent-hover: #0ea372;
+  --color-accent-soft: rgba(16, 185, 129, 0.14);
+  --color-brass: #d4ad63;
+  --color-hairline: #212d35;
+  --color-studio-bg: #0b1115;
+  --color-danger: #f06558;
+  --color-danger-soft: rgba(240, 101, 88, 0.14);
+  --color-warn: #e5a93c;
+  --color-warn-soft: rgba(229, 169, 60, 0.14);
 }
 
 @layer base {
@@ -30,6 +62,7 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: hidden;
+    transition: background-color 180ms ease, color 180ms ease;
   }
 
   button,
@@ -37,6 +70,11 @@
   select,
   input {
     -webkit-tap-highlight-color: transparent;
+  }
+
+  select option {
+    background-color: var(--color-surface);
+    color: var(--color-ink);
   }
 }
 
@@ -49,4 +87,23 @@
 }
 .pt-safe {
   padding-top: env(safe-area-inset-top, 0px);
+}
+
+/* Subtle engineering dot-grid canvas texture for precision dark/light headers */
+.tech-grid-bg {
+  background-image: radial-gradient(color-mix(in srgb, var(--color-hairline) 75%, transparent) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Compact high-precision scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-hairline);
+  border-radius: 999px;
 }

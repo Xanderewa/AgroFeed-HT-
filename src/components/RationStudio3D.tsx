@@ -14,6 +14,7 @@ interface RationStudio3DProps {
   onSelectRow: (id: string | null) => void;
   compact?: boolean;
   resetSignal?: number;
+  theme?: 'dark' | 'light';
 }
 
 const _vec3 = new THREE.Vector3();
@@ -168,12 +169,13 @@ export default function RationStudio3D({
   onSelectRow,
   compact = false,
   resetSignal = 0,
+  theme = 'dark',
 }: RationStudio3DProps) {
   const mountRef = useRef<HTMLDivElement | null>(null);
   const [webglFailed, setWebglFailed] = useState(false);
 
-  const propsRef = useRef({ rows, viewMode, selectedId, onSelectRow, compact });
-  propsRef.current = { rows, viewMode, selectedId, onSelectRow, compact };
+  const propsRef = useRef({ rows, viewMode, selectedId, onSelectRow, compact, theme });
+  propsRef.current = { rows, viewMode, selectedId, onSelectRow, compact, theme };
 
   const sceneApiRef = useRef<{
     rebuild: (refitCamera?: boolean) => void;
@@ -208,14 +210,16 @@ export default function RationStudio3D({
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     container.appendChild(renderer.domElement);
 
+    const isDark = (propsRef.current.theme ?? 'dark') === 'dark';
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color('#ECEEE9');
-    const fog = new THREE.Fog('#ECEEE9', 30, 75);
+    scene.background = new THREE.Color(isDark ? '#0B1115' : '#ECEEE9');
+    const fog = new THREE.Fog(isDark ? '#0B1115' : '#ECEEE9', 30, 75);
     scene.fog = fog;
 
     const pmrem = new THREE.PMREMGenerator(renderer);
     const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
     scene.environment = envTex;
+    scene.environmentIntensity = isDark ? 0.55 : 0.95;
     pmrem.dispose();
 
     const camera = new THREE.PerspectiveCamera(34, width / height, 0.1, 80);
@@ -231,11 +235,15 @@ export default function RationStudio3D({
     controls.maxPolarAngle = Math.PI * 0.485;
     controls.target.set(0, 1.35, 0);
 
-    // Three-point warm/cool studio lighting
-    const hemi = new THREE.HemisphereLight(0xf6f9fb, 0xc7c3b8, 0.95);
+    // Three-point warm/emerald studio lighting
+    const hemi = new THREE.HemisphereLight(
+      isDark ? 0xdbe9ef : 0xf6f9fb,
+      isDark ? 0x10181d : 0xc7c3b8,
+      isDark ? 0.85 : 0.95
+    );
     scene.add(hemi);
 
-    const key = new THREE.DirectionalLight(0xfff4df, 1.85);
+    const key = new THREE.DirectionalLight(0xfff4df, isDark ? 2.15 : 1.85);
     key.position.set(7, 11, 8);
     if (!isSoftwareGl) {
       key.castShadow = true;
@@ -251,15 +259,15 @@ export default function RationStudio3D({
     }
     scene.add(key);
 
-    const rim = new THREE.DirectionalLight(0xd9e8e3, 0.85);
+    const rim = new THREE.DirectionalLight(isDark ? 0x34d399 : 0xd9e8e3, isDark ? 1.15 : 0.85);
     rim.position.set(-7, 5, -7);
     scene.add(rim);
 
-    // Studio infinite floor
+    // Studio infinite floor + subtle precision ring grid in dark mode
     const floorMat = new THREE.MeshStandardMaterial({
-      color: 0xe6e8e2,
-      roughness: 0.92,
-      metalness: 0.02,
+      color: isDark ? 0x0c1318 : 0xe6e8e2,
+      roughness: isDark ? 0.65 : 0.92,
+      metalness: isDark ? 0.25 : 0.02,
     });
     const floor = new THREE.Mesh(new THREE.CircleGeometry(32, 48), floorMat);
     floor.rotation.x = -Math.PI / 2;
@@ -298,12 +306,12 @@ export default function RationStudio3D({
     });
     plinthGeo.rotateX(Math.PI / 2);
     const plinthMat = new THREE.MeshStandardMaterial({
-      color: 0xffffff,
+      color: isDark ? 0x1a242b : 0xffffff,
       map: trav.map,
       bumpMap: trav.bumpMap,
-      bumpScale: 0.012,
-      roughness: 0.84,
-      metalness: 0.03,
+      bumpScale: 0.016,
+      roughness: isDark ? 0.56 : 0.84,
+      metalness: isDark ? 0.28 : 0.03,
     });
     const plinth = new THREE.Mesh(plinthGeo, plinthMat);
     plinth.position.y = plinthH + 0.045;
@@ -314,19 +322,19 @@ export default function RationStudio3D({
 
     // Shared PBR studio metals & glass
     const aluminumMat = new THREE.MeshStandardMaterial({
-      color: 0xcbd1cd,
-      metalness: 0.88,
-      roughness: 0.24,
+      color: isDark ? 0x9aa8b0 : 0xcbd1cd,
+      metalness: 0.9,
+      roughness: 0.22,
     });
     const brassMat = new THREE.MeshStandardMaterial({
-      color: 0xb79049,
-      metalness: 0.86,
-      roughness: 0.28,
+      color: isDark ? 0xd4ad63 : 0xb79049,
+      metalness: 0.88,
+      roughness: 0.26,
     });
     const brassHighlightMat = new THREE.MeshStandardMaterial({
-      color: 0x1d4d3c,
+      color: isDark ? 0x10b981 : 0x1d4d3c,
       metalness: 0.45,
-      roughness: 0.35,
+      roughness: 0.3,
     });
     const glassMat = new THREE.MeshPhysicalMaterial({
       color: 0xf6fbf9,
@@ -1010,7 +1018,7 @@ export default function RationStudio3D({
       }
       sceneApiRef.current = null;
     };
-  }, [compact]);
+  }, [compact, theme]);
 
   useEffect(() => {
     sceneApiRef.current?.rebuild(false);
@@ -1026,10 +1034,10 @@ export default function RationStudio3D({
 
   if (webglFailed) {
     return (
-      <div className="relative w-full h-full bg-[#ECEEE9] overflow-hidden">
+      <div className="relative w-full h-full bg-[var(--color-studio-bg)] overflow-hidden">
         <img
           src={HERO_STUDIO_URL}
-          alt="Estudio de formulación de raciones AgroFeed"
+          alt="AgroFeed Studio"
           referrerPolicy="no-referrer"
           className="w-full h-full object-cover"
         />

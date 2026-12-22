@@ -1,15 +1,18 @@
 import { useState } from 'react';
-import { CATEGORY_COLORS, formatMoney } from '../data';
+import { CATEGORY_COLORS } from '../data';
+import { formatMoneyIntl, type Language } from '../domain/preferences';
 import type { Currency, FormulaRow, NutrientCheck } from '../domain/types';
 
 export function CostBreakdownChart({
   rows,
   currency,
-  exchangeRate,
+  fxRatesPYG,
+  lang = 'es',
 }: {
   rows: FormulaRow[];
   currency: Currency;
-  exchangeRate: number;
+  fxRatesPYG?: Partial<Record<Currency, number>>;
+  lang?: Language;
 }) {
   const [hovered, setHovered] = useState<string | null>(null);
   const top = [...rows]
@@ -18,7 +21,11 @@ export function CostBreakdownChart({
     .slice(0, 7);
 
   if (top.length === 0) {
-    return <p className="text-sm text-[var(--color-ink-muted)] py-6">Sin costos para graficar.</p>;
+    return (
+      <p className="text-sm text-[var(--color-ink-muted)] py-6">
+        {lang === 'en' ? 'No costs to chart.' : 'Sin costos para graficar.'}
+      </p>
+    );
   }
 
   const maxShare = Math.max(...top.map((r) => r.costSharePct), 1);
@@ -37,10 +44,10 @@ export function CostBreakdownChart({
             <div className="flex items-baseline justify-between gap-3 text-sm">
               <span className="truncate font-medium text-[var(--color-ink)]">
                 {r.name}
-                {r.isFixed ? ' (fijo)' : ''}
+                {r.isFixed ? (lang === 'en' ? ' (fixed)' : ' (fijo)') : ''}
               </span>
               <span className="font-mono text-xs tabular-nums text-[var(--color-ink-muted)] whitespace-nowrap shrink-0">
-                {formatMoney(r.costPerKgBasisPYG, currency, exchangeRate)} · {r.costSharePct.toFixed(1)}%
+                {formatMoneyIntl(r.costPerKgBasisPYG, currency, fxRatesPYG, undefined, lang)} · {r.costSharePct.toFixed(1)}%
               </span>
             </div>
             <div className="h-2 w-full bg-[var(--color-surface-muted)] rounded-full overflow-hidden">
@@ -48,7 +55,7 @@ export function CostBreakdownChart({
                 className="h-full rounded-full transition-all duration-200"
                 style={{
                   width: `${Math.max((r.costSharePct / maxShare) * 100, 2)}%`,
-                  backgroundColor: CATEGORY_COLORS[r.category] ?? '#1d4d3c',
+                  backgroundColor: CATEGORY_COLORS[r.category] ?? 'var(--color-accent)',
                   opacity: hovered && !isHot ? 0.55 : 1,
                 }}
               />
@@ -60,10 +67,20 @@ export function CostBreakdownChart({
   );
 }
 
-export function NutrientBalanceChart({ nutrients }: { nutrients: NutrientCheck[] }) {
+export function NutrientBalanceChart({
+  nutrients,
+  lang = 'es',
+}: {
+  nutrients: NutrientCheck[];
+  lang?: Language;
+}) {
   const withTarget = nutrients.filter((n) => n.targetMin != null && n.targetMin > 0 && n.actual != null);
   if (withTarget.length === 0) {
-    return <p className="text-sm text-[var(--color-ink-muted)] py-6">Sin objetivos nutricionales activos.</p>;
+    return (
+      <p className="text-sm text-[var(--color-ink-muted)] py-6">
+        {lang === 'en' ? 'No active nutritional targets.' : 'Sin objetivos nutricionales activos.'}
+      </p>
+    );
   }
 
   return (
@@ -73,10 +90,10 @@ export function NutrientBalanceChart({ nutrients }: { nutrients: NutrientCheck[]
         const pctWidth = Math.min(Math.max(ratio * 72, 4), 100);
         const barColor =
           n.status === 'ok'
-            ? '#1d4d3c'
+            ? 'var(--color-accent)'
             : n.status === 'warn'
-            ? '#b08840'
-            : '#b43c32';
+            ? 'var(--color-warn)'
+            : 'var(--color-danger)';
         return (
           <div key={n.id} className="space-y-1">
             <div className="flex items-baseline justify-between gap-2 text-xs">
@@ -92,9 +109,8 @@ export function NutrientBalanceChart({ nutrients }: { nutrients: NutrientCheck[]
                 className="h-full rounded-full transition-all duration-200"
                 style={{ width: `${pctWidth}%`, backgroundColor: barColor }}
               />
-              {/* Target reference tick at 72% representing 100% of requirement */}
               <div
-                className="absolute top-0 bottom-0 w-0.5 bg-[var(--color-ink)]/40"
+                className="absolute top-0 bottom-0 w-0.5 bg-[var(--color-ink)]/50"
                 style={{ left: '72%' }}
                 aria-hidden="true"
               />

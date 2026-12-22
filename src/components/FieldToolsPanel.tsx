@@ -1,29 +1,34 @@
 import { useMemo, useState } from 'react';
 import { ThermometerSun, FlaskConical } from 'lucide-react';
-import { formatMoney } from '../data';
+import {
+  formatMoneyIntl,
+  formatTempFromC,
+  formatWeightFromKg,
+  type AppPreferences,
+} from '../domain/preferences';
+import { t } from '../i18n';
 import { buildMineralSupplement, calculateTHI } from '../core/field-tools';
-import type { Currency } from '../domain/types';
 
 interface FieldToolsPanelProps {
-  currency: Currency;
-  exchangeRate: number;
+  prefs: AppPreferences;
   ambientTemp: number | null;
   onApplyThermalToFormula: (tempC: number, debMeq: number) => void;
 }
 
 export default function FieldToolsPanel({
-  currency,
-  exchangeRate,
+  prefs,
   ambientTemp,
   onApplyThermalToFormula,
 }: FieldToolsPanelProps) {
   const [tool, setTool] = useState<'thi' | 'suplemento'>('thi');
+  const lang = prefs.language;
+  const en = lang === 'en';
 
-  // THI state
+  // THI state (canonical °C internally)
   const [tempC, setTempC] = useState<number>(ambientTemp ?? 31);
   const [humidityPct, setHumidityPct] = useState<number>(70);
 
-  // Mineral/protein supplement state (Paraguay pasture standard)
+  // Mineral/protein supplement state
   const [animalWeightKg, setAnimalWeightKg] = useState(320);
   const [dailyIntakeG, setDailyIntakeG] = useState(300);
   const [batchKg, setBatchKg] = useState(1000);
@@ -96,39 +101,42 @@ export default function FieldToolsPanel({
   const inputCls =
     'w-full h-9 px-2.5 rounded-lg bg-[var(--color-surface)] border border-[var(--color-hairline)] font-mono text-xs tabular-nums text-[var(--color-ink)]';
 
-  const thiBadgeCls =
+  const thiToneCls =
     thiRes.level === 'confort'
-      ? 'bg-[#1d4d3c]/12 text-[#1d4d3c]'
+      ? 'text-[var(--color-accent)]'
       : thiRes.level === 'leve'
-      ? 'bg-[#b79049]/15 text-[#7a5a1e]'
-      : 'bg-[#b43c32]/12 text-[#8a2820]';
+      ? 'text-[var(--color-warn)]'
+      : 'text-[var(--color-danger)]';
+
+  const displayTemp =
+    prefs.unitSystem === 'imperial' ? Number(((tempC * 9) / 5 + 32).toFixed(1)) : tempC;
 
   return (
     <div className="space-y-5 pt-2">
-      <div className="flex gap-1 p-1 rounded-xl bg-[var(--color-surface-muted)] w-fit" role="tablist">
+      <div className="flex gap-1 p-1 rounded-xl bg-[var(--color-surface-muted)] w-fit border border-[var(--color-hairline)]" role="tablist">
         <button
           type="button"
           role="tab"
           aria-selected={tool === 'thi'}
           onClick={() => setTool('thi')}
-          className={`inline-flex items-center gap-1.5 min-h-[34px] px-3 text-xs font-medium rounded-lg ${
-            tool === 'thi' ? 'bg-[var(--color-surface)] text-[var(--color-ink)] shadow-xs' : 'text-[var(--color-ink-muted)]'
+          className={`inline-flex items-center gap-1.5 min-h-[34px] px-3 text-xs font-medium rounded-lg whitespace-nowrap transition-colors ${
+            tool === 'thi' ? 'bg-[var(--color-surface)] text-[var(--color-ink)]' : 'text-[var(--color-ink-muted)] hover:text-[var(--color-ink)]'
           }`}
         >
           <ThermometerSun className="w-3.5 h-3.5" />
-          Estrés térmico (THI)
+          {t(lang, 'fieldThi')}
         </button>
         <button
           type="button"
           role="tab"
           aria-selected={tool === 'suplemento'}
           onClick={() => setTool('suplemento')}
-          className={`inline-flex items-center gap-1.5 min-h-[34px] px-3 text-xs font-medium rounded-lg ${
-            tool === 'suplemento' ? 'bg-[var(--color-surface)] text-[var(--color-ink)] shadow-xs' : 'text-[var(--color-ink-muted)]'
+          className={`inline-flex items-center gap-1.5 min-h-[34px] px-3 text-xs font-medium rounded-lg whitespace-nowrap transition-colors ${
+            tool === 'suplemento' ? 'bg-[var(--color-surface)] text-[var(--color-ink)]' : 'text-[var(--color-ink-muted)] hover:text-[var(--color-ink)]'
           }`}
         >
           <FlaskConical className="w-3.5 h-3.5" />
-          Proteinado (g/d)
+          {t(lang, 'fieldSupp')}
         </button>
       </div>
 
@@ -136,17 +144,22 @@ export default function FieldToolsPanel({
         <div className="space-y-4">
           <div className="grid grid-cols-2 gap-3 max-w-md">
             <label className="block">
-              <span className={labelCls}>Temperatura (°C)</span>
+              <span className={labelCls}>
+                {t(lang, 'temperature')} ({prefs.unitSystem === 'imperial' ? '°F' : '°C'})
+              </span>
               <input
                 type="number"
                 step={0.5}
-                value={tempC}
-                onChange={(e) => setTempC(Number(e.target.value) || 0)}
+                value={displayTemp}
+                onChange={(e) => {
+                  const val = Number(e.target.value) || 0;
+                  setTempC(prefs.unitSystem === 'imperial' ? ((val - 32) * 5) / 9 : val);
+                }}
                 className={inputCls}
               />
             </label>
             <label className="block">
-              <span className={labelCls}>Humedad relativa (%)</span>
+              <span className={labelCls}>{t(lang, 'humidity')}</span>
               <input
                 type="number"
                 min={5}
@@ -159,34 +172,34 @@ export default function FieldToolsPanel({
           </div>
 
           <div className="p-4 rounded-2xl border border-[var(--color-hairline)] bg-[var(--color-surface)] space-y-3">
-            <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
               <div>
-                <span className="text-xs text-[var(--color-ink-muted)] block">Índice THI (NRC / Thom)</span>
+                <span className="text-xs text-[var(--color-ink-muted)] block">{t(lang, 'thiIndex')}</span>
                 <span className="text-3xl font-mono tabular-nums font-semibold text-[var(--color-ink)]">
                   {thiRes.thi}
                 </span>
               </div>
-              <span className={`px-3 py-1 rounded-full text-xs font-medium ${thiBadgeCls}`}>
+              <span className={`text-xs font-semibold uppercase tracking-wide ${thiToneCls}`}>
                 {thiRes.label}
               </span>
             </div>
 
-            <div className="grid grid-cols-3 gap-3 pt-2 border-t border-[var(--color-hairline)] text-xs">
+            <div className="grid grid-cols-3 gap-3 pt-3 border-t border-[var(--color-hairline)] text-xs">
               <div>
-                <span className="text-[var(--color-ink-muted)] block">Caída consumo est.</span>
+                <span className="text-[var(--color-ink-muted)] block">{t(lang, 'intakeDrop')}</span>
                 <span className="font-mono tabular-nums font-semibold text-[var(--color-ink)]">
                   -{thiRes.intakeDropPct}%
                 </span>
               </div>
               <div>
-                <span className="text-[var(--color-ink-muted)] block">Densidad EM sugerida</span>
+                <span className="text-[var(--color-ink-muted)] block">{t(lang, 'energyBoost')}</span>
                 <span className="font-mono tabular-nums font-semibold text-[var(--color-ink)]">
                   +{thiRes.energyBoostPct}%
                 </span>
               </div>
               <div>
-                <span className="text-[var(--color-ink-muted)] block">dEB sugerido</span>
-                <span className="font-mono tabular-nums font-semibold text-[var(--color-ink)]">
+                <span className="text-[var(--color-ink-muted)] block">{t(lang, 'debSuggested')}</span>
+                <span className="font-mono tabular-nums font-semibold text-[var(--color-brass)]">
                   {thiRes.debSuggestedMeq} mEq/kg
                 </span>
               </div>
@@ -196,10 +209,10 @@ export default function FieldToolsPanel({
 
             <button
               type="button"
-              onClick={() => onApplyThermalToFormula(tempC, thiRes.debSuggestedMeq)}
-              className="min-h-[38px] px-4 rounded-lg bg-[var(--color-accent)] text-white text-xs font-medium hover:bg-[var(--color-accent-hover)]"
+              onClick={() => onApplyThermalToFormula(Number(tempC.toFixed(1)), thiRes.debSuggestedMeq)}
+              className="min-h-[38px] px-4 rounded-lg bg-[var(--color-accent)] text-white dark:text-[#04140e] text-xs font-semibold hover:bg-[var(--color-accent-hover)] transition-colors"
             >
-              Aplicar {tempC}°C y dEB {thiRes.debSuggestedMeq} a la fórmula
+              {t(lang, 'applyThermal')}: {formatTempFromC(tempC, prefs.unitSystem)} · dEB {thiRes.debSuggestedMeq}
             </button>
           </div>
         </div>
@@ -210,16 +223,16 @@ export default function FieldToolsPanel({
           <div className="flex flex-wrap gap-1.5">
             {(
               [
-                ['mineral', 'Sal mineral (100 g/d)'],
-                ['proteinado', 'Proteinado seca (300 g/d)'],
-                ['energetico', 'Proteico-energético (900 g/d)'],
+                ['mineral', en ? 'Mineral salt (100 g/d)' : 'Sal mineral (100 g/d)'],
+                ['proteinado', en ? 'Dry-season protein (300 g/d)' : 'Proteinado seca (300 g/d)'],
+                ['energetico', en ? 'Protein-energy (900 g/d)' : 'Proteico-energético (900 g/d)'],
               ] as const
             ).map(([id, label]) => (
               <button
                 key={id}
                 type="button"
                 onClick={() => applyPreset(id)}
-                className="text-xs px-2.5 py-1.5 rounded-lg border border-[var(--color-hairline)] bg-[var(--color-surface)] text-[var(--color-ink-muted)] hover:text-[var(--color-ink)] hover:border-[var(--color-accent)]"
+                className="text-xs px-2.5 py-1.5 rounded-lg border border-[var(--color-hairline)] bg-[var(--color-surface)] text-[var(--color-ink-muted)] hover:text-[var(--color-ink)] hover:border-[var(--color-accent)] transition-colors"
               >
                 {label}
               </button>
@@ -228,29 +241,29 @@ export default function FieldToolsPanel({
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             <label className="block">
-              <span className={labelCls}>Peso animal (kg PV)</span>
+              <span className={labelCls}>{t(lang, 'animalWeight')} (kg)</span>
               <input type="number" min={80} value={animalWeightKg} onChange={(e) => setAnimalWeightKg(Number(e.target.value) || 300)} className={inputCls} />
             </label>
             <label className="block">
-              <span className={labelCls}>Consumo (g/cab/día)</span>
+              <span className={labelCls}>{t(lang, 'dailyIntakeG')}</span>
               <input type="number" min={20} step={10} value={dailyIntakeG} onChange={(e) => setDailyIntakeG(Number(e.target.value) || 100)} className={inputCls} />
             </label>
             <label className="block">
-              <span className={labelCls}>PB concentrado (%)</span>
+              <span className={labelCls}>{t(lang, 'concPb')}</span>
               <input type="number" min={0} max={60} value={concentratePbPct} onChange={(e) => setConcentratePbPct(Number(e.target.value) || 0)} className={inputCls} />
             </label>
             <label className="block">
-              <span className={labelCls}>Bolsa / mezcla (kg)</span>
+              <span className={labelCls}>{t(lang, 'bagMixKg')} (kg)</span>
               <input type="number" min={50} step={50} value={batchKg} onChange={(e) => setBatchKg(Number(e.target.value) || 100)} className={inputCls} />
             </label>
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2 border-t border-[var(--color-hairline)]">
             {[
-              { label: 'Sal blanca %', pct: saltPct, setPct: setSaltPct, price: saltPrice, setPrice: setSaltPrice },
-              { label: 'Urea %', pct: ureaPct, setPct: setUreaPct, price: ureaPrice, setPrice: setUreaPrice },
-              { label: 'Concentrado %', pct: concentratePct, setPct: setConcentratePct, price: concPrice, setPrice: setConcPrice },
-              { label: 'Núcleo mineral %', pct: mineralPackPct, setPct: setMineralPackPct, price: minPrice, setPrice: setMinPrice },
+              { label: en ? 'White salt %' : 'Sal blanca %', pct: saltPct, setPct: setSaltPct, price: saltPrice, setPrice: setSaltPrice },
+              { label: en ? 'Urea %' : 'Urea %', pct: ureaPct, setPct: setUreaPct, price: ureaPrice, setPrice: setUreaPrice },
+              { label: en ? 'Concentrate %' : 'Concentrado %', pct: concentratePct, setPct: setConcentratePct, price: concPrice, setPrice: setConcPrice },
+              { label: en ? 'Mineral premix %' : 'Núcleo mineral %', pct: mineralPackPct, setPct: setMineralPackPct, price: minPrice, setPrice: setMinPrice },
             ].map((row) => (
               <div key={row.label} className="space-y-1.5">
                 <label className="block">
@@ -258,7 +271,7 @@ export default function FieldToolsPanel({
                   <input type="number" min={0} max={100} value={row.pct} onChange={(e) => row.setPct(Math.max(0, Number(e.target.value) || 0))} className={inputCls} />
                 </label>
                 <label className="block">
-                  <span className="text-[10px] text-[var(--color-ink-muted)] block">Gs/kg</span>
+                  <span className="text-[10px] text-[var(--color-ink-muted)] block">PYG/kg</span>
                   <input type="number" min={0} step={100} value={row.price} onChange={(e) => row.setPrice(Math.max(0, Number(e.target.value) || 0))} className={inputCls} />
                 </label>
               </div>
@@ -269,8 +282,8 @@ export default function FieldToolsPanel({
             <div
               className={`px-3.5 py-2.5 rounded-xl border text-xs ${
                 suppRes.ureaSafety === 'alto'
-                  ? 'bg-[#b43c32]/10 border-[#b43c32]/35 text-[#7d251e]'
-                  : 'bg-[#b79049]/12 border-[#b79049]/35 text-[#5d471f]'
+                  ? 'bg-[var(--color-danger)]/10 border-[var(--color-danger)]/35 text-[var(--color-danger)]'
+                  : 'bg-[var(--color-warn)]/12 border-[var(--color-warn)]/35 text-[var(--color-warn)]'
               }`}
             >
               {suppRes.warning}
@@ -279,32 +292,32 @@ export default function FieldToolsPanel({
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             <div className="p-3 rounded-xl border border-[var(--color-hairline)] bg-[var(--color-surface)]">
-              <span className="text-[11px] text-[var(--color-ink-muted)] block">Costo / kg</span>
+              <span className="text-[11px] text-[var(--color-ink-muted)] block">{t(lang, 'kpiCostKg')} / kg</span>
               <span className="font-mono tabular-nums text-sm font-semibold text-[var(--color-ink)]">
-                {formatMoney(suppRes.costPerKgPYG, currency, exchangeRate, 0)}
+                {formatMoneyIntl(suppRes.costPerKgPYG, prefs.currency, prefs.fxRatesPYG, undefined, lang)}
               </span>
             </div>
             <div className="p-3 rounded-xl border border-[var(--color-hairline)] bg-[var(--color-surface)]">
-              <span className="text-[11px] text-[var(--color-ink-muted)] block">Gs / cab / día</span>
+              <span className="text-[11px] text-[var(--color-ink-muted)] block">{t(lang, 'costPerHeadDay')}</span>
               <span className="font-mono tabular-nums text-sm font-semibold text-[var(--color-accent)]">
-                {formatMoney(suppRes.costPerHeadDayPYG, currency, exchangeRate, 0)}
+                {formatMoneyIntl(suppRes.costPerHeadDayPYG, prefs.currency, prefs.fxRatesPYG, undefined, lang)}
               </span>
             </div>
             <div className="p-3 rounded-xl border border-[var(--color-hairline)] bg-[var(--color-surface)]">
-              <span className="text-[11px] text-[var(--color-ink-muted)] block">PB equiv. est.</span>
+              <span className="text-[11px] text-[var(--color-ink-muted)] block">{t(lang, 'pbEquiv')}</span>
               <span className="font-mono tabular-nums text-sm font-semibold text-[var(--color-ink)]">
                 {suppRes.estimatedTotalPbPct}%
               </span>
             </div>
             <div className="p-3 rounded-xl border border-[var(--color-hairline)] bg-[var(--color-surface)]">
-              <span className="text-[11px] text-[var(--color-ink-muted)] block">Urea / 100 kg PV</span>
+              <span className="text-[11px] text-[var(--color-ink-muted)] block">{t(lang, 'ureaPer100')}</span>
               <span
                 className={`font-mono tabular-nums text-sm font-semibold ${
                   suppRes.ureaSafety === 'alto'
-                    ? 'text-[#b43c32]'
+                    ? 'text-[var(--color-danger)]'
                     : suppRes.ureaSafety === 'precaucion'
-                    ? 'text-[#9c7328]'
-                    : 'text-[#1d4d3c]'
+                    ? 'text-[var(--color-warn)]'
+                    : 'text-[var(--color-accent)]'
                 }`}
               >
                 {suppRes.ureaGPer100KgBW} g
@@ -316,10 +329,12 @@ export default function FieldToolsPanel({
             <table className="w-full text-xs border-collapse">
               <thead>
                 <tr className="text-left text-[var(--color-ink-muted)] border-b border-[var(--color-hairline)]">
-                  <th className="py-2 pr-2 font-medium">Componente</th>
+                  <th className="py-2 pr-2 font-medium">{en ? 'Component' : 'Componente'}</th>
                   <th className="py-2 px-2 font-medium text-right">%</th>
-                  <th className="py-2 px-2 font-medium text-right">kg / {batchKg} kg</th>
-                  <th className="py-2 pl-2 font-medium text-right">g / cab / día</th>
+                  <th className="py-2 px-2 font-medium text-right">
+                    {formatWeightFromKg(batchKg, prefs.unitSystem, 0)}
+                  </th>
+                  <th className="py-2 pl-2 font-medium text-right">g / cab / d</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[var(--color-hairline)] font-mono tabular-nums">
@@ -327,7 +342,9 @@ export default function FieldToolsPanel({
                   <tr key={r.id}>
                     <td className="py-2 pr-2 font-sans text-[var(--color-ink)]">{r.label}</td>
                     <td className="py-2 px-2 text-right">{r.pct.toFixed(1)}%</td>
-                    <td className="py-2 px-2 text-right font-semibold">{r.kgPerBatch.toFixed(1)}</td>
+                    <td className="py-2 px-2 text-right font-semibold">
+                      {formatWeightFromKg(r.kgPerBatch, prefs.unitSystem, 1)}
+                    </td>
                     <td className="py-2 pl-2 text-right text-[var(--color-ink-muted)]">{r.gPerHeadDay.toFixed(1)} g</td>
                   </tr>
                 ))}

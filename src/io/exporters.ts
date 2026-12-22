@@ -1,69 +1,124 @@
 import { jsPDF } from 'jspdf';
-import { formatMoney } from '../data';
-import type { FormulationConfig, FormulationResult } from '../domain/types';
+import {
+  CURRENCY_META,
+  DEFAULT_FX_RATES_PYG,
+  NUTRITION_STANDARDS,
+  convertFromPYG,
+  formatEnergy,
+  formatMoneyIntl,
+  type AppPreferences,
+  type Language,
+} from '../domain/preferences';
+import type { BatchOrder, Currency, FormulationConfig, FormulationResult, MultiBlendResult } from '../domain/types';
+import { savePdfExport, saveTextExport, shareTextOrFile, type ExportOutcome } from './native-export';
 
 function csvCell(value: string | number | null | undefined): string {
   const s = value == null ? '' : String(value);
   return `"${s.replace(/"/g, '""')}"`;
 }
 
+function getRates(currency: Currency, exchangeRate: number, fxRates?: Partial<Record<Currency, number>>): Partial<Record<Currency, number>> {
+  return {
+    ...DEFAULT_FX_RATES_PYG,
+    ...(fxRates ?? {}),
+    ...(currency === 'USD' && exchangeRate > 0 ? { USD: exchangeRate } : {}),
+  };
+}
+
+function moneyUnitStr(
+  amountPYG: number | null | undefined,
+  currency: Currency,
+  rates: Partial<Record<Currency, number>>,
+  decimals?: number
+): string {
+  if (amountPYG == null || !Number.isFinite(amountPYG)) return '';
+  const val = convertFromPYG(amountPYG, currency, rates);
+  const d = decimals ?? CURRENCY_META[currency].defaultDecimals;
+  return val.toFixed(d);
+}
+
 /**
- * Pure CSV builder — preserves exact parity with formulated cost INCLUDING fixed values
- * and strict MN/MS columns for vacunos.
+ * Pure CSV builder — preserves exact parity with formulated cost INCLUDING fixed values,
+ * strict MN/MS columns for vacunos (fixed 11-column TOTAL row alignment!), and ES/EN headers.
  */
-export function buildFormulaCSV(result: FormulationResult, config: FormulationConfig): string {
-  const ex = config.exchangeRate;
-  const cur = config.currency;
+export function buildFormulaCSV(
+  result: FormulationResult,
+  config: FormulationConfig,
+  prefs?: Partial<AppPreferences>
+): string {
+  const lang: Language = prefs?.language === 'en' ? 'en' : 'es';
+  const cur: Currency = prefs?.currency ?? config.currency;
+  const rates = getRates(cur, config.exchangeRate, prefs?.fxRatesPYG);
+  const isCattle = result.species === 'vacunos';
+  const en = lang === 'en';
+
   const header = [
-    'Ingrediente',
-    'Tipo',
+    en ? 'Ingredient' : 'Ingrediente',
+    en ? 'Type' : 'Tipo',
     `% ${result.basis}`,
-    '% MS',
-    '% MN',
-    'MS %',
-    result.species === 'vacunos' ? 'kg MS/día' : '',
-    result.species === 'vacunos' ? 'kg MN/día' : '',
-    `Precio ${cur}/kg (${result.basis})`,
-    `Aporte ${cur}/kg`,
-    '% del costo',
-  ].filter(Boolean);
+    en ? '% DM' : '% MS',
+    en ? '% AF' : '% MN',
+    en ? 'DM %' : 'MS %',
+    ...(isCattle ? [en ? 'kg DM/day' : 'kg MS/día', en ? 'kg AF/day' : 'kg MN/día'] : []),
+    `${en ? 'Price' : 'Precio'} ${cur}/kg (${result.basis})`,
+    `${en ? 'Cost share' : 'Aporte'} ${cur}/kg`,
+    en ? '% of cost' : '% del costo',
+  ];
 
   const lines = [header.map(csvCell).join(',')];
 
   for (const r of result.rows) {
-    const priceUnit = r.pricePerKgBasisPYG != null ? (cur === 'USD' ? (r.pricePerKgBasisPYG / ex).toFixed(4) : Math.round(r.pricePerKgBasisPYG)) : '';
-    const costUnit = r.costPerKgBasisPYG != null ? (cur === 'USD' ? (r.costPerKgBasisPYG / ex).toFixed(4) : r.costPerKgBasisPYG.toFixed(2)) : '';
     const cells = [
       r.name,
-      r.isFixed ? 'Fijo / Aditivo' : 'Variable',
+      r.isFixed ? (en ? 'Fixed / Additive' : 'Fijo / Aditivo') : (en ? 'Variable' : 'Variable'),
       r.pct.toFixed(3),
       r.pctMS.toFixed(3),
       r.pctMN.toFixed(3),
       r.dmPct.toFixed(1),
-      ...(result.species === 'vacunos' ? [r.kgMSday ?? '', r.kgMNday ?? ''] : []),
-      priceUnit,
-      costUnit,
+      ...(isCattle ? [r.kgMSday ?? '', r.kgMNday ?? ''] : []),
+      moneyUnitStr(r.pricePerKgBasisPYG, cur, rates),
+      moneyUnitStr(r.costPerKgBasisPYG, cur, rates, Math.max(CURRENCY_META[cur].defaultDecimals, 2)),
       r.costSharePct.toFixed(2),
     ];
     lines.push(cells.map(csvCell).join(','));
   }
 
-  const totalCost = cur === 'USD' ? +(result.costPerKgBasisPYG / ex).toFixed(4) : +result.costPerKgBasisPYG.toFixed(2);
+  const totalCost = moneyUnitStr(result.costPerKgBasisPYG, cur, rates, Math.max(CURRENCY_META[cur].defaultDecimals, 2));
   lines.push('');
-  lines.push(['TOTAL', result.basis, '100.000', '', '', '', '', totalCost, '100.00'].map(csvCell).join(','));
+  const totalCells = [
+    'TOTAL',
+    result.basis,
+    '100.000',
+    '',
+    '',
+    '',
+    ...(isCattle ? [result.cmsKgDay ?? '', ''] : []),
+    '',
+    totalCost,
+    '100.00',
+  ];
+  lines.push(totalCells.map(csvCell).join(','));
   return '\uFEFF' + lines.join('\r\n');
 }
 
-export function buildFormulaJSON(result: FormulationResult, config: FormulationConfig): string {
+export function buildFormulaJSON(
+  result: FormulationResult,
+  config: FormulationConfig,
+  prefs?: Partial<AppPreferences>
+): string {
   return JSON.stringify(
     {
       app: 'AgroFeed Studio',
-      version: '1.0.0',
+      version: '3.0.0',
       exportedAt: new Date().toISOString(),
+      facility: prefs?.facilityName ?? 'AgroFeed Studio',
+      language: prefs?.language ?? 'es',
+      standard: prefs?.standard ?? 'rostagno_2024',
+      energyUnit: prefs?.energyUnit ?? 'kcal',
+      currency: prefs?.currency ?? config.currency,
+      exchangeRatesPYG: getRates(prefs?.currency ?? config.currency, config.exchangeRate, prefs?.fxRatesPYG),
       species: result.species,
       basis: result.basis,
-      currency: config.currency,
-      exchangeRatePYG: config.exchangeRate,
       config: {
         category: config.category,
         phase: config.phase,
@@ -81,88 +136,293 @@ export function buildFormulaJSON(result: FormulationResult, config: FormulationC
   );
 }
 
-export function downloadTextFile(filename: string, content: string, mimeType: string): void {
-  const blob = new Blob([content], { type: mimeType });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = filename;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  window.setTimeout(() => URL.revokeObjectURL(url), 500);
+/** Draw executive dark-obsidian + brushed-brass PDF header & footers */
+function drawPdfHeader(
+  doc: jsPDF,
+  title: string,
+  subtitle: string,
+  facility: string
+): void {
+  doc.setFillColor(11, 17, 21); // Obsidian
+  doc.rect(0, 0, 210, 28, 'F');
+  doc.setFillColor(201, 164, 92); // Brushed Brass rule
+  doc.rect(0, 28, 210, 1.2, 'F');
+
+  doc.setTextColor(244, 246, 248);
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(14);
+  doc.text(title, 14, 13);
+
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(8.5);
+  doc.setTextColor(178, 192, 198);
+  doc.text(subtitle, 14, 20.5);
+
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(8.5);
+  doc.setTextColor(201, 164, 92);
+  doc.text(facility.slice(0, 32), 196, 13, { align: 'right' });
+
+  doc.setFont('helvetica', 'normal');
+  doc.setTextColor(148, 163, 170);
+  doc.setFontSize(7.5);
+  doc.text(new Date().toISOString().slice(0, 16).replace('T', ' ') + ' UTC', 196, 20.5, { align: 'right' });
 }
 
-export function exportFormulaPDF(result: FormulationResult, config: FormulationConfig, title: string): void {
+function drawPdfFooters(doc: jsPDF, footerText: string): void {
+  const totalPages = doc.getNumberOfPages();
+  for (let p = 1; p <= totalPages; p++) {
+    doc.setPage(p);
+    doc.setDrawColor(218, 224, 228);
+    doc.line(14, 285, 196, 285);
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(7.5);
+    doc.setTextColor(110, 122, 128);
+    doc.text(footerText, 14, 290);
+    doc.text(`${p} / ${totalPages}`, 196, 290, { align: 'right' });
+  }
+}
+
+export function buildFormulaPdfDoc(
+  result: FormulationResult,
+  config: FormulationConfig,
+  title: string,
+  prefs?: Partial<AppPreferences>
+): jsPDF {
   const doc = new jsPDF({ unit: 'mm', format: 'a4' });
-  const cur = config.currency;
-  const ex = config.exchangeRate;
+  const lang: Language = prefs?.language === 'en' ? 'en' : 'es';
+  const en = lang === 'en';
+  const cur: Currency = prefs?.currency ?? config.currency;
+  const rates = getRates(cur, config.exchangeRate, prefs?.fxRatesPYG);
+  const std = NUTRITION_STANDARDS.find((s) => s.id === prefs?.standard) ?? NUTRITION_STANDARDS[0];
+  const facility = prefs?.facilityName || 'AgroFeed Studio';
+  const energyUnit = prefs?.energyUnit ?? 'kcal';
 
-  doc.setFillColor(17, 33, 27);
-  doc.rect(0, 0, 210, 24, 'F');
-  doc.setTextColor(255, 255, 255);
-  doc.setFontSize(15);
-  doc.text('AgroFeed Studio — Reporte de Formulación', 14, 12);
-  doc.setFontSize(9);
-  doc.text(`${title} · Base ${result.basis} · ${new Date().toLocaleDateString('es-PY')}`, 14, 18);
+  drawPdfHeader(
+    doc,
+    en ? 'Formula Specification Sheet' : 'Ficha Técnica de Formulación',
+    `${title}  |  ${en ? 'Basis' : 'Base'}: ${result.basis}  |  ${std.shortLabel}  |  ${cur}`,
+    facility
+  );
 
-  doc.setTextColor(17, 33, 27);
-  doc.setFontSize(11);
-  doc.text(`Costo (${result.basis}): ${formatMoney(result.costPerKgBasisPYG, cur, ex)}/kg  |  ${formatMoney(result.costPerTonBasisPYG, cur, ex)}/t`, 14, 34);
-  if (result.species === 'vacunos') {
-    doc.setFontSize(9);
-    doc.text(`Costo MN (como ofrecido): ${formatMoney(result.costPerKgMNPYG, cur, ex)}/kg  |  CMS: ${result.cmsKgDay ?? '—'} kg MS/día`, 14, 40);
+  // KPI summary strip
+  const kpis = [
+    {
+      label: `${en ? 'Cost' : 'Costo'} / kg (${result.basis})`,
+      value: formatMoneyIntl(result.costPerKgBasisPYG, cur, rates, undefined, lang),
+    },
+    {
+      label: `${en ? 'Cost' : 'Costo'} / t (${result.basis})`,
+      value: formatMoneyIntl(result.costPerTonBasisPYG, cur, rates, CURRENCY_META[cur].defaultDecimals > 1 ? 2 : 0, lang),
+    },
+    {
+      label: result.species === 'vacunos' ? (en ? 'As-fed cost/kg' : 'Costo MN/kg') : (en ? 'Targets met' : 'Metas OK'),
+      value:
+        result.species === 'vacunos'
+          ? formatMoneyIntl(result.costPerKgMNPYG, cur, rates, undefined, lang)
+          : `${result.semaphore.ok} / ${result.nutrients.length}`,
+    },
+    {
+      label: en ? 'Solver status' : 'Estado LP',
+      value:
+        result.feasibilityLevel === 'factible'
+          ? en ? 'FEASIBLE' : 'FACTIBLE'
+          : result.feasibilityLevel === 'relajado'
+          ? en ? 'RELAXED' : 'RELAJADO'
+          : en ? 'INFEASIBLE' : 'INVIABLE',
+    },
+  ];
+
+  const cardW = 43.5;
+  kpis.forEach((k, idx) => {
+    const x = 14 + idx * (cardW + 2.66);
+    doc.setFillColor(244, 246, 247);
+    doc.setDrawColor(218, 224, 228);
+    doc.roundedRect(x, 34, cardW, 17, 1.5, 1.5, 'FD');
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(7.2);
+    doc.setTextColor(96, 110, 118);
+    doc.text(k.label, x + 3.5, 40);
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(10.2);
+    doc.setTextColor(15, 23, 28);
+    doc.text(k.value, x + 3.5, 47.5);
+  });
+
+  // Optional rumen / energy metadata line
+  let y = 59;
+  const metaParts: string[] = [];
+  if (result.enEstimate) {
+    metaParts.push(`${en ? 'Est. NE' : 'EN est.'}: ${formatEnergy(result.enEstimate.enKcalKg, energyUnit)}`);
+  }
+  if (result.debActual != null) {
+    metaParts.push(`dEB: ${result.debActual} mEq/kg`);
+  }
+  if (result.rumen) {
+    metaParts.push(`DMI/CMS: ${result.rumen.cmsKgDay} kg/d`);
+    metaParts.push(`NDF/FDN: ${result.rumen.fdnPct}%`);
+    metaParts.push(`peNDF: ${result.rumen.peFdnPct}%`);
+    metaParts.push(`RDP/PDR: ${result.rumen.pdrPctPb}%`);
+  }
+  if (metaParts.length > 0) {
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(8);
+    doc.setTextColor(64, 78, 86);
+    doc.text(metaParts.join('   |   '), 14, y);
+    y += 7;
   }
 
-  let y = result.species === 'vacunos' ? 49 : 44;
-  doc.setFontSize(9);
-  doc.setTextColor(82, 97, 91);
-  doc.text('Ingrediente', 14, y);
-  doc.text(`% ${result.basis}`, 108, y, { align: 'right' });
-  doc.text('% MN', 128, y, { align: 'right' });
-  doc.text(`${cur}/kg`, 162, y, { align: 'right' });
-  doc.text(`Aporte`, 194, y, { align: 'right' });
-  y += 2;
-  doc.setDrawColor(221, 224, 216);
-  doc.line(14, y, 196, y);
-  y += 5;
-
-  doc.setTextColor(17, 33, 27);
-  for (const r of result.rows) {
-    if (y > 272) {
-      doc.addPage();
-      y = 20;
-    }
-    doc.text((r.isFixed ? `${r.name} (fijo)` : r.name).slice(0, 44), 14, y);
-    doc.text(r.pct.toFixed(2), 108, y, { align: 'right' });
-    doc.text(r.pctMN.toFixed(2), 128, y, { align: 'right' });
-    doc.text(r.pricePerKgBasisPYG != null ? formatMoney(r.pricePerKgBasisPYG, cur, ex) : '—', 162, y, { align: 'right' });
-    doc.text(r.costPerKgBasisPYG != null ? formatMoney(r.costPerKgBasisPYG, cur, ex) : '—', 194, y, { align: 'right' });
-    y += 5.5;
-  }
-
+  // Section 1: Ingredients Table
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(10.5);
+  doc.setTextColor(15, 23, 28);
+  doc.text(en ? '1. Ingredient Inclusion Matrix' : '1. Matriz de Inclusión de Ingredientes', 14, y);
   y += 4;
-  if (y > 250) {
-    doc.addPage();
-    y = 20;
-  }
-  doc.setFontSize(11);
-  doc.text('Balance Nutricional', 14, y);
-  y += 6;
-  doc.setFontSize(8.5);
-  for (const n of result.nutrients) {
-    if (y > 280) {
-      doc.addPage();
-      y = 20;
-    }
-    doc.text(`${n.label} (${n.unit})`, 14, y);
-    doc.text(`Objetivo: ${n.targetMin ?? '—'}`, 108, y);
-    doc.text(`Aporte: ${n.actual ?? '—'}`, 146, y);
-    doc.text(n.status.toUpperCase(), 194, y, { align: 'right' });
-    y += 5;
-  }
 
+  doc.setFillColor(22, 32, 38);
+  doc.rect(14, y, 182, 7, 'F');
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(7.8);
+  doc.setTextColor(240, 244, 246);
+  doc.text(en ? 'Ingredient' : 'Ingrediente', 16.5, y + 4.8);
+  doc.text(`% ${result.basis}`, 110, y + 4.8, { align: 'right' });
+  doc.text(en ? '% AF' : '% MN', 129, y + 4.8, { align: 'right' });
+  doc.text(`${cur}/kg`, 155, y + 4.8, { align: 'right' });
+  doc.text(en ? 'Cost/kg' : 'Aporte', 177, y + 4.8, { align: 'right' });
+  doc.text('% $', 193.5, y + 4.8, { align: 'right' });
+  y += 7;
+
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(8);
+  result.rows.forEach((r, idx) => {
+    if (y > 268) {
+      doc.addPage();
+      y = 18;
+    }
+    if (idx % 2 === 1) {
+      doc.setFillColor(247, 248, 249);
+      doc.rect(14, y, 182, 6, 'F');
+    }
+    doc.setTextColor(20, 30, 36);
+    const label = r.isFixed ? `${r.name} (${en ? 'fixed' : 'fijo'})` : r.name;
+    doc.text(label.slice(0, 46), 16.5, y + 4.2);
+    doc.text(r.pct.toFixed(2), 110, y + 4.2, { align: 'right' });
+    doc.text(r.pctMN.toFixed(2), 129, y + 4.2, { align: 'right' });
+    doc.text(r.pricePerKgBasisPYG != null ? formatMoneyIntl(r.pricePerKgBasisPYG, cur, rates, undefined, lang) : '—', 155, y + 4.2, { align: 'right' });
+    doc.text(r.costPerKgBasisPYG != null ? formatMoneyIntl(r.costPerKgBasisPYG, cur, rates, undefined, lang) : '—', 177, y + 4.2, { align: 'right' });
+    doc.text(`${r.costSharePct.toFixed(1)}%`, 193.5, y + 4.2, { align: 'right' });
+    y += 6;
+  });
+
+  // Total Row
+  doc.setFillColor(235, 240, 238);
+  doc.rect(14, y, 182, 6.5, 'F');
+  doc.setFont('helvetica', 'bold');
+  doc.setTextColor(15, 23, 28);
+  doc.text('TOTAL', 16.5, y + 4.4);
+  doc.text('100.00', 110, y + 4.4, { align: 'right' });
+  doc.text('100.00', 129, y + 4.4, { align: 'right' });
+  doc.text(formatMoneyIntl(result.costPerKgBasisPYG, cur, rates, undefined, lang), 177, y + 4.4, { align: 'right' });
+  doc.text('100.0%', 193.5, y + 4.4, { align: 'right' });
+  y += 12;
+
+  // Section 2: Nutrient Balance
+  if (y > 230) {
+    doc.addPage();
+    y = 18;
+  }
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(10.5);
+  doc.setTextColor(15, 23, 28);
+  doc.text(en ? '2. Nutrient Compliance Analysis' : '2. Análisis de Cumplimiento Nutricional', 14, y);
+  y += 4;
+
+  doc.setFillColor(22, 32, 38);
+  doc.rect(14, y, 182, 7, 'F');
+  doc.setFontSize(7.8);
+  doc.setTextColor(240, 244, 246);
+  doc.text(en ? 'Nutrient' : 'Nutriente', 16.5, y + 4.8);
+  doc.text(en ? 'Min' : 'Mín.', 108, y + 4.8, { align: 'right' });
+  doc.text(en ? 'Max' : 'Máx.', 130, y + 4.8, { align: 'right' });
+  doc.text(en ? 'Actual' : 'Aporte', 160, y + 4.8, { align: 'right' });
+  doc.text(en ? 'Status' : 'Estado', 193.5, y + 4.8, { align: 'right' });
+  y += 7;
+
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(7.9);
+  result.nutrients.forEach((n, idx) => {
+    if (y > 274) {
+      doc.addPage();
+      y = 18;
+    }
+    if (idx % 2 === 1) {
+      doc.setFillColor(247, 248, 249);
+      doc.rect(14, y, 182, 5.6, 'F');
+    }
+    doc.setTextColor(20, 30, 36);
+    doc.text(`${n.label} (${n.unit})`.slice(0, 44), 16.5, y + 3.9);
+    doc.text(n.targetMin != null ? String(n.targetMin) : '—', 108, y + 3.9, { align: 'right' });
+    doc.text(n.targetMax != null ? String(n.targetMax) : '—', 130, y + 3.9, { align: 'right' });
+    doc.setFont('helvetica', 'bold');
+    doc.text(n.actual != null ? String(n.actual) : '—', 160, y + 3.9, { align: 'right' });
+
+    if (n.status === 'ok') doc.setTextColor(16, 120, 82);
+    else if (n.status === 'warn') doc.setTextColor(168, 114, 18);
+    else if (n.status === 'bad') doc.setTextColor(180, 46, 40);
+    else doc.setTextColor(110, 122, 128);
+    doc.text(n.status.toUpperCase(), 193.5, y + 3.9, { align: 'right' });
+    doc.setFont('helvetica', 'normal');
+    y += 5.6;
+  });
+
+  drawPdfFooters(
+    doc,
+    en
+      ? `AgroFeed Studio  |  Verified matrices: Rostagno 2024 & BR-CORTE 2023  |  Display profile: ${std.shortLabel}`
+      : `AgroFeed Studio  |  Matrices verificadas: Rostagno 2024 y BR-CORTE 2023  |  Marco: ${std.shortLabel}`
+  );
+  return doc;
+}
+
+/** Legacy synchronous wrapper retained for tests/direct calls */
+export function exportFormulaPDF(result: FormulationResult, config: FormulationConfig, title: string): void {
+  const doc = buildFormulaPdfDoc(result, config, title);
   doc.save(`AgroFeed_${result.species}_${config.phase}_${new Date().toISOString().slice(0, 10)}.pdf`);
+}
+
+export async function exportFormulaPDFAsync(
+  result: FormulationResult,
+  config: FormulationConfig,
+  title: string,
+  prefs?: Partial<AppPreferences>
+): Promise<ExportOutcome> {
+  const doc = buildFormulaPdfDoc(result, config, title, prefs);
+  const filename = `AgroFeed_${result.species}_${config.phase}_${new Date().toISOString().slice(0, 10)}.pdf`;
+  return savePdfExport(doc, filename, title);
+}
+
+export async function exportFormulaCSVAsync(
+  result: FormulationResult,
+  config: FormulationConfig,
+  prefs?: Partial<AppPreferences>
+): Promise<ExportOutcome> {
+  const csv = buildFormulaCSV(result, config, prefs);
+  const filename = `AgroFeed_${result.species}_${config.phase}_${new Date().toISOString().slice(0, 10)}.csv`;
+  return saveTextExport(filename, csv, 'text/csv;charset=utf-8', filename);
+}
+
+export async function exportFormulaJSONAsync(
+  result: FormulationResult,
+  config: FormulationConfig,
+  prefs?: Partial<AppPreferences>
+): Promise<ExportOutcome> {
+  const json = buildFormulaJSON(result, config, prefs);
+  const filename = `AgroFeed_${result.species}_${config.phase}_${new Date().toISOString().slice(0, 10)}.json`;
+  return saveTextExport(filename, json, 'application/json;charset=utf-8', filename);
+}
+
+export function downloadTextFile(filename: string, content: string, mimeType: string): void {
+  void saveTextExport(filename, content, mimeType);
 }
 
 export interface BatchExportMeta {
@@ -172,244 +432,341 @@ export interface BatchExportMeta {
 }
 
 export function buildWhatsAppBatchSummary(
-  order: import('../domain/types').BatchOrder,
+  order: BatchOrder,
   title: string,
-  currency: 'PYG' | 'USD',
+  currency: Currency,
   exchangeRate: number,
-  meta?: BatchExportMeta
+  meta?: BatchExportMeta,
+  prefs?: Partial<AppPreferences>
 ): string {
+  const en = prefs?.language === 'en';
+  const rates = getRates(currency, exchangeRate, prefs?.fxRatesPYG);
   const lines = [
-    `*AgroFeed Studio — Orden de Batida*`,
-    `${title} · ${order.batchSizeKg.toLocaleString('es-PY')} kg MN`,
-    ...(meta?.lotNumber ? [`Lote: ${meta.lotNumber}`] : []),
-    ...(meta?.operator ? [`Planta / Operario: ${meta.operator}`] : []),
-    `Costo: ${formatMoney(order.totalCostPYG, currency, exchangeRate, 0)} (${formatMoney(order.costPerKgPYG, currency, exchangeRate)}/kg)`,
+    `*AgroFeed Studio — ${en ? 'Mixing Batch Order' : 'Orden de Batida'}*`,
+    `${title} · ${order.batchSizeKg.toLocaleString(en ? 'en-US' : 'es-PY')} kg ${en ? 'AF' : 'MN'}`,
+    ...(meta?.lotNumber ? [`${en ? 'Lot' : 'Lote'}: ${meta.lotNumber}`] : []),
+    ...(meta?.operator ? [`${en ? 'Plant / Operator' : 'Planta / Operario'}: ${meta.operator}`] : []),
+    `${en ? 'Cost' : 'Costo'}: ${formatMoneyIntl(order.totalCostPYG, currency, rates, 0, prefs?.language)} (${formatMoneyIntl(order.costPerKgPYG, currency, rates, undefined, prefs?.language)}/kg)`,
     '',
     ...order.steps.map((s) => `${s.order}. ${s.name}: *${s.targetKg.toFixed(2)} kg* (${s.minKg.toFixed(1)}–${s.maxKg.toFixed(1)})`),
-    ...(meta?.notes ? ['', `Obs.: ${meta.notes}`] : []),
+    ...(meta?.notes ? ['', `${en ? 'Notes' : 'Obs.'}: ${meta.notes}`] : []),
   ];
   return lines.join('\n');
 }
 
 export function buildBatchOrderCSV(
-  order: import('../domain/types').BatchOrder,
-  currency: 'PYG' | 'USD',
+  order: BatchOrder,
+  currency: Currency,
   exchangeRate: number,
-  meta?: BatchExportMeta
+  meta?: BatchExportMeta,
+  prefs?: Partial<AppPreferences>
 ): string {
+  const en = prefs?.language === 'en';
+  const rates = getRates(currency, exchangeRate, prefs?.fxRatesPYG);
   const lines: string[] = [];
   if (meta?.lotNumber || meta?.operator || meta?.notes) {
-    lines.push(['Lote', meta.lotNumber ?? '', 'Operario / Planta', meta.operator ?? '', 'Observaciones', meta.notes ?? ''].map(csvCell).join(','));
-  }
-  const header = [
-    'Orden',
-    'Etapa',
-    'Ingrediente',
-    '% MN',
-    'Objetivo kg',
-    'Mínimo kg',
-    'Máximo kg',
-    'Acumulado kg',
-    `Costo ${currency}`,
-  ];
-  lines.push(header.map(csvCell).join(','));
-  for (const s of order.steps) {
-    const cost = currency === 'USD' ? (s.costPYG / Math.max(exchangeRate, 1)).toFixed(2) : Math.round(s.costPYG);
     lines.push(
-      [s.order, s.stageLabel, s.name, s.pct.toFixed(2), s.targetKg.toFixed(2), s.minKg.toFixed(2), s.maxKg.toFixed(2), s.cumulativeKg.toFixed(2), cost]
+      [en ? 'Lot' : 'Lote', meta.lotNumber ?? '', en ? 'Operator' : 'Operario', meta.operator ?? '', en ? 'Notes' : 'Observaciones', meta.notes ?? '']
         .map(csvCell)
         .join(',')
     );
   }
-  const total = currency === 'USD' ? (order.totalCostPYG / Math.max(exchangeRate, 1)).toFixed(2) : Math.round(order.totalCostPYG);
+  const header = [
+    en ? 'Step' : 'Orden',
+    en ? 'Stage' : 'Etapa',
+    en ? 'Ingredient' : 'Ingrediente',
+    en ? '% AF' : '% MN',
+    en ? 'Target kg' : 'Objetivo kg',
+    en ? 'Min kg' : 'Mínimo kg',
+    en ? 'Max kg' : 'Máximo kg',
+    en ? 'Cumulative kg' : 'Acumulado kg',
+    `${en ? 'Cost' : 'Costo'} ${currency}`,
+  ];
+  lines.push(header.map(csvCell).join(','));
+  for (const s of order.steps) {
+    lines.push(
+      [
+        s.order,
+        s.stageLabel,
+        s.name,
+        s.pct.toFixed(2),
+        s.targetKg.toFixed(2),
+        s.minKg.toFixed(2),
+        s.maxKg.toFixed(2),
+        s.cumulativeKg.toFixed(2),
+        moneyUnitStr(s.costPYG, currency, rates, CURRENCY_META[currency].defaultDecimals > 1 ? 2 : 0),
+      ]
+        .map(csvCell)
+        .join(',')
+    );
+  }
   lines.push('');
-  lines.push(['TOTAL', `${order.batchSizeKg} kg`, `Tol ±${order.tolerancePct}%`, '100.00', order.batchSizeKg.toFixed(2), '', '', '', total].map(csvCell).join(','));
+  lines.push(
+    [
+      'TOTAL',
+      `${order.batchSizeKg} kg`,
+      `Tol ±${order.tolerancePct}%`,
+      '100.00',
+      order.batchSizeKg.toFixed(2),
+      '',
+      '',
+      '',
+      moneyUnitStr(order.totalCostPYG, currency, rates, CURRENCY_META[currency].defaultDecimals > 1 ? 2 : 0),
+    ]
+      .map(csvCell)
+      .join(',')
+  );
   return '\uFEFF' + lines.join('\r\n');
 }
 
 function buildBatchOrderDoc(
-  order: import('../domain/types').BatchOrder,
+  order: BatchOrder,
   title: string,
-  currency: 'PYG' | 'USD',
+  currency: Currency,
   exchangeRate: number,
-  meta?: BatchExportMeta
+  meta?: BatchExportMeta,
+  prefs?: Partial<AppPreferences>
 ): jsPDF {
   const doc = new jsPDF({ unit: 'mm', format: 'a4' });
-  doc.setFillColor(17, 33, 27);
-  doc.rect(0, 0, 210, 24, 'F');
-  doc.setTextColor(255, 255, 255);
-  doc.setFontSize(15);
-  doc.text('AgroFeed Studio — Orden de Mezcla (Batida)', 14, 12);
-  doc.setFontSize(9);
-  doc.text(`${title} · ${order.batchSizeKg} kg MN · Tol. ±${order.tolerancePct}% · ${new Date().toLocaleDateString('es-PY')}`, 14, 18);
+  const en = prefs?.language === 'en';
+  const rates = getRates(currency, exchangeRate, prefs?.fxRatesPYG);
+  const facility = prefs?.facilityName || 'AgroFeed Studio';
 
-  doc.setTextColor(17, 33, 27);
+  drawPdfHeader(
+    doc,
+    en ? 'Plant Mixing Batch Order' : 'Orden de Mezcla (Batida)',
+    `${title}  |  ${order.batchSizeKg} kg ${en ? 'AF' : 'MN'}  |  Tol. ±${order.tolerancePct}%`,
+    facility
+  );
+
+  doc.setFont('helvetica', 'bold');
   doc.setFontSize(10);
-  doc.text(`Costo total batida: ${formatMoney(order.totalCostPYG, currency, exchangeRate, 0)}  |  ${formatMoney(order.costPerKgPYG, currency, exchangeRate)}/kg MN`, 14, 33);
+  doc.setTextColor(15, 23, 28);
+  doc.text(
+    `${en ? 'Total batch cost' : 'Costo total batida'}: ${formatMoneyIntl(order.totalCostPYG, currency, rates, 0, prefs?.language)}   |   ${formatMoneyIntl(order.costPerKgPYG, currency, rates, undefined, prefs?.language)}/kg`,
+    14,
+    37
+  );
 
-  let y = 42;
+  let y = 44;
   if (meta?.lotNumber || meta?.operator) {
-    doc.setFontSize(9);
-    doc.setTextColor(82, 97, 91);
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(8.5);
+    doc.setTextColor(78, 92, 99);
     const metaLine = [
-      meta.lotNumber ? `Lote: ${meta.lotNumber}` : '',
-      meta.operator ? `Planta / Operario: ${meta.operator}` : '',
-    ].filter(Boolean).join('   |   ');
-    doc.text(metaLine, 14, 39);
-    y = 46;
+      meta.lotNumber ? `${en ? 'Lot' : 'Lote'}: ${meta.lotNumber}` : '',
+      meta.operator ? `${en ? 'Plant / Operator' : 'Planta / Operario'}: ${meta.operator}` : '',
+    ]
+      .filter(Boolean)
+      .join('   |   ');
+    doc.text(metaLine, 14, y);
+    y += 7;
   }
 
-  doc.setFontSize(8.5);
-  doc.setTextColor(82, 97, 91);
-  doc.text('#', 14, y);
-  doc.text('Ingrediente', 22, y);
-  doc.text('Etapa', 92, y);
-  doc.text('Obj. kg', 144, y, { align: 'right' });
-  doc.text('Ventana kg', 173, y, { align: 'right' });
-  doc.text('Acum.', 196, y, { align: 'right' });
-  y += 2;
-  doc.line(14, y, 196, y);
-  y += 5;
+  doc.setFillColor(22, 32, 38);
+  doc.rect(14, y, 182, 7, 'F');
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(7.8);
+  doc.setTextColor(240, 244, 246);
+  doc.text('#', 16.5, y + 4.8);
+  doc.text(en ? 'Ingredient' : 'Ingrediente', 24, y + 4.8);
+  doc.text(en ? 'Stage' : 'Etapa', 94, y + 4.8);
+  doc.text(en ? 'Target kg' : 'Obj. kg', 143, y + 4.8, { align: 'right' });
+  doc.text(en ? 'Window kg' : 'Ventana kg', 171, y + 4.8, { align: 'right' });
+  doc.text(en ? 'Cum.' : 'Acum.', 193.5, y + 4.8, { align: 'right' });
+  y += 7;
 
-  doc.setTextColor(17, 33, 27);
-  for (const s of order.steps) {
-    if (y > 268) {
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(8);
+  order.steps.forEach((s, idx) => {
+    if (y > 266) {
       doc.addPage();
-      y = 20;
+      y = 18;
     }
-    doc.text(String(s.order), 14, y);
-    doc.text(s.name.slice(0, 34), 22, y);
-    doc.text(s.stageLabel.slice(0, 22), 92, y);
-    doc.text(s.targetKg.toFixed(2), 144, y, { align: 'right' });
-    doc.text(`${s.minKg.toFixed(1)}–${s.maxKg.toFixed(1)}`, 173, y, { align: 'right' });
-    doc.text(s.cumulativeKg.toFixed(1), 196, y, { align: 'right' });
-    y += 5.5;
-  }
+    if (idx % 2 === 1) {
+      doc.setFillColor(247, 248, 249);
+      doc.rect(14, y, 182, 6, 'F');
+    }
+    doc.setTextColor(20, 30, 36);
+    doc.text(String(s.order), 16.5, y + 4.2);
+    doc.text(s.name.slice(0, 36), 24, y + 4.2);
+    doc.text(s.stageLabel.slice(0, 22), 94, y + 4.2);
+    doc.setFont('helvetica', 'bold');
+    doc.text(s.targetKg.toFixed(2), 143, y + 4.2, { align: 'right' });
+    doc.setFont('helvetica', 'normal');
+    doc.text(`${s.minKg.toFixed(1)}–${s.maxKg.toFixed(1)}`, 171, y + 4.2, { align: 'right' });
+    doc.text(s.cumulativeKg.toFixed(1), 193.5, y + 4.2, { align: 'right' });
+    y += 6;
+  });
 
   if (meta?.notes) {
-    y += 4;
+    y += 6;
+    doc.setFont('helvetica', 'normal');
     doc.setFontSize(8.5);
-    doc.setTextColor(17, 33, 27);
-    doc.text(`Observaciones: ${meta.notes.slice(0, 110)}`, 14, y);
-    y += 3;
+    doc.setTextColor(20, 30, 36);
+    doc.text(`${en ? 'Notes' : 'Observaciones'}: ${meta.notes.slice(0, 110)}`, 14, y);
   }
 
-  y += 5;
-  doc.setFontSize(8);
-  doc.setTextColor(82, 97, 91);
+  y += 7;
+  doc.setFontSize(7.8);
+  doc.setTextColor(86, 99, 106);
   for (const note of order.mixingNotes) {
-    if (y > 282) break;
+    if (y > 278) break;
     doc.text(`• ${note.slice(0, 112)}`, 14, y);
     y += 4.5;
   }
+
+  drawPdfFooters(doc, `AgroFeed Studio  |  ${facility}`);
   return doc;
 }
 
-export function exportBatchOrderPDF(
-  order: import('../domain/types').BatchOrder,
+export async function exportBatchOrderPDFAsync(
+  order: BatchOrder,
   title: string,
-  currency: 'PYG' | 'USD',
+  currency: Currency,
   exchangeRate: number,
-  meta?: BatchExportMeta
-): void {
-  const doc = buildBatchOrderDoc(order, title, currency, exchangeRate, meta);
+  meta?: BatchExportMeta,
+  prefs?: Partial<AppPreferences>
+): Promise<ExportOutcome> {
+  const doc = buildBatchOrderDoc(order, title, currency, exchangeRate, meta, prefs);
   const lotSuffix = meta?.lotNumber ? `_${meta.lotNumber.replace(/[^a-zA-Z0-9_-]/g, '')}` : '';
-  doc.save(`AgroFeed_Batida_${order.batchSizeKg}kg${lotSuffix}_${new Date().toISOString().slice(0, 10)}.pdf`);
+  const filename = `AgroFeed_Batch_${order.batchSizeKg}kg${lotSuffix}_${new Date().toISOString().slice(0, 10)}.pdf`;
+  return savePdfExport(doc, filename, title);
+}
+
+export async function exportBatchOrderCSVAsync(
+  order: BatchOrder,
+  currency: Currency,
+  exchangeRate: number,
+  meta?: BatchExportMeta,
+  prefs?: Partial<AppPreferences>
+): Promise<ExportOutcome> {
+  const csv = buildBatchOrderCSV(order, currency, exchangeRate, meta, prefs);
+  const filename = `AgroFeed_Batch_${order.batchSizeKg}kg_${new Date().toISOString().slice(0, 10)}.csv`;
+  return saveTextExport(filename, csv, 'text/csv;charset=utf-8', filename);
 }
 
 export async function shareBatchOrder(
-  order: import('../domain/types').BatchOrder,
+  order: BatchOrder,
   title: string,
-  currency: 'PYG' | 'USD',
+  currency: Currency,
   exchangeRate: number,
-  meta?: BatchExportMeta
+  meta?: BatchExportMeta,
+  prefs?: Partial<AppPreferences>
 ): Promise<'shared' | 'copied'> {
-  const summary = buildWhatsAppBatchSummary(order, title, currency, exchangeRate, meta);
-  if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
-    try {
-      const doc = buildBatchOrderDoc(order, title, currency, exchangeRate, meta);
-      const blob = doc.output('blob');
-      const file = new File([blob], `AgroFeed_Batida_${order.batchSizeKg}kg.pdf`, { type: 'application/pdf' });
-      const nav = navigator as Navigator & { canShare?: (data: ShareData) => boolean };
-      if (nav.canShare?.({ files: [file] })) {
-        await navigator.share({ title: `Orden de batida — ${title}`, text: summary, files: [file] });
-        return 'shared';
-      }
-      await navigator.share({ title: `Orden de batida — ${title}`, text: summary });
-      return 'shared';
-    } catch {
-      // fall through to clipboard copy
-    }
-  }
-  if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
-    await navigator.clipboard.writeText(summary);
-  }
-  return 'copied';
+  const summary = buildWhatsAppBatchSummary(order, title, currency, exchangeRate, meta, prefs);
+  const doc = buildBatchOrderDoc(order, title, currency, exchangeRate, meta, prefs);
+  return shareTextOrFile({
+    title: `${prefs?.language === 'en' ? 'Batch Order' : 'Orden de batida'} — ${title}`,
+    text: summary,
+    filename: `AgroFeed_Batch_${order.batchSizeKg}kg.pdf`,
+    pdfDoc: doc,
+  });
 }
 
 export function buildMultiBlendCSV(
-  blend: import('../domain/types').MultiBlendResult,
-  currency: 'PYG' | 'USD',
-  exchangeRate: number
+  blend: MultiBlendResult,
+  currency: Currency,
+  exchangeRate: number,
+  prefs?: Partial<AppPreferences>
 ): string {
-  const header = ['Materia prima', 'kg totales', 'Toneladas', '% del consolidado', `Costo ${currency}`];
+  const en = prefs?.language === 'en';
+  const rates = getRates(currency, exchangeRate, prefs?.fxRatesPYG);
+  const header = [
+    en ? 'Raw material' : 'Materia prima',
+    en ? 'Total kg' : 'kg totales',
+    en ? 'Tons' : 'Toneladas',
+    en ? '% of plan' : '% del consolidado',
+    `${en ? 'Cost' : 'Costo'} ${currency}`,
+  ];
   const lines = [header.map(csvCell).join(',')];
   for (const row of blend.ingredients) {
-    const cost = currency === 'USD' ? (row.costPYG / Math.max(exchangeRate, 1)).toFixed(2) : Math.round(row.costPYG);
-    lines.push([row.name, row.kg.toFixed(1), row.tons.toFixed(3), row.sharePct.toFixed(2), cost].map(csvCell).join(','));
+    lines.push(
+      [
+        row.name,
+        row.kg.toFixed(1),
+        row.tons.toFixed(3),
+        row.sharePct.toFixed(2),
+        moneyUnitStr(row.costPYG, currency, rates, CURRENCY_META[currency].defaultDecimals > 1 ? 2 : 0),
+      ]
+        .map(csvCell)
+        .join(',')
+    );
   }
-  const total = currency === 'USD' ? (blend.totalCostPYG / Math.max(exchangeRate, 1)).toFixed(2) : Math.round(blend.totalCostPYG);
   lines.push('');
-  lines.push(['TOTAL', (blend.totalTons * 1000).toFixed(1), blend.totalTons.toFixed(2), '100.00', total].map(csvCell).join(','));
+  lines.push(
+    [
+      'TOTAL',
+      (blend.totalTons * 1000).toFixed(1),
+      blend.totalTons.toFixed(2),
+      '100.00',
+      moneyUnitStr(blend.totalCostPYG, currency, rates, CURRENCY_META[currency].defaultDecimals > 1 ? 2 : 0),
+    ]
+      .map(csvCell)
+      .join(',')
+  );
   return '\uFEFF' + lines.join('\r\n');
 }
 
-export function exportMultiBlendPDF(
-  blend: import('../domain/types').MultiBlendResult,
-  currency: 'PYG' | 'USD',
-  exchangeRate: number
-): void {
+export async function exportMultiBlendPDFAsync(
+  blend: MultiBlendResult,
+  currency: Currency,
+  exchangeRate: number,
+  prefs?: Partial<AppPreferences>
+): Promise<ExportOutcome> {
   const doc = new jsPDF({ unit: 'mm', format: 'a4' });
-  doc.setFillColor(17, 33, 27);
-  doc.rect(0, 0, 210, 24, 'F');
-  doc.setTextColor(255, 255, 255);
-  doc.setFontSize(15);
-  doc.text('AgroFeed Studio — Lista Consolidada de Compras', 14, 12);
-  doc.setFontSize(9);
-  doc.text(`Total: ${blend.totalTons} t · ${new Date().toLocaleDateString('es-PY')}`, 14, 18);
+  const en = prefs?.language === 'en';
+  const rates = getRates(currency, exchangeRate, prefs?.fxRatesPYG);
+  const facility = prefs?.facilityName || 'AgroFeed Studio';
 
-  doc.setTextColor(17, 33, 27);
-  doc.setFontSize(10);
-  doc.text(
-    `Costo total: ${formatMoney(blend.totalCostPYG, currency, exchangeRate, 0)}  |  Promedio: ${formatMoney(blend.avgCostPerTonPYG, currency, exchangeRate, 0)}/t`,
-    14,
-    33
+  drawPdfHeader(
+    doc,
+    en ? 'Consolidated Purchasing Plan' : 'Lista Consolidada de Compras',
+    `${en ? 'Total volume' : 'Volumen total'}: ${blend.totalTons} t  |  ${currency}`,
+    facility
   );
 
-  let y = 43;
-  doc.setFontSize(9);
-  doc.setTextColor(82, 97, 91);
-  doc.text('Materia prima', 14, y);
-  doc.text('kg', 120, y, { align: 'right' });
-  doc.text('t', 142, y, { align: 'right' });
-  doc.text('% lote', 162, y, { align: 'right' });
-  doc.text(`Costo (${currency})`, 196, y, { align: 'right' });
-  y += 2;
-  doc.line(14, y, 196, y);
-  y += 5;
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(10);
+  doc.setTextColor(15, 23, 28);
+  doc.text(
+    `${en ? 'Total cost' : 'Costo total'}: ${formatMoneyIntl(blend.totalCostPYG, currency, rates, 0, prefs?.language)}   |   ${en ? 'Average' : 'Promedio'}: ${formatMoneyIntl(blend.avgCostPerTonPYG, currency, rates, 0, prefs?.language)}/t`,
+    14,
+    38
+  );
 
-  doc.setTextColor(17, 33, 27);
-  for (const row of blend.ingredients) {
-    if (y > 278) {
+  let y = 46;
+  doc.setFillColor(22, 32, 38);
+  doc.rect(14, y, 182, 7, 'F');
+  doc.setFontSize(7.8);
+  doc.setTextColor(240, 244, 246);
+  doc.text(en ? 'Raw material' : 'Materia prima', 16.5, y + 4.8);
+  doc.text('kg', 120, y + 4.8, { align: 'right' });
+  doc.text('t', 142, y + 4.8, { align: 'right' });
+  doc.text('%', 160, y + 4.8, { align: 'right' });
+  doc.text(`${en ? 'Cost' : 'Costo'} (${currency})`, 193.5, y + 4.8, { align: 'right' });
+  y += 7;
+
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(8);
+  blend.ingredients.forEach((row, idx) => {
+    if (y > 274) {
       doc.addPage();
-      y = 20;
+      y = 18;
     }
-    doc.text(row.name.slice(0, 48), 14, y);
-    doc.text(row.kg.toLocaleString('es-PY'), 120, y, { align: 'right' });
-    doc.text(row.tons.toFixed(3), 142, y, { align: 'right' });
-    doc.text(`${row.sharePct.toFixed(1)}%`, 162, y, { align: 'right' });
-    doc.text(formatMoney(row.costPYG, currency, exchangeRate, 0), 196, y, { align: 'right' });
-    y += 5.5;
-  }
-  doc.save(`AgroFeed_Compras_${blend.totalTons}t_${new Date().toISOString().slice(0, 10)}.pdf`);
+    if (idx % 2 === 1) {
+      doc.setFillColor(247, 248, 249);
+      doc.rect(14, y, 182, 5.8, 'F');
+    }
+    doc.setTextColor(20, 30, 36);
+    doc.text(row.name.slice(0, 48), 16.5, y + 4.1);
+    doc.text(row.kg.toLocaleString(en ? 'en-US' : 'es-PY'), 120, y + 4.1, { align: 'right' });
+    doc.text(row.tons.toFixed(3), 142, y + 4.1, { align: 'right' });
+    doc.text(`${row.sharePct.toFixed(1)}%`, 160, y + 4.1, { align: 'right' });
+    doc.text(formatMoneyIntl(row.costPYG, currency, rates, 0, prefs?.language), 193.5, y + 4.1, { align: 'right' });
+    y += 5.8;
+  });
+
+  drawPdfFooters(doc, `AgroFeed Studio  |  ${facility}`);
+  return savePdfExport(doc, `AgroFeed_Purchasing_${blend.totalTons}t_${new Date().toISOString().slice(0, 10)}.pdf`);
 }

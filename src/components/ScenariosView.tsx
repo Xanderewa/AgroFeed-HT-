@@ -1,29 +1,36 @@
 import { useMemo, useRef, useState } from 'react';
 import { Download, FileText, GitCompare, Layers, Trash2, TrendingDown, Upload } from 'lucide-react';
-import { PRESET_RECIPES, SPECIES_IMAGES, formatMoney } from '../data';
+import { PRESET_RECIPES, SPECIES_IMAGES } from '../data';
+import {
+  formatEnergy,
+  formatMoneyIntl,
+  type AppPreferences,
+} from '../domain/preferences';
+import { t } from '../i18n';
 import { calculateMultiBlend } from '../core/analytics';
 import { compareSavingsAgainstManualCost, compareSavingsAgainstScenario } from '../core/savings';
 import { buildBackupPayload, restoreFromBackupPayload } from '../core/storage';
-import { buildMultiBlendCSV, downloadTextFile, exportMultiBlendPDF } from '../io/exporters';
-import type { Currency, MultiBlendItem, RecipePreset, SavedScenario } from '../domain/types';
+import { buildMultiBlendCSV, exportMultiBlendPDFAsync } from '../io/exporters';
+import { saveTextExport, type ExportOutcome } from '../io/native-export';
+import type { MultiBlendItem, RecipePreset, SavedScenario } from '../domain/types';
 
 interface ScenariosViewProps {
   scenarios: SavedScenario[];
-  currency: Currency;
-  exchangeRate: number;
+  prefs: AppPreferences;
   onLoadPreset: (preset: RecipePreset) => void;
   onLoadScenario: (scenario: SavedScenario) => void;
   onDeleteScenario: (id: string) => void;
+  onExportOutcome?: (outcome: ExportOutcome) => void;
   onBackupRestored: () => void;
 }
 
 export default function ScenariosView({
   scenarios,
-  currency,
-  exchangeRate,
+  prefs,
   onLoadPreset,
   onLoadScenario,
   onDeleteScenario,
+  onExportOutcome,
   onBackupRestored,
 }: ScenariosViewProps) {
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
@@ -36,6 +43,11 @@ export default function ScenariosView({
   const [monthlyTons, setMonthlyTons] = useState<number>(20);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
+  const lang = prefs.language;
+  const en = lang === 'en';
+  const currency = prefs.currency;
+  const exchangeRate = prefs.fxRatesPYG.USD;
+
   const savingsResult = useMemo(() => {
     if (scenarios.length === 0) return null;
     const opt = scenarios.find((s) => s.id === savingsOptId) ?? scenarios[0];
@@ -44,8 +56,13 @@ export default function ScenariosView({
       const base = scenarios.find((s) => s.id === savingsBaseId && s.id !== opt.id);
       if (base) return compareSavingsAgainstScenario(base, opt, monthlyTons);
     }
-    return compareSavingsAgainstManualCost('Ración comercial actual', manualBasePriceKg, opt, monthlyTons);
-  }, [scenarios, savingsOptId, savingsBaseId, manualBasePriceKg, monthlyTons]);
+    return compareSavingsAgainstManualCost(
+      en ? 'Current commercial feed' : 'Ración comercial actual',
+      manualBasePriceKg,
+      opt,
+      monthlyTons
+    );
+  }, [scenarios, savingsOptId, savingsBaseId, manualBasePriceKg, monthlyTons, en]);
 
   const toggleCompare = (id: string) => {
     setCompareIds((prev) => {
@@ -95,6 +112,15 @@ export default function ScenariosView({
     reader.readAsText(file);
   };
 
+  const formatScenarioEnergy = (sc: SavedScenario) => {
+    if (sc.result.species === 'vacunos') {
+      const mcal = sc.result.supply.em_rum_mcal_kg;
+      return mcal != null ? formatEnergy(mcal * 1000, prefs.energyUnit) : '—';
+    }
+    const kcal = sc.result.supply.em_kcal_kg;
+    return kcal != null ? formatEnergy(kcal, prefs.energyUnit) : '—';
+  };
+
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-28 md:pb-12 space-y-12">
       {/* Saved Scenarios */}
@@ -102,28 +128,29 @@ export default function ScenariosView({
         <div className="flex flex-wrap items-end justify-between gap-4 pb-4 border-b border-[var(--color-hairline)]">
           <div>
             <h1 className="text-2xl font-semibold tracking-tight text-[var(--color-ink)]">
-              Escenarios guardados
+              {t(lang, 'scenariosTitle')}
             </h1>
             <p className="text-sm text-[var(--color-ink-muted)] mt-1">
-              Compará lado a lado, armá consolidados multi-ración o respaldá toda tu base para la APK.
+              {t(lang, 'scenariosSubtitle')}
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
-              onClick={() => {
-                downloadTextFile(
-                  `AgroFeed_Respaldo_${new Date().toISOString().slice(0, 10)}.json`,
+              onClick={async () => {
+                const outcome = await saveTextExport(
+                  `AgroFeed_Backup_${new Date().toISOString().slice(0, 10)}.json`,
                   buildBackupPayload(),
                   'application/json'
                 );
-                setBackupFeedback({ ok: true, msg: 'Respaldo completo descargado en JSON.' });
+                onExportOutcome?.(outcome);
+                setBackupFeedback({ ok: true, msg: t(lang, 'backupDownloaded') });
               }}
               className="inline-flex items-center gap-1.5 min-h-[38px] px-3.5 rounded-lg border border-[var(--color-hairline)] bg-[var(--color-surface)] text-xs font-medium text-[var(--color-ink)] hover:bg-[var(--color-surface-muted)]"
             >
               <Download className="w-3.5 h-3.5" />
-              Exportar respaldo
+              {t(lang, 'exportBackup')}
             </button>
             <button
               type="button"
@@ -131,7 +158,7 @@ export default function ScenariosView({
               className="inline-flex items-center gap-1.5 min-h-[38px] px-3.5 rounded-lg border border-[var(--color-hairline)] bg-[var(--color-surface)] text-xs font-medium text-[var(--color-ink)] hover:bg-[var(--color-surface-muted)]"
             >
               <Upload className="w-3.5 h-3.5" />
-              Importar respaldo
+              {t(lang, 'importBackup')}
             </button>
             <input
               ref={fileInputRef}
@@ -151,8 +178,8 @@ export default function ScenariosView({
             role="status"
             className={`mt-4 px-4 py-2.5 rounded-xl text-xs font-medium border ${
               backupFeedback.ok
-                ? 'bg-[var(--color-accent)]/10 border-[var(--color-accent)]/30 text-[var(--color-ink)]'
-                : 'bg-[#b43c32]/10 border-[#b43c32]/30 text-[#7d251e]'
+                ? 'bg-[var(--color-accent)]/10 border-[var(--color-accent)]/35 text-[var(--color-ink)]'
+                : 'bg-[var(--color-danger)]/10 border-[var(--color-danger)]/35 text-[var(--color-danger)]'
             }`}
           >
             {backupFeedback.msg}
@@ -161,7 +188,7 @@ export default function ScenariosView({
 
         {scenarios.length === 0 ? (
           <p className="text-sm text-[var(--color-ink-muted)] py-8">
-            Todavía no guardaste escenarios propios. Formulá una ración y pulsá Guardar para compararla o combinarla en planta.
+            {t(lang, 'noScenariosYet')}
           </p>
         ) : (
           <div className="mt-4 divide-y divide-[var(--color-hairline)] border-b border-[var(--color-hairline)]">
@@ -174,21 +201,21 @@ export default function ScenariosView({
                       type="button"
                       onClick={() => toggleCompare(sc.id)}
                       aria-pressed={isCmp}
-                      aria-label={`Comparar ${sc.nombre}`}
-                      className={`mt-1 min-h-[28px] px-2 rounded-md border text-[11px] font-medium shrink-0 transition-colors ${
+                      aria-label={`${t(lang, 'compareBtn')} ${sc.nombre}`}
+                      className={`mt-1 min-h-[28px] px-2.5 rounded-md border text-[11px] font-medium shrink-0 transition-colors ${
                         isCmp
-                          ? 'bg-[var(--color-accent)] text-white border-[var(--color-accent)]'
+                          ? 'bg-[var(--color-accent)] text-white dark:text-[#04140e] border-[var(--color-accent)] font-semibold'
                           : 'bg-[var(--color-surface)] text-[var(--color-ink-muted)] border-[var(--color-hairline)] hover:text-[var(--color-ink)]'
                       }`}
                     >
-                      {isCmp ? 'En comp.' : 'Comparar'}
+                      {isCmp ? t(lang, 'comparingBtn') : t(lang, 'compareBtn')}
                     </button>
                     <div className="min-w-0">
                       <div className="font-medium text-[var(--color-ink)] truncate">{sc.nombre}</div>
                       <div className="text-xs text-[var(--color-ink-muted)] mt-0.5">
-                        {sc.config.species} · {sc.config.phase} · Base {sc.result.basis} ·{' '}
-                        <span className="font-mono tabular-nums">
-                          {formatMoney(sc.result.costPerKgBasisPYG, currency, exchangeRate)}/kg
+                        {sc.config.species} · {sc.config.phase} · {sc.result.basis} ·{' '}
+                        <span className="font-mono tabular-nums text-[var(--color-ink)]">
+                          {formatMoneyIntl(sc.result.costPerKgBasisPYG, currency, prefs.fxRatesPYG, undefined, lang)}/kg
                         </span>
                       </div>
                     </div>
@@ -196,27 +223,27 @@ export default function ScenariosView({
 
                   <div className="flex items-center gap-2">
                     <label className="flex items-center gap-1.5 text-xs text-[var(--color-ink-muted)]">
-                      <span className="hidden sm:inline">Lote (t)</span>
+                      <span className="hidden sm:inline">{t(lang, 'batchTonLabel')} (t)</span>
                       <input
                         type="number"
                         min={0}
                         step={0.5}
-                        aria-label={`Toneladas de ${sc.nombre} para multi-ración`}
+                        aria-label={`${sc.nombre} tons`}
                         value={blendTons[sc.id] ?? ''}
                         placeholder="0"
                         onChange={(e) =>
                           setBlendTons({ ...blendTons, [sc.id]: Math.max(0, Number(e.target.value) || 0) })
                         }
-                        className="w-16 h-9 px-2 text-right rounded-md bg-[var(--color-surface)] border border-[var(--color-hairline)] font-mono text-xs tabular-nums"
+                        className="w-16 h-9 px-2 text-right rounded-md bg-[var(--color-surface)] border border-[var(--color-hairline)] font-mono text-xs tabular-nums text-[var(--color-ink)]"
                       />
                     </label>
 
                     <button
                       type="button"
                       onClick={() => onLoadScenario(sc)}
-                      className="min-h-[38px] px-3.5 rounded-lg bg-[var(--color-ink)] text-white text-xs font-medium whitespace-nowrap"
+                      className="min-h-[38px] px-3.5 rounded-lg bg-[var(--color-ink)] text-[var(--color-canvas)] text-xs font-semibold whitespace-nowrap"
                     >
-                      Cargar
+                      {t(lang, 'loadBtn')}
                     </button>
 
                     {confirmDeleteId === sc.id ? (
@@ -227,16 +254,16 @@ export default function ScenariosView({
                           setCompareIds((prev) => prev.filter((x) => x !== sc.id));
                           setConfirmDeleteId(null);
                         }}
-                        className="min-h-[38px] px-3 rounded-lg bg-[#b43c32] text-white text-xs font-medium"
+                        className="min-h-[38px] px-3 rounded-lg bg-[var(--color-danger)] text-white text-xs font-semibold"
                       >
-                        Confirmar
+                        {t(lang, 'confirmBtn')}
                       </button>
                     ) : (
                       <button
                         type="button"
                         onClick={() => setConfirmDeleteId(sc.id)}
-                        aria-label={`Eliminar ${sc.nombre}`}
-                        className="min-h-[38px] min-w-[38px] flex items-center justify-center rounded-lg text-[var(--color-ink-muted)] hover:text-[#b43c32] hover:bg-[var(--color-surface-muted)]"
+                        aria-label={`Delete ${sc.nombre}`}
+                        className="min-h-[38px] min-w-[38px] flex items-center justify-center rounded-lg text-[var(--color-ink-muted)] hover:text-[var(--color-danger)] hover:bg-[var(--color-surface-muted)]"
                       >
                         <Trash2 className="w-4 h-4" />
                       </button>
@@ -255,7 +282,7 @@ export default function ScenariosView({
               <div className="flex items-center gap-2">
                 <GitCompare className="w-4 h-4 text-[var(--color-accent)]" />
                 <h2 className="text-base font-semibold text-[var(--color-ink)]">
-                  Comparador lado a lado ({compared.length} escenarios)
+                  {t(lang, 'comparatorTitle')} ({compared.length})
                 </h2>
               </div>
               <button
@@ -263,7 +290,7 @@ export default function ScenariosView({
                 onClick={() => setCompareIds([])}
                 className="text-xs text-[var(--color-ink-muted)] hover:text-[var(--color-ink)]"
               >
-                Limpiar
+                {t(lang, 'clearFilters')}
               </button>
             </div>
 
@@ -271,7 +298,7 @@ export default function ScenariosView({
               <table className="w-full text-sm border-collapse">
                 <thead>
                   <tr className="text-left text-xs text-[var(--color-ink-muted)] border-b border-[var(--color-hairline)]">
-                    <th className="py-2 pr-3 font-medium">Indicador</th>
+                    <th className="py-2 pr-3 font-medium">{t(lang, 'metricLabel')}</th>
                     {compared.map((sc) => (
                       <th key={sc.id} className="py-2 px-3 font-medium text-right">
                         {sc.nombre}
@@ -281,7 +308,7 @@ export default function ScenariosView({
                 </thead>
                 <tbody className="divide-y divide-[var(--color-hairline)] font-mono tabular-nums text-xs">
                   <tr>
-                    <td className="py-2.5 pr-3 font-sans text-[var(--color-ink-muted)]">Costo / tonelada</td>
+                    <td className="py-2.5 pr-3 font-sans text-[var(--color-ink-muted)]">{t(lang, 'kpiCostTon')}</td>
                     {compared.map((sc) => {
                       const best = sc.result.costPerTonBasisPYG === lowestCostPerTon;
                       return (
@@ -289,24 +316,28 @@ export default function ScenariosView({
                           key={sc.id}
                           className={`py-2.5 px-3 text-right font-semibold ${best ? 'text-[var(--color-accent)]' : 'text-[var(--color-ink)]'}`}
                         >
-                          {formatMoney(sc.result.costPerTonBasisPYG, currency, exchangeRate, 0)}
+                          {formatMoneyIntl(sc.result.costPerTonBasisPYG, currency, prefs.fxRatesPYG, currency === 'PYG' ? 0 : 2, lang)}
                         </td>
                       );
                     })}
                   </tr>
                   <tr>
-                    <td className="py-2.5 pr-3 font-sans text-[var(--color-ink-muted)]">Diferencia vs. mejor</td>
+                    <td className="py-2.5 pr-3 font-sans text-[var(--color-ink-muted)]">{t(lang, 'diffVsBest')}</td>
                     {compared.map((sc) => {
                       const diff = sc.result.costPerTonBasisPYG - lowestCostPerTon;
                       return (
                         <td key={sc.id} className="py-2.5 px-3 text-right text-[var(--color-ink-muted)]">
-                          {diff === 0 ? 'Óptimo' : `+${formatMoney(diff, currency, exchangeRate, 0)}/t`}
+                          {diff === 0
+                            ? t(lang, 'optimalLabel')
+                            : `+${formatMoneyIntl(diff, currency, prefs.fxRatesPYG, currency === 'PYG' ? 0 : 2, lang)}/t`}
                         </td>
                       );
                     })}
                   </tr>
                   <tr>
-                    <td className="py-2.5 pr-3 font-sans text-[var(--color-ink-muted)]">Proteína bruta (%)</td>
+                    <td className="py-2.5 pr-3 font-sans text-[var(--color-ink-muted)]">
+                      {en ? 'Crude protein (%)' : 'Proteína bruta (%)'}
+                    </td>
                     {compared.map((sc) => (
                       <td key={sc.id} className="py-2.5 px-3 text-right">
                         {sc.result.supply.pb_total_pct ?? '—'}%
@@ -314,17 +345,17 @@ export default function ScenariosView({
                     ))}
                   </tr>
                   <tr>
-                    <td className="py-2.5 pr-3 font-sans text-[var(--color-ink-muted)]">Energía (EM / Mcal)</td>
+                    <td className="py-2.5 pr-3 font-sans text-[var(--color-ink-muted)]">
+                      {t(lang, 'colEnergy')} ({prefs.energyUnit}/kg)
+                    </td>
                     {compared.map((sc) => (
-                      <td key={sc.id} className="py-2.5 px-3 text-right">
-                        {sc.result.species === 'vacunos'
-                          ? sc.result.supply.em_rum_mcal_kg ?? '—'
-                          : sc.result.supply.em_kcal_kg ?? '—'}
+                      <td key={sc.id} className="py-2.5 px-3 text-right whitespace-nowrap">
+                        {formatScenarioEnergy(sc)}
                       </td>
                     ))}
                   </tr>
                   <tr>
-                    <td className="py-2.5 pr-3 font-sans text-[var(--color-ink-muted)]">Calcio / Fósforo</td>
+                    <td className="py-2.5 pr-3 font-sans text-[var(--color-ink-muted)]">Ca / P %</td>
                     {compared.map((sc) => (
                       <td key={sc.id} className="py-2.5 px-3 text-right">
                         {sc.result.supply.ca_total_pct ?? '—'} /{' '}
@@ -335,7 +366,7 @@ export default function ScenariosView({
                     ))}
                   </tr>
                   <tr>
-                    <td className="py-2.5 pr-3 font-sans text-[var(--color-ink-muted)]">Estado</td>
+                    <td className="py-2.5 pr-3 font-sans text-[var(--color-ink-muted)]">{t(lang, 'kpiStatus')}</td>
                     {compared.map((sc) => (
                       <td key={sc.id} className="py-2.5 px-3 text-right font-sans capitalize">
                         {sc.result.feasibilityLevel}
@@ -348,39 +379,45 @@ export default function ScenariosView({
           </div>
         )}
 
-        {/* 3-species Multi-Blend Summary + Export */}
+        {/* Multi-Blend Summary + Async Native Exports */}
         {blendResult.totalTons > 0 && (
           <div className="mt-6 p-5 rounded-2xl bg-[var(--color-surface)] border border-[var(--color-hairline)] space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-2">
                 <Layers className="w-4 h-4 text-[var(--color-accent)]" />
                 <h2 className="text-base font-semibold text-[var(--color-ink)]">
-                  Consolidado multi-ración ({blendResult.totalTons} t)
+                  {t(lang, 'multiBlendTitle')} ({blendResult.totalTons} t)
                 </h2>
               </div>
               <div className="flex flex-wrap items-center gap-2">
                 <span className="text-xs sm:text-sm font-mono tabular-nums text-[var(--color-ink)] mr-2">
-                  Total: {formatMoney(blendResult.totalCostPYG, currency, exchangeRate, 0)} ·{' '}
+                  {t(lang, 'totalLabel')}:{' '}
+                  {formatMoneyIntl(blendResult.totalCostPYG, currency, prefs.fxRatesPYG, currency === 'PYG' ? 0 : 2, lang)} ·{' '}
                   <span className="text-[var(--color-ink-muted)]">
-                    Prom. {formatMoney(blendResult.avgCostPerTonPYG, currency, exchangeRate, 0)}/t
+                    {t(lang, 'avgLabel')}{' '}
+                    {formatMoneyIntl(blendResult.avgCostPerTonPYG, currency, prefs.fxRatesPYG, currency === 'PYG' ? 0 : 2, lang)}/t
                   </span>
                 </span>
                 <button
                   type="button"
-                  onClick={() =>
-                    downloadTextFile(
-                      `AgroFeed_Compras_${blendResult.totalTons}t.csv`,
-                      buildMultiBlendCSV(blendResult, currency, exchangeRate),
+                  onClick={async () => {
+                    const outcome = await saveTextExport(
+                      `AgroFeed_Purchasing_${blendResult.totalTons}t.csv`,
+                      buildMultiBlendCSV(blendResult, currency, exchangeRate, prefs),
                       'text/csv;charset=utf-8'
-                    )
-                  }
+                    );
+                    onExportOutcome?.(outcome);
+                  }}
                   className="inline-flex items-center gap-1 min-h-[34px] px-2.5 rounded-lg border border-[var(--color-hairline)] text-xs font-medium text-[var(--color-ink)] hover:bg-[var(--color-surface-muted)]"
                 >
                   <Download className="w-3.5 h-3.5" /> CSV
                 </button>
                 <button
                   type="button"
-                  onClick={() => exportMultiBlendPDF(blendResult, currency, exchangeRate)}
+                  onClick={async () => {
+                    const outcome = await exportMultiBlendPDFAsync(blendResult, currency, exchangeRate, prefs);
+                    onExportOutcome?.(outcome);
+                  }}
                   className="inline-flex items-center gap-1 min-h-[34px] px-2.5 rounded-lg border border-[var(--color-hairline)] text-xs font-medium text-[var(--color-ink)] hover:bg-[var(--color-surface-muted)]"
                 >
                   <FileText className="w-3.5 h-3.5" /> PDF
@@ -392,22 +429,24 @@ export default function ScenariosView({
               <table className="w-full text-sm border-collapse">
                 <thead>
                   <tr className="text-left text-xs text-[var(--color-ink-muted)] border-b border-[var(--color-hairline)]">
-                    <th className="py-2 pr-3 font-medium">Materia prima</th>
-                    <th className="py-2 px-2 font-medium text-right">kg totales</th>
-                    <th className="py-2 px-2 font-medium text-right">% lote</th>
-                    <th className="py-2 pl-2 font-medium text-right">Costo total</th>
+                    <th className="py-2 pr-3 font-medium">{t(lang, 'colIngredient')}</th>
+                    <th className="py-2 px-2 font-medium text-right">{en ? 'Total kg' : 'kg totales'}</th>
+                    <th className="py-2 px-2 font-medium text-right">%</th>
+                    <th className="py-2 pl-2 font-medium text-right">{t(lang, 'totalLabel')}</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[var(--color-hairline)]">
                   {blendResult.ingredients.slice(0, 15).map((row) => (
                     <tr key={row.id}>
                       <td className="py-2 pr-3 text-[var(--color-ink)]">{row.name}</td>
-                      <td className="py-2 px-2 text-right font-mono tabular-nums">{row.kg.toLocaleString('es-PY')}</td>
+                      <td className="py-2 px-2 text-right font-mono tabular-nums">
+                        {row.kg.toLocaleString(en ? 'en-US' : 'es-PY')}
+                      </td>
                       <td className="py-2 px-2 text-right font-mono tabular-nums text-[var(--color-ink-muted)]">
                         {row.sharePct.toFixed(1)}%
                       </td>
                       <td className="py-2 pl-2 text-right font-mono tabular-nums">
-                        {formatMoney(row.costPYG, currency, exchangeRate, 0)}
+                        {formatMoneyIntl(row.costPYG, currency, prefs.fxRatesPYG, currency === 'PYG' ? 0 : 2, lang)}
                       </td>
                     </tr>
                   ))}
@@ -417,23 +456,25 @@ export default function ScenariosView({
           </div>
         )}
 
-        {/* Savings Calculator: Current vs Optimized */}
+        {/* Savings Calculator */}
         {savingsResult && (
           <div className="mt-6 p-5 rounded-2xl bg-[var(--color-surface)] border border-[var(--color-hairline)] space-y-4">
             <div className="flex items-center gap-2">
               <TrendingDown className="w-4 h-4 text-[var(--color-accent)]" />
               <h2 className="text-base font-semibold text-[var(--color-ink)]">
-                Comparador de ahorro (actual vs. optimizada)
+                {t(lang, 'savingsTitle')}
               </h2>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
               <label className="block">
-                <span className="text-[11px] text-[var(--color-ink-muted)] block mb-1">Fórmula optimizada</span>
+                <span className="text-[11px] text-[var(--color-ink-muted)] block mb-1">
+                  {t(lang, 'optFormula')}
+                </span>
                 <select
                   value={savingsOptId || scenarios[0]?.id || ''}
                   onChange={(e) => setSavingsOptId(e.target.value)}
-                  className="w-full h-9 px-2.5 rounded-lg border border-[var(--color-hairline)] bg-[var(--color-canvas)] text-xs"
+                  className="w-full h-9 px-2.5 rounded-lg border border-[var(--color-hairline)] bg-[var(--color-canvas)] text-xs text-[var(--color-ink)]"
                 >
                   {scenarios.map((sc) => (
                     <option key={sc.id} value={sc.id}>{sc.nombre}</option>
@@ -442,13 +483,15 @@ export default function ScenariosView({
               </label>
 
               <label className="block">
-                <span className="text-[11px] text-[var(--color-ink-muted)] block mb-1">Comparar contra</span>
+                <span className="text-[11px] text-[var(--color-ink-muted)] block mb-1">
+                  {t(lang, 'compareAgainst')}
+                </span>
                 <select
                   value={savingsBaseId}
                   onChange={(e) => setSavingsBaseId(e.target.value)}
-                  className="w-full h-9 px-2.5 rounded-lg border border-[var(--color-hairline)] bg-[var(--color-canvas)] text-xs"
+                  className="w-full h-9 px-2.5 rounded-lg border border-[var(--color-hairline)] bg-[var(--color-canvas)] text-xs text-[var(--color-ink)]"
                 >
-                  <option value="manual">Precio comercial manual (Gs/kg)</option>
+                  <option value="manual">{t(lang, 'manualCommercial')} (PYG/kg)</option>
                   {scenarios
                     .filter((sc) => sc.id !== (savingsOptId || scenarios[0]?.id))
                     .map((sc) => (
@@ -459,14 +502,16 @@ export default function ScenariosView({
 
               {savingsBaseId === 'manual' ? (
                 <label className="block">
-                  <span className="text-[11px] text-[var(--color-ink-muted)] block mb-1">Precio actual (Gs/kg)</span>
+                  <span className="text-[11px] text-[var(--color-ink-muted)] block mb-1">
+                    {t(lang, 'currentPriceLabel')} (PYG/kg)
+                  </span>
                   <input
                     type="number"
                     min={0}
                     step={50}
                     value={manualBasePriceKg}
                     onChange={(e) => setManualBasePriceKg(Math.max(0, Number(e.target.value) || 0))}
-                    className="w-full h-9 px-2.5 rounded-lg border border-[var(--color-hairline)] bg-[var(--color-canvas)] font-mono text-xs tabular-nums"
+                    className="w-full h-9 px-2.5 rounded-lg border border-[var(--color-hairline)] bg-[var(--color-canvas)] font-mono text-xs tabular-nums text-[var(--color-ink)]"
                   />
                 </label>
               ) : (
@@ -474,42 +519,46 @@ export default function ScenariosView({
               )}
 
               <label className="block">
-                <span className="text-[11px] text-[var(--color-ink-muted)] block mb-1">Consumo mensual (t/mes)</span>
+                <span className="text-[11px] text-[var(--color-ink-muted)] block mb-1">
+                  {t(lang, 'monthlyTonsLabel')} (t)
+                </span>
                 <input
                   type="number"
                   min={0}
                   step={1}
                   value={monthlyTons}
                   onChange={(e) => setMonthlyTons(Math.max(0, Number(e.target.value) || 0))}
-                  className="w-full h-9 px-2.5 rounded-lg border border-[var(--color-hairline)] bg-[var(--color-canvas)] font-mono text-xs tabular-nums"
+                  className="w-full h-9 px-2.5 rounded-lg border border-[var(--color-hairline)] bg-[var(--color-canvas)] font-mono text-xs tabular-nums text-[var(--color-ink)]"
                 />
               </label>
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
               <div className="p-3 rounded-xl bg-[var(--color-canvas)] border border-[var(--color-hairline)]">
-                <span className="text-[11px] text-[var(--color-ink-muted)] block">Diferencia / kg</span>
-                <span className={`font-mono tabular-nums text-sm font-semibold ${savingsResult.deltaPerKgPYG >= 0 ? 'text-[#1d4d3c]' : 'text-[#b43c32]'}`}>
+                <span className="text-[11px] text-[var(--color-ink-muted)] block">{t(lang, 'diffPerKg')}</span>
+                <span className={`font-mono tabular-nums text-sm font-semibold ${savingsResult.deltaPerKgPYG >= 0 ? 'text-[var(--color-accent)]' : 'text-[var(--color-danger)]'}`}>
                   {savingsResult.deltaPerKgPYG >= 0 ? '+' : ''}
-                  {formatMoney(savingsResult.deltaPerKgPYG, currency, exchangeRate)}
+                  {formatMoneyIntl(savingsResult.deltaPerKgPYG, currency, prefs.fxRatesPYG, undefined, lang)}
                 </span>
               </div>
               <div className="p-3 rounded-xl bg-[var(--color-canvas)] border border-[var(--color-hairline)]">
-                <span className="text-[11px] text-[var(--color-ink-muted)] block">Ahorro / tonelada</span>
-                <span className={`font-mono tabular-nums text-sm font-semibold ${savingsResult.deltaPerTonPYG >= 0 ? 'text-[#1d4d3c]' : 'text-[#b43c32]'}`}>
-                  {formatMoney(savingsResult.deltaPerTonPYG, currency, exchangeRate, 0)}
+                <span className="text-[11px] text-[var(--color-ink-muted)] block">{t(lang, 'savingsPerTon')}</span>
+                <span className={`font-mono tabular-nums text-sm font-semibold ${savingsResult.deltaPerTonPYG >= 0 ? 'text-[var(--color-accent)]' : 'text-[var(--color-danger)]'}`}>
+                  {formatMoneyIntl(savingsResult.deltaPerTonPYG, currency, prefs.fxRatesPYG, currency === 'PYG' ? 0 : 2, lang)}
                 </span>
               </div>
               <div className="p-3 rounded-xl bg-[var(--color-canvas)] border border-[var(--color-hairline)]">
-                <span className="text-[11px] text-[var(--color-ink-muted)] block">Ahorro mensual</span>
-                <span className={`font-mono tabular-nums text-sm font-semibold ${savingsResult.monthlySavingsPYG >= 0 ? 'text-[#1d4d3c]' : 'text-[#b43c32]'}`}>
-                  {formatMoney(savingsResult.monthlySavingsPYG, currency, exchangeRate, 0)}
+                <span className="text-[11px] text-[var(--color-ink-muted)] block">{t(lang, 'monthlySavings')}</span>
+                <span className={`font-mono tabular-nums text-sm font-semibold ${savingsResult.monthlySavingsPYG >= 0 ? 'text-[var(--color-accent)]' : 'text-[var(--color-danger)]'}`}>
+                  {formatMoneyIntl(savingsResult.monthlySavingsPYG, currency, prefs.fxRatesPYG, currency === 'PYG' ? 0 : 2, lang)}
                 </span>
               </div>
               <div className="p-3 rounded-xl bg-[var(--color-canvas)] border border-[var(--color-hairline)]">
-                <span className="text-[11px] text-[var(--color-ink-muted)] block">Ahorro anual ({savingsResult.savingsPct.toFixed(1)}%)</span>
-                <span className={`font-mono tabular-nums text-sm font-semibold ${savingsResult.annualSavingsPYG >= 0 ? 'text-[#1d4d3c]' : 'text-[#b43c32]'}`}>
-                  {formatMoney(savingsResult.annualSavingsPYG, currency, exchangeRate, 0)}
+                <span className="text-[11px] text-[var(--color-ink-muted)] block">
+                  {t(lang, 'annualSavings')} ({savingsResult.savingsPct.toFixed(1)}%)
+                </span>
+                <span className={`font-mono tabular-nums text-sm font-semibold ${savingsResult.annualSavingsPYG >= 0 ? 'text-[var(--color-accent)]' : 'text-[var(--color-danger)]'}`}>
+                  {formatMoneyIntl(savingsResult.annualSavingsPYG, currency, prefs.fxRatesPYG, currency === 'PYG' ? 0 : 2, lang)}
                 </span>
               </div>
             </div>
@@ -517,14 +566,14 @@ export default function ScenariosView({
         )}
       </section>
 
-      {/* Preset Recipes Catalog with AI studio photography */}
+      {/* Preset Recipes Catalog with AI pro renders */}
       <section className="space-y-6">
         <div className="pb-4 border-b border-[var(--color-hairline)]">
           <h2 className="text-xl font-semibold tracking-tight text-[var(--color-ink)]">
-            Recetas de referencia ({PRESET_RECIPES.length})
+            {t(lang, 'presetsTitle')} ({PRESET_RECIPES.length})
           </h2>
           <p className="text-sm text-[var(--color-ink-muted)] mt-1">
-            Plantillas calibradas para Paraguay sobre tablas Rostagno 2024 y BR-CORTE 2023.
+            {t(lang, 'presetsSubtitle')}
           </p>
         </div>
 
@@ -548,7 +597,7 @@ export default function ScenariosView({
                 key={recipe.id}
                 className="flex flex-col rounded-2xl overflow-hidden bg-[var(--color-surface)] border border-[var(--color-hairline)]"
               >
-                <div className="aspect-[4/3] w-full bg-[var(--color-surface-muted)] overflow-hidden">
+                <div className="aspect-[4/3] w-full bg-[var(--color-studio-bg)] overflow-hidden">
                   <img
                     src={img}
                     alt={recipe.nombre}
@@ -558,8 +607,8 @@ export default function ScenariosView({
                   />
                 </div>
                 <div className="flex flex-col flex-1 p-5">
-                  <p className="text-xs text-[var(--color-ink-muted)] capitalize">
-                    {recipe.grupo} · {recipe.ingredientes.length} ingredientes
+                  <p className="text-xs text-[var(--color-brass)] font-mono capitalize">
+                    {recipe.grupo} · {recipe.ingredientes.length} {t(lang, 'ingredientsCount')}
                   </p>
                   <h3 className="text-base font-semibold text-[var(--color-ink)] mt-1">
                     {recipe.nombre}
@@ -570,9 +619,9 @@ export default function ScenariosView({
                   <button
                     type="button"
                     onClick={() => onLoadPreset(recipe)}
-                    className="mt-4 w-full min-h-[42px] rounded-lg border border-[var(--color-hairline)] text-sm font-medium text-[var(--color-ink)] hover:bg-[var(--color-ink)] hover:text-white transition-colors"
+                    className="mt-4 w-full min-h-[42px] rounded-lg border border-[var(--color-hairline)] text-sm font-medium text-[var(--color-ink)] hover:bg-[var(--color-accent)] hover:border-[var(--color-accent)] hover:text-white dark:hover:text-[#04140e] transition-colors"
                   >
-                    Abrir en formulador
+                    {t(lang, 'openInFormulator')}
                   </button>
                 </div>
               </article>

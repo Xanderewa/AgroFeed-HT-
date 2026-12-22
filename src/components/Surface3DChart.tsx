@@ -20,20 +20,22 @@ function isSoftwareWebGL(): boolean {
 
 interface Surface3DChartProps {
   data: SensitivitySurfaceData;
+  theme?: 'dark' | 'light';
 }
 
 /**
  * Interactive Three.js 3D Cost Surface (Price A × Price B -> Diet Cost/ton).
- * Uses studio light background, forest-to-brass-to-terracotta height coloring,
- * and on-demand rendering so it runs smoothly on mobile WebGL & CPU software GL.
+ * Adapts to Obsidian dark or Clinical light studio background, with
+ * emerald-to-brass-to-terracotta height coloring and on-demand rendering.
  */
-export default function Surface3DChart({ data }: Surface3DChartProps) {
+export default function Surface3DChart({ data, theme = 'dark' }: Surface3DChartProps) {
   const mountRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     const container = mountRef.current;
     if (!container) return;
 
+    const isDark = theme === 'dark';
     const sw = isSoftwareWebGL();
     let renderer: THREE.WebGLRenderer;
     try {
@@ -50,7 +52,7 @@ export default function Surface3DChart({ data }: Surface3DChartProps) {
     container.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color('#F3F4F0');
+    scene.background = new THREE.Color(isDark ? '#0B1115' : '#F0F3F1');
 
     const camera = new THREE.PerspectiveCamera(34, w / h, 0.1, 60);
     camera.position.set(5.8, 7.8, 7.2);
@@ -63,13 +65,13 @@ export default function Surface3DChart({ data }: Surface3DChartProps) {
     controls.maxPolarAngle = Math.PI * 0.46;
     controls.target.set(0, 0.9, 0);
 
-    scene.add(new THREE.HemisphereLight(0xffffff, 0xc9ccc3, 1.0));
-    const dir = new THREE.DirectionalLight(0xfff5e2, 1.35);
+    scene.add(new THREE.HemisphereLight(isDark ? 0xdbeafe : 0xffffff, isDark ? 0x162228 : 0xc9ccc3, isDark ? 0.95 : 1.0));
+    const dir = new THREE.DirectionalLight(0xfff5e2, isDark ? 1.5 : 1.35);
     dir.position.set(6, 9, 5);
     scene.add(dir);
 
     // Subtle reference grid base
-    const grid = new THREE.GridHelper(5.4, 5, 0x9aa69f, 0xd4d8cf);
+    const grid = new THREE.GridHelper(5.4, 5, isDark ? 0x2e434e : 0x9aa69f, isDark ? 0x1b2830 : 0xd4d8cf);
     grid.position.y = 0;
     scene.add(grid);
 

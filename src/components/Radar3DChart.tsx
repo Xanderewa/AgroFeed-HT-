@@ -20,19 +20,21 @@ function isSoftwareWebGL(): boolean {
 
 interface Radar3DChartProps {
   metrics: Radar3DMetric[];
+  theme?: 'dark' | 'light';
 }
 
 /**
  * Interactive Three.js 3D Nutritional Radar / Prism.
  * Compares formulated nutrient supply directly against the 100% requirement ring.
  */
-export default function Radar3DChart({ metrics }: Radar3DChartProps) {
+export default function Radar3DChart({ metrics, theme = 'dark' }: Radar3DChartProps) {
   const mountRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     const container = mountRef.current;
     if (!container || metrics.length < 3) return;
 
+    const isDark = theme === 'dark';
     const sw = isSoftwareWebGL();
     let renderer: THREE.WebGLRenderer;
     try {
@@ -49,7 +51,7 @@ export default function Radar3DChart({ metrics }: Radar3DChartProps) {
     container.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color('#F3F4F0');
+    scene.background = new THREE.Color(isDark ? '#0B1115' : '#F0F3F1');
 
     const camera = new THREE.PerspectiveCamera(36, w / h, 0.1, 60);
     camera.position.set(0, 4.9, 6.2);
@@ -62,8 +64,8 @@ export default function Radar3DChart({ metrics }: Radar3DChartProps) {
     controls.maxPolarAngle = Math.PI * 0.48;
     controls.target.set(0, 0.7, 0);
 
-    scene.add(new THREE.HemisphereLight(0xffffff, 0xc7cac1, 1.05));
-    const dir = new THREE.DirectionalLight(0xfff4df, 1.25);
+    scene.add(new THREE.HemisphereLight(isDark ? 0xdbeafe : 0xffffff, isDark ? 0x162228 : 0xc7cac1, isDark ? 1.0 : 1.05));
+    const dir = new THREE.DirectionalLight(0xfff4df, isDark ? 1.45 : 1.25);
     dir.position.set(5, 8, 6);
     scene.add(dir);
 
@@ -71,14 +73,14 @@ export default function Radar3DChart({ metrics }: Radar3DChartProps) {
     const n = metrics.length;
     const baseRadius = 2.0; // corresponds to 100% target requirement
 
-    // Reference rings at 50%, 100% (highlighted forest green), and 150%
+    // Reference rings at 50%, 100% (highlighted emerald), and 150%
     [0.5, 1.0, 1.5].forEach((scale) => {
       const rGeo = new THREE.TorusGeometry(baseRadius * scale, scale === 1.0 ? 0.025 : 0.012, 8, 64);
       rGeo.rotateX(Math.PI / 2);
       const rMat = new THREE.MeshBasicMaterial({
-        color: scale === 1.0 ? 0x1d4d3c : 0xc5cac0,
+        color: scale === 1.0 ? (isDark ? 0x10b981 : 0x0f6e52) : (isDark ? 0x26353f : 0xc5cac0),
         transparent: true,
-        opacity: scale === 1.0 ? 0.85 : 0.7,
+        opacity: scale === 1.0 ? 0.9 : 0.7,
       });
       disposables.push(rGeo, rMat);
       const ring = new THREE.Mesh(rGeo, rMat);

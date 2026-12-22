@@ -1,0 +1,108 @@
+{
+  "entities": {
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Root account metadata without PII for role and workspace lifecycle tracking.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "role": { "type": "string", "enum": ["owner", "nutritionist", "operator"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "role", "createdAt", "updatedAt"]
+    },
+    "UserPrivateProfile": {
+      "title": "UserPrivateProfile",
+      "description": "Isolated PII document storing authenticated user identity details.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 254 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "facilityName": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "createdAt", "updatedAt"]
+    },
+    "WorkspaceState": {
+      "title": "WorkspaceState",
+      "description": "Synchronized international preferences, ingredient prices (PYG/kg), and silo stocks (tons).",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "preferences": { "type": "object" },
+        "prices": { "type": "object" },
+        "stockTons": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "preferences", "prices", "stockTons", "createdAt", "updatedAt"]
+    },
+    "CloudScenario": {
+      "title": "CloudScenario",
+      "description": "Saved feed ration formulation scenario synchronized across user devices.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "nombre": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "fecha": { "type": "string", "maxLength": 64 },
+        "species": { "type": "string", "enum": ["aves", "cerdos", "vacunos"] },
+        "mode": { "type": "string", "enum": ["min_cost", "max_quality", "max_roi", "goal_eco", "robust"] },
+        "costPerKgBasisPYG": { "type": "number" },
+        "config": { "type": "object" },
+        "result": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "id", "nombre", "fecha", "species", "costPerKgBasisPYG", "config", "result", "createdAt", "updatedAt"]
+    },
+    "CloudIngredient": {
+      "title": "CloudIngredient",
+      "description": "Custom or edited ingredient matrix synced across user devices.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "category": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "source": { "type": "string", "maxLength": 120 },
+        "forRuminants": { "type": "boolean" },
+        "isCustom": { "type": "boolean" },
+        "composition": { "type": "object" },
+        "energy": { "type": "object" },
+        "minerals": { "type": "object" },
+        "aminoAcids": { "type": "object" },
+        "fattyAcids": { "type": "object" },
+        "note": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "id", "name", "category", "isCustom", "composition", "energy", "minerals", "aminoAcids", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "Root user account record (role and timestamps only; no PII)."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateProfile" },
+      "description": "Isolated PII document (`profile`) readable and writable strictly by the owner."
+    },
+    "/users/{userId}/workspace/{docId}": {
+      "schema": { "$ref": "#/entities/WorkspaceState" },
+      "description": "Synchronized workspace document (`state`) storing preferences, prices, and silo stock."
+    },
+    "/users/{userId}/scenarios/{scenarioId}": {
+      "schema": { "$ref": "#/entities/CloudScenario" },
+      "description": "Saved formulation scenarios synchronized per user."
+    },
+    "/users/{userId}/ingredients/{ingredientId}": {
+      "schema": { "$ref": "#/entities/CloudIngredient" },
+      "description": "Custom ingredients and nutrient overrides synchronized per user."
+    }
+  }
+}

@@ -7,12 +7,12 @@ import enzymesRaw from './enzymes.json';
 import type { EnzymeMatrixDef, EnzymeType, Ingredient, RecipePreset } from '../domain/types';
 
 export const APP_ICON_URL = '/src/assets/images/app_icon_agrofeed_1797953703267.jpg';
-export const HERO_STUDIO_URL = '/src/assets/images/hero_agrofeed_studio_1797953703716.jpg';
+export const HERO_STUDIO_URL = '/src/assets/images/hero_precision_plant_1797959464812.jpg';
 export const SPECIES_IMAGES = {
-  aves: '/src/assets/images/species_aves_studio_1797953703186.jpg',
-  codornices: '/src/assets/images/species_aves_studio_1797953703186.jpg',
-  cerdos: '/src/assets/images/species_cerdos_studio_1797953705255.jpg',
-  vacunos: '/src/assets/images/species_vacunos_studio_1797953704840.jpg',
+  aves: '/src/assets/images/species_poultry_pro_1797959465937.jpg',
+  codornices: '/src/assets/images/species_poultry_pro_1797959465937.jpg',
+  cerdos: '/src/assets/images/species_swine_pro_1797959465567.jpg',
+  vacunos: '/src/assets/images/species_cattle_pro_1797959467301.jpg',
 } as const;
 
 export const DEFAULT_PYG_PER_USD = 7800;
@@ -111,22 +111,24 @@ export function getIngredientById(id: string, catalog: Ingredient[] = BASE_INGRE
   return catalog.find((i) => i.id === id);
 }
 
-/** Format a number in PYG/USD safely using tabular conventions */
+/** Format a number in PYG/USD/BRL/EUR/ARS safely using tabular conventions */
 export function formatMoney(
   amountPYG: number | null | undefined,
-  currency: 'PYG' | 'USD',
+  currency: 'PYG' | 'USD' | 'BRL' | 'EUR' | 'ARS',
   exchangeRate = DEFAULT_PYG_PER_USD,
   decimals?: number
 ): string {
   if (amountPYG == null || !Number.isFinite(amountPYG)) return '—';
-  if (currency === 'USD') {
-    const val = amountPYG / Math.max(exchangeRate, 1);
-    return `US$ ${val.toLocaleString('es-PY', {
-      minimumFractionDigits: decimals ?? 2,
-      maximumFractionDigits: decimals ?? 2,
-    })}`;
-  }
-  return `Gs ${Math.round(amountPYG).toLocaleString('es-PY')}`;
+  const rates: Record<string, number> = { PYG: 1, USD: exchangeRate, BRL: 1380, EUR: 8450, ARS: 7.4 };
+  const symbols: Record<string, string> = { PYG: 'Gs', USD: 'US$', BRL: 'R$', EUR: '€', ARS: 'AR$' };
+  const defDec: Record<string, number> = { PYG: 0, USD: 2, BRL: 2, EUR: 2, ARS: 1 };
+  const rate = Math.max(rates[currency] ?? 1, 0.0001);
+  const val = amountPYG / rate;
+  const d = decimals ?? defDec[currency] ?? 2;
+  return `${symbols[currency] ?? currency} ${val.toLocaleString('es-PY', {
+    minimumFractionDigits: d,
+    maximumFractionDigits: d,
+  })}`;
 }
 
 export function isIngredientRelevantForSpecies(ing: Ingredient, species: 'aves' | 'cerdos' | 'vacunos'): boolean {

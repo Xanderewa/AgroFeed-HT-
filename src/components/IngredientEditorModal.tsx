@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { RotateCcw, X } from 'lucide-react';
-import { CATEGORY_LABELS } from '../data';
+import { CATEGORY_LABELS_I18N } from '../i18n';
+import type { Language } from '../domain/preferences';
 import type { Ingredient } from '../domain/types';
 
 interface IngredientEditorModalProps {
@@ -8,27 +9,28 @@ interface IngredientEditorModalProps {
   pricePYG: number;
   isEdited: boolean;
   isNew?: boolean;
+  lang?: Language;
   onClose: () => void;
   onSave: (ing: Ingredient, pricePYG: number) => void;
   onReset?: (id: string) => void;
 }
 
 const AA_AVES = [
-  ['lys_dig_aves', 'Lisina dig. aves'],
-  ['met_dig_aves', 'Metionina dig. aves'],
-  ['met_cis_dig_aves', 'Met+Cis dig. aves'],
-  ['thr_dig_aves', 'Treonina dig. aves'],
-  ['trp_dig_aves', 'Triptófano dig. aves'],
-  ['val_dig_aves', 'Valina dig. aves'],
+  ['lys_dig_aves', { es: 'Lisina dig. aves', en: 'Poultry SID Lys' }],
+  ['met_dig_aves', { es: 'Metionina dig. aves', en: 'Poultry SID Met' }],
+  ['met_cis_dig_aves', { es: 'Met+Cis dig. aves', en: 'Poultry SID Met+Cys' }],
+  ['thr_dig_aves', { es: 'Treonina dig. aves', en: 'Poultry SID Thr' }],
+  ['trp_dig_aves', { es: 'Triptófano dig. aves', en: 'Poultry SID Trp' }],
+  ['val_dig_aves', { es: 'Valina dig. aves', en: 'Poultry SID Val' }],
 ] as const;
 
 const AA_CERDOS = [
-  ['lys_dig_cerdos', 'Lisina dig. cerdos'],
-  ['met_dig_cerdos', 'Metionina dig. cerdos'],
-  ['met_cis_dig_cerdos', 'Met+Cis dig. cerdos'],
-  ['thr_dig_cerdos', 'Treonina dig. cerdos'],
-  ['trp_dig_cerdos', 'Triptófano dig. cerdos'],
-  ['val_dig_cerdos', 'Valina dig. cerdos'],
+  ['lys_dig_cerdos', { es: 'Lisina dig. cerdos', en: 'Swine SID Lys' }],
+  ['met_dig_cerdos', { es: 'Metionina dig. cerdos', en: 'Swine SID Met' }],
+  ['met_cis_dig_cerdos', { es: 'Met+Cis dig. cerdos', en: 'Swine SID Met+Cys' }],
+  ['thr_dig_cerdos', { es: 'Treonina dig. cerdos', en: 'Swine SID Thr' }],
+  ['trp_dig_cerdos', { es: 'Triptófano dig. cerdos', en: 'Swine SID Trp' }],
+  ['val_dig_cerdos', { es: 'Valina dig. cerdos', en: 'Swine SID Val' }],
 ] as const;
 
 function parseNum(v: string): number | null {
@@ -43,6 +45,7 @@ export default function IngredientEditorModal({
   pricePYG,
   isEdited,
   isNew = false,
+  lang = 'es',
   onClose,
   onSave,
   onReset,
@@ -51,6 +54,8 @@ export default function IngredientEditorModal({
   const [priceStr, setPriceStr] = useState(String(pricePYG || ''));
   const [tab, setTab] = useState<'base' | 'energia' | 'minerales' | 'aa'>('base');
   const [error, setError] = useState('');
+  const en = lang === 'en';
+  const catLabels = CATEGORY_LABELS_I18N[lang];
 
   useEffect(() => {
     setDraft(ingredient ? structuredClone(ingredient) : null);
@@ -74,18 +79,22 @@ export default function IngredientEditorModal({
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!draft.name.trim()) {
-      setError('Ingresá un nombre para el ingrediente.');
+      setError(en ? 'Enter an ingredient name.' : 'Ingresá un nombre para el ingrediente.');
       return;
     }
     const p = Number(priceStr);
     if (!Number.isFinite(p) || p < 0) {
-      setError('Ingresá un precio válido en Gs/kg (0 o mayor).');
+      setError(en ? 'Enter a valid price in PYG/kg (0 or higher).' : 'Ingresá un precio válido en Gs/kg (0 o mayor).');
       return;
     }
     const pDisp = draft.minerals.p_disponible;
     const pTot = draft.minerals.p_total;
     if (typeof pDisp === 'number' && typeof pTot === 'number' && pDisp > pTot) {
-      setError('El P disponible no puede ser mayor que el P total.');
+      setError(
+        en
+          ? 'Available phosphorus cannot exceed total phosphorus.'
+          : 'El P disponible no puede ser mayor que el P total.'
+      );
       return;
     }
     onSave({ ...draft, name: draft.name.trim() }, Math.round(p));
@@ -97,7 +106,7 @@ export default function IngredientEditorModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[#11211B]/45 p-0 sm:p-4"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/60 p-0 sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="ing-editor-title"
@@ -106,17 +115,17 @@ export default function IngredientEditorModal({
         <div className="flex items-start justify-between gap-4 px-5 py-4 border-b border-[var(--color-hairline)] bg-[var(--color-surface)]">
           <div className="min-w-0">
             <h2 id="ing-editor-title" className="text-lg font-semibold text-[var(--color-ink)] truncate">
-              {isNew ? 'Nuevo ingrediente personalizado' : draft.name}
+              {isNew ? (en ? 'New custom ingredient' : 'Nuevo ingrediente personalizado') : draft.name}
             </h2>
             <p className="text-xs text-[var(--color-ink-muted)] mt-0.5 truncate">
-              {CATEGORY_LABELS[draft.category] ?? draft.category}
+              {catLabels[draft.category] ?? draft.category}
               {draft.source ? ` · ${draft.source}` : ''}
             </p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            aria-label="Cerrar editor"
+            aria-label={en ? 'Close editor' : 'Cerrar editor'}
             className="min-h-[40px] min-w-[40px] flex items-center justify-center rounded-lg text-[var(--color-ink-muted)] hover:bg-[var(--color-surface-muted)] hover:text-[var(--color-ink)]"
           >
             <X className="w-5 h-5" />
@@ -127,7 +136,9 @@ export default function IngredientEditorModal({
           <div className="px-5 pt-4 pb-2 bg-[var(--color-surface)] border-b border-[var(--color-hairline)] space-y-3">
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <label className="sm:col-span-2 block">
-                <span className="text-xs font-medium text-[var(--color-ink-muted)] block mb-1">Nombre</span>
+                <span className="text-xs font-medium text-[var(--color-ink-muted)] block mb-1">
+                  {en ? 'Name' : 'Nombre'}
+                </span>
                 <input
                   type="text"
                   value={draft.name}
@@ -136,7 +147,9 @@ export default function IngredientEditorModal({
                 />
               </label>
               <label className="block">
-                <span className="text-xs font-medium text-[var(--color-ink-muted)] block mb-1">Precio (Gs/kg MN)</span>
+                <span className="text-xs font-medium text-[var(--color-ink-muted)] block mb-1">
+                  {en ? 'Price (PYG/kg AF)' : 'Precio (Gs/kg MN)'}
+                </span>
                 <input
                   type="number"
                   min={0}
@@ -151,13 +164,15 @@ export default function IngredientEditorModal({
             {isNew && (
               <div className="grid grid-cols-2 gap-3">
                 <label className="block">
-                  <span className="text-xs font-medium text-[var(--color-ink-muted)] block mb-1">Categoría</span>
+                  <span className="text-xs font-medium text-[var(--color-ink-muted)] block mb-1">
+                    {en ? 'Category' : 'Categoría'}
+                  </span>
                   <select
                     value={draft.category}
                     onChange={(e) => setDraft({ ...draft, category: e.target.value })}
                     className="w-full h-10 px-3 rounded-lg bg-[var(--color-surface)] border border-[var(--color-hairline)] text-sm text-[var(--color-ink)]"
                   >
-                    {Object.entries(CATEGORY_LABELS).map(([k, l]) => (
+                    {Object.entries(catLabels).map(([k, l]) => (
                       <option key={k} value={k}>
                         {l}
                       </option>
@@ -171,7 +186,7 @@ export default function IngredientEditorModal({
                     onChange={(e) => setDraft({ ...draft, forRuminants: e.target.checked })}
                     className="w-4 h-4 accent-[var(--color-accent)]"
                   />
-                  Apto rumiantes (base MS)
+                  {en ? 'Ruminant feed (DM basis)' : 'Apto rumiantes (base MS)'}
                 </label>
               </div>
             )}
@@ -179,10 +194,10 @@ export default function IngredientEditorModal({
             <div className="flex gap-1 overflow-x-auto pb-1" role="tablist">
               {(
                 [
-                  ['base', 'Composición'],
-                  ['energia', 'Energía'],
-                  ['minerales', 'Minerales'],
-                  ['aa', 'Aminoácidos (aves y cerdos)'],
+                  ['base', en ? 'Composition' : 'Composición'],
+                  ['energia', en ? 'Energy' : 'Energía'],
+                  ['minerales', en ? 'Minerals' : 'Minerales'],
+                  ['aa', en ? 'Amino acids (poultry & swine)' : 'Aminoácidos (aves y cerdos)'],
                 ] as const
               ).map(([id, label]) => (
                 <button
@@ -193,7 +208,7 @@ export default function IngredientEditorModal({
                   onClick={() => setTab(id)}
                   className={`px-3 py-2 text-xs font-medium rounded-lg whitespace-nowrap shrink-0 transition-colors ${
                     tab === id
-                      ? 'bg-[var(--color-ink)] text-white'
+                      ? 'bg-[var(--color-ink)] text-[var(--color-canvas)]'
                       : 'text-[var(--color-ink-muted)] hover:bg-[var(--color-surface-muted)]'
                   }`}
                 >
@@ -207,22 +222,24 @@ export default function IngredientEditorModal({
             {draft.auditNote && (
               <p className="text-xs text-[var(--color-ink-muted)] mb-4 pb-3 border-b border-[var(--color-hairline)]">
                 {draft.auditNote}
-                {draft.estimatedFields?.length ? ` Campos referenciales: ${draft.estimatedFields.join(', ')}.` : ''}
+                {draft.estimatedFields?.length
+                  ? ` ${en ? 'Reference fields' : 'Campos referenciales'}: ${draft.estimatedFields.join(', ')}.`
+                  : ''}
               </p>
             )}
 
             {tab === 'base' && (
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                 {[
-                  ['ms', 'Materia seca (%)'],
-                  ['pb', 'Proteína bruta (%)'],
-                  ['ee', 'Extracto etéreo (%)'],
-                  ['fb', 'Fibra bruta (%)'],
-                  ['fdn', 'FDN (%)'],
-                  ['fda', 'FDA (%)'],
-                  ['mm', 'Materia mineral (%)'],
-                  ['pdr_pb', 'PDR (% de PB)'],
-                  ['pef', 'Factor peF (0-1)'],
+                  ['ms', en ? 'Dry matter (%)' : 'Materia seca (%)'],
+                  ['pb', en ? 'Crude protein (%)' : 'Proteína bruta (%)'],
+                  ['ee', en ? 'Ether extract (%)' : 'Extracto etéreo (%)'],
+                  ['fb', en ? 'Crude fiber (%)' : 'Fibra bruta (%)'],
+                  ['fdn', en ? 'NDF (%)' : 'FDN (%)'],
+                  ['fda', en ? 'ADF (%)' : 'FDA (%)'],
+                  ['mm', en ? 'Ash (%)' : 'Materia mineral (%)'],
+                  ['pdr_pb', en ? 'RDP (% of CP)' : 'PDR (% de PB)'],
+                  ['pef', en ? 'peF factor (0-1)' : 'Factor peF (0-1)'],
                 ].map(([k, label]) => (
                   <label key={k} className="block">
                     <span className="text-xs text-[var(--color-ink-muted)] block mb-1">{label}</span>
@@ -241,15 +258,15 @@ export default function IngredientEditorModal({
             {tab === 'energia' && (
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                 {[
-                  ['em_aves', 'EM aves (kcal/kg)'],
-                  ['em_gallinas', 'EM gallinas (kcal/kg)'],
-                  ['em_cerdos', 'EM cerdos (kcal/kg)'],
-                  ['ed_cerdos', 'ED cerdos (kcal/kg)'],
-                  ['en_cerdos', 'EN cerdos (kcal/kg)'],
-                  ['en_cerdas', 'EN cerdas (kcal/kg)'],
-                  ['ndt', 'NDT rumiantes (%)'],
-                  ['em_rum_mcal_kg', 'EM rumiantes (Mcal/kg)'],
-                  ['eb', 'Energía bruta (kcal/kg)'],
+                  ['em_aves', en ? 'Poultry ME (kcal/kg)' : 'EM aves (kcal/kg)'],
+                  ['em_gallinas', en ? 'Layer ME (kcal/kg)' : 'EM gallinas (kcal/kg)'],
+                  ['em_cerdos', en ? 'Swine ME (kcal/kg)' : 'EM cerdos (kcal/kg)'],
+                  ['ed_cerdos', en ? 'Swine DE (kcal/kg)' : 'ED cerdos (kcal/kg)'],
+                  ['en_cerdos', en ? 'Swine NE (kcal/kg)' : 'EN cerdos (kcal/kg)'],
+                  ['en_cerdas', en ? 'Sow NE (kcal/kg)' : 'EN cerdas (kcal/kg)'],
+                  ['ndt', en ? 'Ruminant TDN (%)' : 'NDT rumiantes (%)'],
+                  ['em_rum_mcal_kg', en ? 'Ruminant ME (Mcal/kg)' : 'EM rumiantes (Mcal/kg)'],
+                  ['eb', en ? 'Gross energy (kcal/kg)' : 'Energía bruta (kcal/kg)'],
                 ].map(([k, label]) => (
                   <label key={k} className="block">
                     <span className="text-xs text-[var(--color-ink-muted)] block mb-1">{label}</span>
@@ -268,15 +285,15 @@ export default function IngredientEditorModal({
             {tab === 'minerales' && (
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                 {[
-                  ['ca_total', 'Calcio total (%)'],
-                  ['p_total', 'Fósforo total (%)'],
-                  ['p_disponible', 'Fósforo disponible (%)'],
-                  ['p_fitico', 'Fósforo fítico (%)'],
-                  ['na', 'Sodio (%)'],
-                  ['k', 'Potasio (%)'],
-                  ['cl', 'Cloro (%)'],
-                  ['mg', 'Magnesio (%)'],
-                  ['s', 'Azufre (%)'],
+                  ['ca_total', en ? 'Total calcium (%)' : 'Calcio total (%)'],
+                  ['p_total', en ? 'Total phosphorus (%)' : 'Fósforo total (%)'],
+                  ['p_disponible', en ? 'Available phosphorus (%)' : 'Fósforo disponible (%)'],
+                  ['p_fitico', en ? 'Phytate phosphorus (%)' : 'Fósforo fítico (%)'],
+                  ['na', en ? 'Sodium (%)' : 'Sodio (%)'],
+                  ['k', en ? 'Potassium (%)' : 'Potasio (%)'],
+                  ['cl', en ? 'Chloride (%)' : 'Cloro (%)'],
+                  ['mg', en ? 'Magnesium (%)' : 'Magnesio (%)'],
+                  ['s', en ? 'Sulfur (%)' : 'Azufre (%)'],
                 ].map(([k, label]) => (
                   <label key={k} className="block">
                     <span className="text-xs text-[var(--color-ink-muted)] block mb-1">{label}</span>
@@ -295,11 +312,13 @@ export default function IngredientEditorModal({
             {tab === 'aa' && (
               <div className="space-y-5">
                 <div>
-                  <h3 className="text-xs font-semibold text-[var(--color-ink)] mb-2">Aves (digestible %)</h3>
+                  <h3 className="text-xs font-semibold text-[var(--color-ink)] mb-2">
+                    {en ? 'Poultry (SID %)' : 'Aves (digestible %)'}
+                  </h3>
                   <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                    {AA_AVES.map(([k, label]) => (
+                    {AA_AVES.map(([k, labels]) => (
                       <label key={k} className="block">
-                        <span className="text-xs text-[var(--color-ink-muted)] block mb-1">{label}</span>
+                        <span className="text-xs text-[var(--color-ink-muted)] block mb-1">{labels[lang]}</span>
                         <input
                           type="number"
                           step="any"
@@ -312,11 +331,13 @@ export default function IngredientEditorModal({
                   </div>
                 </div>
                 <div className="pt-3 border-t border-[var(--color-hairline)]">
-                  <h3 className="text-xs font-semibold text-[var(--color-ink)] mb-2">Cerdos (digestible %)</h3>
+                  <h3 className="text-xs font-semibold text-[var(--color-ink)] mb-2">
+                    {en ? 'Swine (SID %)' : 'Cerdos (digestible %)'}
+                  </h3>
                   <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                    {AA_CERDOS.map(([k, label]) => (
+                    {AA_CERDOS.map(([k, labels]) => (
                       <label key={k} className="block">
-                        <span className="text-xs text-[var(--color-ink-muted)] block mb-1">{label}</span>
+                        <span className="text-xs text-[var(--color-ink-muted)] block mb-1">{labels[lang]}</span>
                         <input
                           type="number"
                           step="any"
@@ -331,7 +352,7 @@ export default function IngredientEditorModal({
               </div>
             )}
 
-            {error && <p className="mt-4 text-sm text-[#b43c32] font-medium">{error}</p>}
+            {error && <p className="mt-4 text-sm text-[var(--color-danger)] font-medium">{error}</p>}
           </div>
 
           <div className="flex items-center justify-between gap-3 px-5 py-3.5 border-t border-[var(--color-hairline)] bg-[var(--color-surface)] pb-safe">
@@ -343,10 +364,10 @@ export default function IngredientEditorModal({
                     onReset(draft.id);
                     onClose();
                   }}
-                  className="inline-flex items-center gap-1.5 min-h-[40px] px-3 rounded-lg text-xs font-medium text-[var(--color-ink-muted)] hover:text-[#b43c32] hover:bg-[var(--color-surface-muted)]"
+                  className="inline-flex items-center gap-1.5 min-h-[40px] px-3 rounded-lg text-xs font-medium text-[var(--color-ink-muted)] hover:text-[var(--color-danger)] hover:bg-[var(--color-surface-muted)]"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
-                  Restaurar referencia
+                  {en ? 'Restore reference' : 'Restaurar referencia'}
                 </button>
               )}
             </div>
@@ -356,13 +377,13 @@ export default function IngredientEditorModal({
                 onClick={onClose}
                 className="min-h-[40px] px-4 rounded-lg text-sm font-medium text-[var(--color-ink-muted)] hover:bg-[var(--color-surface-muted)]"
               >
-                Cancelar
+                {en ? 'Cancel' : 'Cancelar'}
               </button>
               <button
                 type="submit"
-                className="min-h-[40px] px-5 rounded-lg text-sm font-medium bg-[var(--color-accent)] text-white hover:bg-[var(--color-accent-hover)]"
+                className="min-h-[40px] px-5 rounded-lg text-sm font-semibold bg-[var(--color-accent)] text-white dark:text-[#04140e] hover:bg-[var(--color-accent-hover)]"
               >
-                Guardar cambios
+                {en ? 'Save changes' : 'Guardar cambios'}
               </button>
             </div>
           </div>
