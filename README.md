@@ -18,13 +18,18 @@ npx --yes tsx --test src/core/engine.test.ts
 npm run build
 ```
 
-## Generar APK Android (Capacitor)
-El proyecto incluye `capacitor.config.json` apuntando a `dist/`:
+## Generar APK Android (GitHub Actions + Capacitor)
+El proyecto ya incluye el proyecto nativo `/android` (Capacitor 8, API 36, Java 21, Gradle 8.14.3), íconos y splash de **AgroFeed Studio**, y el workflow `.github/workflows/build-android-apk.yml`.
+
+### Opción 1 — Automática en GitHub (recomendada)
+1. Subí los cambios a tu repositorio (`main` o `master`).
+2. Abrí la pestaña **Actions → Build Android APK** en GitHub (se ejecuta solo al hacer push, o podés lanzarlo manualmente con **Run workflow**).
+3. Al finalizar, descargá el artefacto **`AgroFeed-Studio-APK`** (`AgroFeed-Studio-debug.apk`) e instalalo en tu teléfono Android.
+
+### Opción 2 — Local con Android Studio
 ```bash
-npm run build
-npm install @capacitor/core @capacitor/cli @capacitor/android
-npx cap add android
-npx cap sync android
+npm run test
+npm run android:sync
 npx cap open android
 ```
 En Android Studio: **Build → Build Bundle(s) / APK(s) → Build APK(s)**.

@@ -2,7 +2,6 @@
   "appId": "py.agrofeed.studio",
   "appName": "AgroFeed Studio",
   "webDir": "dist",
-  "bundledWebRuntime": false,
   "server": {
     "androidScheme": "https"
   },
