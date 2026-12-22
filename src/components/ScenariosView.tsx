@@ -1,5 +1,16 @@
 import { useMemo, useRef, useState } from 'react';
-import { Download, FileText, GitCompare, Layers, Trash2, TrendingDown, Upload } from 'lucide-react';
+import {
+  AlertTriangle,
+  Boxes,
+  Download,
+  FileText,
+  GitCompare,
+  Layers,
+  Share2,
+  Trash2,
+  TrendingDown,
+  Upload,
+} from 'lucide-react';
 import { PRESET_RECIPES, SPECIES_IMAGES } from '../data';
 import {
   formatEnergy,
@@ -8,33 +19,46 @@ import {
 } from '../domain/preferences';
 import { t } from '../i18n';
 import { calculateMultiBlend } from '../core/analytics';
+import { solveMultiBlendSiloLP } from '../core/solver/multi-blend-lp';
 import { compareSavingsAgainstManualCost, compareSavingsAgainstScenario } from '../core/savings';
 import { buildBackupPayload, restoreFromBackupPayload } from '../core/storage';
 import { buildMultiBlendCSV, exportMultiBlendPDFAsync } from '../io/exporters';
 import { saveTextExport, type ExportOutcome } from '../io/native-export';
-import type { MultiBlendItem, RecipePreset, SavedScenario } from '../domain/types';
+import type { Ingredient, MultiBlendItem, RecipePreset, SavedScenario } from '../domain/types';
 
 interface ScenariosViewProps {
   scenarios: SavedScenario[];
+  catalog: Ingredient[];
+  prices: Record<string, number>;
+  stockTons: Record<string, number>;
+  cloudSignedIn: boolean;
   prefs: AppPreferences;
   onLoadPreset: (preset: RecipePreset) => void;
   onLoadScenario: (scenario: SavedScenario) => void;
   onDeleteScenario: (id: string) => void;
+  onShareScenario?: (scenario: SavedScenario) => Promise<string | null>;
   onExportOutcome?: (outcome: ExportOutcome) => void;
   onBackupRestored: () => void;
 }
 
 export default function ScenariosView({
   scenarios,
+  catalog,
+  prices,
+  stockTons,
+  cloudSignedIn,
   prefs,
   onLoadPreset,
   onLoadScenario,
   onDeleteScenario,
+  onShareScenario,
   onExportOutcome,
   onBackupRestored,
 }: ScenariosViewProps) {
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
   const [blendTons, setBlendTons] = useState<Record<string, number>>({});
+  const [showSiloLp, setShowSiloLp] = useState(false);
+  const [sharingId, setSharingId] = useState<string | null>(null);
   const [compareIds, setCompareIds] = useState<string[]>([]);
   const [backupFeedback, setBackupFeedback] = useState<{ ok: boolean; msg: string } | null>(null);
   const [savingsOptId, setSavingsOptId] = useState<string>('');
@@ -99,6 +123,17 @@ export default function ScenariosView({
     () => calculateMultiBlend(blendItems, scenarios),
     [blendItems, scenarios]
   );
+
+  const siloLpResult = useMemo(() => {
+    if (!showSiloLp || blendItems.length === 0) return null;
+    return solveMultiBlendSiloLP(
+      blendItems.map((b) => ({ scenarioId: b.scenarioId, tons: b.tons })),
+      scenarios,
+      catalog,
+      stockTons,
+      prices
+    );
+  }, [showSiloLp, blendItems, scenarios, catalog, stockTons, prices]);
 
   const handleImportFile = (file: File | null) => {
     if (!file) return;
@@ -245,6 +280,50 @@ export default function ScenariosView({
                     >
                       {t(lang, 'loadBtn')}
                     </button>
+
+                    {onShareScenario && (
+                      <button
+                        type="button"
+                        disabled={sharingId === sc.id}
+                        aria-label={`${t(lang, 'shareLinkBtn')} ${sc.nombre}`}
+                        title={cloudSignedIn ? t(lang, 'shareLinkBtn') : t(lang, 'shareNeedsCloud')}
+                        onClick={async () => {
+                          if (!cloudSignedIn) {
+                            setBackupFeedback({ ok: false, msg: t(lang, 'shareNeedsCloud') });
+                            return;
+                          }
+                          setSharingId(sc.id);
+                          try {
+                            const url = await onShareScenario(sc);
+                            if (url) {
+                              let copied = false;
+                              if (navigator.clipboard?.writeText) {
+                                try {
+                                  await navigator.clipboard.writeText(url);
+                                  copied = true;
+                                } catch {
+                                  copied = false;
+                                }
+                              }
+                              setBackupFeedback({
+                                ok: true,
+                                msg: copied ? `${t(lang, 'shareLinkCopied')} ${url}` : url,
+                              });
+                            }
+                          } catch (err) {
+                            setBackupFeedback({
+                              ok: false,
+                              msg: err instanceof Error ? err.message : 'Share error',
+                            });
+                          } finally {
+                            setSharingId(null);
+                          }
+                        }}
+                        className="min-h-[38px] min-w-[38px] flex items-center justify-center rounded-lg border border-[var(--color-hairline)] bg-[var(--color-surface)] text-[var(--color-ink-muted)] hover:text-[var(--color-accent)] hover:bg-[var(--color-surface-muted)] disabled:opacity-50"
+                      >
+                        <Share2 className="w-4 h-4" />
+                      </button>
+                    )}
 
                     {confirmDeleteId === sc.id ? (
                       <button
@@ -452,6 +531,90 @@ export default function ScenariosView({
                   ))}
                 </tbody>
               </table>
+            </div>
+
+            <div className="pt-3 border-t border-[var(--color-hairline)] space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="text-xs text-[var(--color-ink-muted)]">
+                  {t(lang, 'siloLpDesc')}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setShowSiloLp((v) => !v)}
+                  className={`inline-flex items-center gap-1.5 min-h-[36px] px-3.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors ${
+                    showSiloLp
+                      ? 'bg-[var(--color-accent)] text-white dark:text-[#04140e]'
+                      : 'border border-[var(--color-accent)] text-[var(--color-accent)] hover:bg-[var(--color-accent-soft)]'
+                  }`}
+                >
+                  <Boxes className="w-3.5 h-3.5" />
+                  {t(lang, 'siloLpBtn')}
+                </button>
+              </div>
+
+              {siloLpResult && (
+                <div className="p-4 rounded-xl bg-[var(--color-canvas)] border border-[var(--color-hairline)] space-y-4">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                      <h3 className="text-sm font-semibold text-[var(--color-ink)]">
+                        {t(lang, 'siloLpTitle')}
+                      </h3>
+                      {siloLpResult.warnings.map((w, idx) => (
+                        <p key={idx} className="text-xs text-[var(--color-warn)] flex items-center gap-1.5 mt-1">
+                          <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
+                          {w}
+                        </p>
+                      ))}
+                    </div>
+                    {siloLpResult.feasible && (
+                      <div className="text-right font-mono tabular-nums text-xs">
+                        <div className="text-[var(--color-ink)] font-semibold">
+                          {formatMoneyIntl(siloLpResult.optimizedTotalCostPYG, currency, prefs.fxRatesPYG, currency === 'PYG' ? 0 : 2, lang)}
+                        </div>
+                        <div className={siloLpResult.deltaCostPYG <= 0 ? 'text-[var(--color-accent)]' : 'text-[var(--color-brass)]'}>
+                          Δ {siloLpResult.deltaCostPYG >= 0 ? '+' : ''}
+                          {formatMoneyIntl(siloLpResult.deltaCostPYG, currency, prefs.fxRatesPYG, currency === 'PYG' ? 0 : 2, lang)}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+
+                  {siloLpResult.siloUsage.length > 0 && (
+                    <div className="overflow-x-auto">
+                      <table className="w-full text-xs border-collapse">
+                        <thead>
+                          <tr className="text-left text-[var(--color-ink-muted)] border-b border-[var(--color-hairline)]">
+                            <th className="py-1.5 pr-3 font-medium">{t(lang, 'colIngredient')}</th>
+                            <th className="py-1.5 px-2 font-medium text-right">{t(lang, 'siloUsedCol')}</th>
+                            <th className="py-1.5 pl-2 font-medium text-right">{t(lang, 'kpiStatus')}</th>
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-[var(--color-hairline)] font-mono tabular-nums">
+                          {siloLpResult.siloUsage.slice(0, 10).map((su) => (
+                            <tr key={su.id}>
+                              <td className="py-1.5 pr-3 font-sans text-[var(--color-ink)]">{su.name}</td>
+                              <td className="py-1.5 px-2 text-right">
+                                {su.usedTons.toFixed(2)} t / {su.stockTons != null ? `${su.stockTons.toFixed(2)} t` : '∞'}
+                              </td>
+                              <td className="py-1.5 pl-2 text-right font-sans">
+                                {su.shortageTons > 0 ? (
+                                  <span className="text-[var(--color-danger)] font-semibold">
+                                    +{su.shortageTons.toFixed(2)} t ({t(lang, 'siloShortageBadge')})
+                                  </span>
+                                ) : su.utilizationPct != null ? (
+                                  <span className="text-[var(--color-accent)]">{su.utilizationPct.toFixed(0)}%</span>
+                                ) : (
+                                  <span className="text-[var(--color-ink-muted)]">{t(lang, 'siloUnconstrained')}</span>
+                                )}
+                              </td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  )}
+                </div>
+              )}
             </div>
           </div>
         )}

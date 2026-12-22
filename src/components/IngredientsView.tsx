@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Droplets, Pencil, Plus, Search } from 'lucide-react';
+import { Droplets, FileSpreadsheet, Pencil, Plus, Search } from 'lucide-react';
 import { CATEGORY_COLORS } from '../data';
 import {
   formatEnergy,
@@ -9,7 +9,9 @@ import {
 } from '../domain/preferences';
 import { CATEGORY_LABELS_I18N, t } from '../i18n';
 import { adjustLotMoistureAndPrice } from '../core/lot-adjust';
+import type { ParsedBromatologyRow } from '../core/bromatology-import';
 import type { Ingredient } from '../domain/types';
+import BromatologyImportModal from './BromatologyImportModal';
 
 interface IngredientsViewProps {
   catalog: Ingredient[];
@@ -21,6 +23,7 @@ interface IngredientsViewProps {
   onStockChange: (id: string, tons: number) => void;
   onEdit: (ing: Ingredient) => void;
   onCreateNew: () => void;
+  onImportLabBatch: (rows: ParsedBromatologyRow[]) => void;
 }
 
 export default function IngredientsView({
@@ -33,8 +36,10 @@ export default function IngredientsView({
   onStockChange,
   onEdit,
   onCreateNew,
+  onImportLabBatch,
 }: IngredientsViewProps) {
   const [showMoistureCalc, setShowMoistureCalc] = useState(false);
+  const [showLabImport, setShowLabImport] = useState(false);
   const [moistIngId, setMoistIngId] = useState('maiz_grano_media');
   const [actualMoist, setActualMoist] = useState(15.5);
   const [query, setQuery] = useState('');
@@ -83,14 +88,24 @@ export default function IngredientsView({
             {catalog.length} {t(lang, 'ingredientsSubtitle')}
           </p>
         </div>
-        <button
-          type="button"
-          onClick={onCreateNew}
-          className="inline-flex items-center gap-1.5 min-h-[42px] px-4 rounded-lg bg-[var(--color-accent)] text-white dark:text-[#04140e] text-sm font-semibold hover:bg-[var(--color-accent-hover)] whitespace-nowrap shrink-0 transition-colors"
-        >
-          <Plus className="w-4 h-4" />
-          {t(lang, 'newIngredient')}
-        </button>
+        <div className="flex flex-wrap items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={() => setShowLabImport(true)}
+            className="inline-flex items-center gap-1.5 min-h-[42px] px-3.5 rounded-lg border border-[var(--color-hairline)] bg-[var(--color-surface)] text-xs sm:text-sm font-medium text-[var(--color-ink)] hover:bg-[var(--color-surface-muted)] whitespace-nowrap shrink-0 transition-colors"
+          >
+            <FileSpreadsheet className="w-4 h-4 text-[var(--color-accent)]" />
+            {t(lang, 'labImportBtn')}
+          </button>
+          <button
+            type="button"
+            onClick={onCreateNew}
+            className="inline-flex items-center gap-1.5 min-h-[42px] px-4 rounded-lg bg-[var(--color-accent)] text-white dark:text-[#04140e] text-sm font-semibold hover:bg-[var(--color-accent-hover)] whitespace-nowrap shrink-0 transition-colors"
+          >
+            <Plus className="w-4 h-4" />
+            {t(lang, 'newIngredient')}
+          </button>
+        </div>
       </div>
 
       {/* Filters */}
@@ -397,6 +412,14 @@ export default function IngredientsView({
             {t(lang, 'clearFilters')}
           </button>
         </div>
+      )}
+      {showLabImport && (
+        <BromatologyImportModal
+          catalog={catalog}
+          prefs={prefs}
+          onApplyBatch={onImportLabBatch}
+          onClose={() => setShowLabImport(false)}
+        />
       )}
     </div>
   );

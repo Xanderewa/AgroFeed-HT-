@@ -373,3 +373,88 @@ export async function deleteCloudIngredient(uidRaw: string, ingredientIdRaw: str
     handleFirestoreError(err, OperationType.DELETE, path);
   }
 }
+
+export interface SharedFormulaRecord {
+  shareId: string;
+  nombre: string;
+  facilityName?: string;
+  species: SavedScenario['config']['species'];
+  mode: string;
+  costPerKgBasisPYG: number;
+  config: SavedScenario['config'];
+  result: SavedScenario['result'];
+}
+
+function generateShareToken(): string {
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789';
+  const bytes = new Uint8Array(18);
+  if (typeof crypto !== 'undefined' && typeof crypto.getRandomValues === 'function') {
+    crypto.getRandomValues(bytes);
+  } else {
+    for (let i = 0; i < bytes.length; i++) bytes[i] = Math.floor(Math.random() * 256);
+  }
+  let out = 'af_';
+  for (const b of bytes) out += chars[b % chars.length];
+  return out;
+}
+
+export async function publishSharedFormula(
+  uidRaw: string,
+  sc: SavedScenario,
+  facilityName?: string
+): Promise<string> {
+  const uid = cleanId(uidRaw);
+  const shareId = generateShareToken();
+  const path = `sharedFormulas/${shareId}`;
+  const ref = doc(db, 'sharedFormulas', shareId);
+
+  const safeConfig = stripUndefined({ ...sc.config });
+  const safeResult = stripUndefined({ ...sc.result });
+  const mode = sc.config.solverStrategy?.mode ?? 'min_cost';
+  const cleanFacility = (facilityName || 'AgroFeed Studio').slice(0, 120);
+
+  try {
+    await setDoc(ref, {
+      shareId,
+      ownerId: uid,
+      nombre: (sc.nombre || 'Formula').slice(0, 140),
+      facilityName: cleanFacility,
+      species: sc.config.species,
+      mode,
+      costPerKgBasisPYG: Number(sc.result.costPerKgBasisPYG) || 0,
+      config: safeConfig,
+      result: safeResult,
+      createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp(),
+    });
+  } catch (err) {
+    handleFirestoreError(err, OperationType.WRITE, path);
+  }
+
+  return shareId;
+}
+
+export async function fetchSharedFormula(shareIdRaw: string): Promise<SharedFormulaRecord | null> {
+  const shareId = cleanId(shareIdRaw);
+  if (shareId.length < 8) return null;
+  const path = `sharedFormulas/${shareId}`;
+  try {
+    const snap = await getDoc(doc(db, 'sharedFormulas', shareId));
+    if (!snap.exists()) return null;
+    const data = snap.data();
+    if (!data?.config || !data?.result) return null;
+    return {
+      shareId: String(data.shareId ?? shareId),
+      nombre: String(data.nombre ?? 'Shared formula'),
+      facilityName: typeof data.facilityName === 'string' ? data.facilityName : undefined,
+      species: data.species,
+      mode: String(data.mode ?? 'min_cost'),
+      costPerKgBasisPYG: Number(data.costPerKgBasisPYG) || 0,
+      config: data.config,
+      result: data.result,
+    };
+  } catch (err) {
+    handleFirestoreError(err, OperationType.GET, path);
+  }
+  return null;
+}

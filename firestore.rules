@@ -250,5 +250,51 @@ service cloud.firestore {
         allow delete: if isValidId(userId) && isValidId(ingredientId) && isVerifiedOwner(userId);
       }
     }
+
+    function isValidSharedFormula(data, shareId) {
+      return data.keys().hasAll([
+          'shareId', 'ownerId', 'nombre', 'species',
+          'costPerKgBasisPYG', 'config', 'result', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'shareId', 'ownerId', 'nombre', 'facilityName', 'species', 'mode',
+          'costPerKgBasisPYG', 'config', 'result', 'createdAt', 'updatedAt'
+        ])
+        && data.shareId is string && data.shareId.size() >= 8 && data.shareId.size() <= 128
+        && data.shareId == shareId
+        && data.ownerId is string && data.ownerId.size() >= 1 && data.ownerId.size() <= 128
+        && data.nombre is string && data.nombre.size() >= 1 && data.nombre.size() <= 140
+        && (!('facilityName' in data) || (data.facilityName is string && data.facilityName.size() <= 120))
+        && data.species is string && data.species in ['aves', 'cerdos', 'vacunos']
+        && (!('mode' in data) || (data.mode is string && data.mode in ['min_cost', 'max_quality', 'max_roi', 'goal_eco', 'robust']))
+        && data.costPerKgBasisPYG is number && data.costPerKgBasisPYG >= 0
+        && data.config is map && data.config.size() <= 40
+        && data.result is map && data.result.size() <= 35
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // Shared read-only formula snapshots by unguessable link ID (zero directory listing)
+    match /sharedFormulas/{shareId} {
+      allow get: if isValidId(shareId);
+      allow list: if isSignedIn() && resource.data.ownerId == request.auth.uid;
+      allow create: if isValidId(shareId)
+        && isVerifiedUser()
+        && isValidSharedFormula(incoming(), shareId)
+        && incoming().ownerId == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(shareId)
+        && isVerifiedOwner(existing().ownerId)
+        && isValidSharedFormula(incoming(), shareId)
+        && incoming().ownerId == existing().ownerId
+        && incoming().shareId == existing().shareId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'nombre', 'facilityName', 'species', 'mode', 'costPerKgBasisPYG', 'config', 'result', 'updatedAt'
+        ]);
+      allow delete: if isValidId(shareId) && (isVerifiedOwner(existing().ownerId) || isAdmin());
+    }
   }
 }

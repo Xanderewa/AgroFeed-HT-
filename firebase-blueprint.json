@@ -81,6 +81,25 @@
         "updatedAt": { "type": "string", "format": "date-time" }
       },
       "required": ["ownerId", "id", "name", "category", "isCustom", "composition", "energy", "minerals", "aminoAcids", "createdAt", "updatedAt"]
+    },
+    "SharedFormula": {
+      "title": "SharedFormula",
+      "description": "Publicly readable read-only formula snapshot shared by unguessable link token (zero PII).",
+      "type": "object",
+      "properties": {
+        "shareId": { "type": "string", "minLength": 8, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "nombre": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "facilityName": { "type": "string", "maxLength": 120 },
+        "species": { "type": "string", "enum": ["aves", "cerdos", "vacunos"] },
+        "mode": { "type": "string", "enum": ["min_cost", "max_quality", "max_roi", "goal_eco", "robust"] },
+        "costPerKgBasisPYG": { "type": "number" },
+        "config": { "type": "object" },
+        "result": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["shareId", "ownerId", "nombre", "species", "costPerKgBasisPYG", "config", "result", "createdAt", "updatedAt"]
     }
   },
   "firestore": {
@@ -103,6 +122,10 @@
     "/users/{userId}/ingredients/{ingredientId}": {
       "schema": { "$ref": "#/entities/CloudIngredient" },
       "description": "Custom ingredients and nutrient overrides synchronized per user."
+    },
+    "/sharedFormulas/{shareId}": {
+      "schema": { "$ref": "#/entities/SharedFormula" },
+      "description": "Unguessable link-token read-only formula snapshots for mill clients and farm managers."
     }
   }
 }

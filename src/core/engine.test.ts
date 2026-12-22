@@ -536,6 +536,9 @@ test('v4 optimization engines (min_cost, max_quality, max_roi, robust, goal_eco)
   assert.equal(cowQuality.feasible, true);
 });
 
+import { solveMultiBlendSiloLP } from './solver/multi-blend-lp';
+import { buildBromatologyTemplateCSV, parseBromatologyTable } from './bromatology-import';
+
 test('EN energyBasis solves directly in Net Energy and Pareto frontier yields valid knee point', () => {
   const pigBase = buildConfigFromPreset(getDefaultPreset('cerdos'), REFERENCE_PRICES_PYG);
   const pigEnRes = formulateRation(
@@ -555,5 +558,76 @@ test('EN energyBasis solves directly in Net Energy and Pareto frontier yields va
   const kneePts = feasiblePts.filter((p) => p.isKnee);
   assert.equal(kneePts.length, 1, 'Pareto frontier should mark exactly one ROI knee point');
 });
+
+test('multi-diet joint silo LP constrains shared raw material usage and detects shortages', () => {
+  const cfgA = buildConfigFromPreset(getDefaultPreset('aves'), REFERENCE_PRICES_PYG);
+  const cfgC = buildConfigFromPreset(getDefaultPreset('cerdos'), REFERENCE_PRICES_PYG);
+  const scA: SavedScenario = {
+    id: 'sc_a',
+    nombre: 'Broiler',
+    fecha: '2026-01-01',
+    config: cfgA,
+    result: formulateRation(cfgA, BASE_INGREDIENTS),
+  };
+  const scC: SavedScenario = {
+    id: 'sc_c',
+    nombre: 'Cerdo',
+    fecha: '2026-01-01',
+    config: cfgC,
+    result: formulateRation(cfgC, BASE_INGREDIENTS),
+  };
+
+  // Unconstrained run matches independent sum cost
+  const freeLp = solveMultiBlendSiloLP(
+    [
+      { scenarioId: 'sc_a', tons: 5 },
+      { scenarioId: 'sc_c', tons: 5 },
+    ],
+    [scA, scC],
+    BASE_INGREDIENTS,
+    {}
+  );
+  assert.equal(freeLp.feasible, true);
+  assert.equal(freeLp.siloConstrained, false);
+  assert.equal(freeLp.diets.length, 2);
+  assert.ok(Math.abs(freeLp.deltaCostPYG) < 5000);
+
+  // Constrain corn silo to 1 ton across 10 tons of monogastric diets -> forces purchase shortage calculation
+  const tightLp = solveMultiBlendSiloLP(
+    [
+      { scenarioId: 'sc_a', tons: 5 },
+      { scenarioId: 'sc_c', tons: 5 },
+    ],
+    [scA, scC],
+    BASE_INGREDIENTS,
+    { maiz_grano_media: 1 }
+  );
+  assert.equal(tightLp.feasible, true);
+  assert.equal(tightLp.siloConstrained, true);
+  const cornUsage = tightLp.siloUsage.find((u) => u.id === 'maiz_grano_media');
+  assert.ok(cornUsage && cornUsage.stockTons === 1);
+});
+
+test('bromatology parser handles CSV/TSV headers, locale numbers, P_disp invariant, and existing matches', () => {
+  const csvEs = buildBromatologyTemplateCSV('es');
+  const parsedEs = parseBromatologyTable(csvEs, BASE_INGREDIENTS);
+  assert.equal(parsedEs.errors.length, 0);
+  assert.equal(parsedEs.rows.length, 2);
+  assert.equal(parsedEs.rows[0].status, 'update');
+  assert.equal(parsedEs.rows[0].matchedExistingId, 'maiz_grano_media');
+  assert.equal(parsedEs.rows[0].pricePYG, 2150);
+  assert.equal(parsedEs.rows[0].stockTons, 42);
+  assert.equal(parsedEs.rows[1].status, 'create');
+  assert.equal(parsedEs.rows[1].ingredient.isCustom, true);
+
+  // Enforce P_disp <= P_total guard when lab row reports impossible value
+  const tsvBadP = 'name\tms\tpb\tp_total\tp_disp\nHarina Experimental\t90\t40\t0.50\t0.75';
+  const parsedTsv = parseBromatologyTable(tsvBadP, BASE_INGREDIENTS);
+  assert.equal(parsedTsv.delimiter, '\t');
+  assert.equal(parsedTsv.rows.length, 1);
+  assert.equal(parsedTsv.rows[0].ingredient.minerals.p_disponible, 0.5);
+  assert.ok(parsedTsv.rows[0].warnings.some((w) => w.includes('P_disp')));
+});
+
 
 

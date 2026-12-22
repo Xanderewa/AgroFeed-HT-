@@ -16,12 +16,15 @@ import {
   deleteCloudScenario,
   ensureUserAccountAndProfile,
   fetchCloudWorkspace,
+  fetchSharedFormula,
+  publishSharedFormula,
   pushWorkspaceState,
   saveCloudIngredient,
   saveCloudScenario,
   signInWithGoogleCloud,
   signOutCloud,
 } from './services/cloud-sync';
+import type { ParsedBromatologyRow } from './core/bromatology-import';
 import { APP_ICON_URL, HERO_STUDIO_URL } from './data';
 import {
   NUTRITION_STANDARDS,
@@ -106,6 +109,11 @@ export default function App() {
   const [syncStatus, setSyncStatus] = useState<'idle' | 'syncing' | 'synced' | 'error'>('idle');
   const [lastSyncAt, setLastSyncAt] = useState<string | null>(null);
   const [syncError, setSyncError] = useState<string | null>(null);
+  const [sharedBanner, setSharedBanner] = useState<{
+    nombre: string;
+    facilityName?: string;
+    notFound?: boolean;
+  } | null>(null);
   const initialCloudSyncedRef = useRef(false);
   const suppressCloudPushRef = useRef(false);
 
@@ -222,9 +230,25 @@ export default function App() {
     [catalogState.catalog, catalogState.editedIds, handlePrefsChange, prefs, prices, scenarios, stockTons]
   );
 
-  // Boot Firestore connectivity check + Firebase Auth gate
+  // Boot Firestore connectivity check, Firebase Auth gate, and ?share= deep link
   useEffect(() => {
     void testConnection();
+    const shareParam = new URLSearchParams(window.location.search).get('share');
+    if (shareParam) {
+      void fetchSharedFormula(shareParam)
+        .then((rec) => {
+          if (rec) {
+            setConfig(rec.config);
+            setView('formulate');
+            setSharedBanner({ nombre: rec.nombre, facilityName: rec.facilityName });
+          } else {
+            setSharedBanner({ nombre: '', notFound: true });
+          }
+        })
+        .catch(() => {
+          setSharedBanner({ nombre: '', notFound: true });
+        });
+    }
     const unsub = onAuthStateChanged(auth, (user) => {
       setCloudUser(user);
       setAuthReady(true);
@@ -437,6 +461,58 @@ export default function App() {
     [authReady, cloudUser]
   );
 
+  const handleImportLabBatch = useCallback(
+    (rows: ParsedBromatologyRow[]) => {
+      if (rows.length === 0) return;
+      const pricePatch: Record<string, number> = {};
+      const stockPatch: Record<string, number> = {};
+
+      for (const r of rows) {
+        saveIngredientOverride(r.ingredient);
+        if (r.pricePYG != null) pricePatch[r.ingredient.id] = r.pricePYG;
+        if (r.stockTons != null) stockPatch[r.ingredient.id] = r.stockTons;
+      }
+      setCatalogState(loadMergedCatalog());
+
+      if (Object.keys(pricePatch).length > 0) {
+        setPrices((prev) => {
+          const next = { ...prev, ...pricePatch };
+          savePrices(next);
+          return next;
+        });
+        setConfig((prev) => ({
+          ...prev,
+          prices: { ...prev.prices, ...pricePatch },
+        }));
+      }
+
+      if (Object.keys(stockPatch).length > 0) {
+        setStockTons((prev) => {
+          const next = { ...prev, ...stockPatch };
+          saveStockTons(next);
+          return next;
+        });
+      }
+
+      if (authReady && cloudUser) {
+        void Promise.all(rows.map((r) => saveCloudIngredient(cloudUser.uid, r.ingredient)))
+          .then(() => setLastSyncAt(new Date().toISOString()))
+          .catch((err) => setSyncError(err instanceof Error ? err.message : 'Lab batch sync error'));
+      }
+    },
+    [authReady, cloudUser]
+  );
+
+  const handleShareScenario = useCallback(
+    async (sc: SavedScenario): Promise<string | null> => {
+      if (!authReady || !cloudUser) return null;
+      const shareId = await publishSharedFormula(cloudUser.uid, sc, prefs.facilityName);
+      setLastSyncAt(new Date().toISOString());
+      return `${window.location.origin}/?share=${encodeURIComponent(shareId)}`;
+    },
+    [authReady, cloudUser, prefs.facilityName]
+  );
+
   const handleCreateIngredient = () => {
     setIsCreatingNew(true);
     setEditingIng({
@@ -523,6 +599,49 @@ export default function App() {
           </button>
         </div>
       </header>
+
+      {/* Shared Formula Snapshot Banner (?share=...) */}
+      {sharedBanner && (
+        <div
+          role="status"
+          className={`px-4 sm:px-6 py-2.5 border-b border-[var(--color-hairline)] flex flex-wrap items-center justify-between gap-3 text-xs ${
+            sharedBanner.notFound
+              ? 'bg-[var(--color-danger-soft)] text-[var(--color-danger)]'
+              : 'bg-[var(--color-accent-soft)] text-[var(--color-ink)]'
+          }`}
+        >
+          <span>
+            {sharedBanner.notFound
+              ? t(lang, 'sharedNotFound')
+              : `${t(lang, 'sharedBannerTitle')}: ${sharedBanner.nombre}${sharedBanner.facilityName ? ` · ${sharedBanner.facilityName}` : ''}`}
+          </span>
+          <div className="flex items-center gap-2">
+            {!sharedBanner.notFound && (
+              <button
+                type="button"
+                onClick={() => {
+                  handleSaveScenario(sharedBanner.nombre || 'Shared Formula');
+                  setSharedBanner(null);
+                  window.history.replaceState({}, '', window.location.pathname);
+                }}
+                className="min-h-[30px] px-3 rounded-md bg-[var(--color-accent)] text-white dark:text-[#04140e] font-semibold whitespace-nowrap"
+              >
+                {t(lang, 'sharedCloneBtn')}
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={() => {
+                setSharedBanner(null);
+                window.history.replaceState({}, '', window.location.pathname);
+              }}
+              className="min-h-[30px] px-2.5 rounded-md border border-[var(--color-hairline)] bg-[var(--color-surface)] text-[var(--color-ink)] whitespace-nowrap"
+            >
+              {t(lang, 'btnClose')}
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* Main Content */}
       <main className="flex-1 flex flex-col">
@@ -733,16 +852,22 @@ export default function App() {
               setEditingIng(ing);
             }}
             onCreateNew={handleCreateIngredient}
+            onImportLabBatch={handleImportLabBatch}
           />
         )}
 
         {view === 'scenarios' && (
           <ScenariosView
             scenarios={scenarios}
+            catalog={catalogState.catalog}
+            prices={prices}
+            stockTons={stockTons}
+            cloudSignedIn={Boolean(authReady && cloudUser)}
             prefs={prefs}
             onLoadPreset={handleLoadPreset}
             onLoadScenario={handleLoadScenario}
             onDeleteScenario={handleDeleteScenario}
+            onShareScenario={handleShareScenario}
             onExportOutcome={setExportOutcome}
             onBackupRestored={() => {
               const nextCatalog = loadMergedCatalog();
