@@ -1,0 +1,6 @@
+{
+  "name": "AgroFeed Studio",
+  "description": "Plataforma minimalista 3D de formulación de raciones balanceadas de mínimo costo para Paraguay (aves, porcinos y vacunos), 100% offline y lista para móvil.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,392 @@
+{
+  "broiler_inicial": {
+    "id": "broiler_inicial",
+    "nombre": "Broiler Inicial",
+    "icono": "fa-drumstick-bite",
+    "color": "#22d3ee",
+    "grupo": "aves",
+    "descripcion": "Pre-inicial 0-8 días · Mixto · Superior",
+    "notaDidactica": "\n      <div class=\"nota-header\"><i class=\"fa-solid fa-lightbulb\"></i> ¿Por qué funciona esta receta?</div>\n      Es un alimento <strong>pre-inicial para pollos de engorde de 0 a 8 días</strong>, según\n      <strong>Rostagno 2024</strong>. El <strong>maíz</strong> aporta más del 50% de la energía,\n      la <strong>harina de soja</strong> cubre el grueso de la proteína, y los\n      <strong>aminoácidos industriales</strong> (Lisina, Metionina, Treonina, Triptófano) permiten\n      bajar la proteína bruta sin perder rendimiento. El <strong>aceite de soja</strong> sube\n      la densidad energética — clave para un pollito que come poco pero crece muy rápido.\n    ",
+    "config": {
+      "species": "aves",
+      "category": "broilers",
+      "phase": "pre-inicial",
+      "sex": "Mixto",
+      "performance": "superior"
+    },
+    "ingredientes": [
+      "maiz_grano_media",
+      "harina_soja_45_media",
+      "aceite_soja_desgomado",
+      "harina_carne_huesos_bov_48",
+      "carbonato_calcitico",
+      "fosfato_bicalcico",
+      "sal_comun",
+      "l_lisina_hcl",
+      "dl_metionina",
+      "l_treonina",
+      "l_triptofano"
+    ]
+  },
+  "broiler_final": {
+    "id": "broiler_final",
+    "nombre": "Broiler Final",
+    "icono": "fa-drumstick-bite",
+    "color": "#06b6d4",
+    "grupo": "aves",
+    "descripcion": "Final II 43-49 días · Mixto · Superior",
+    "notaDidactica": "\n      <div class=\"nota-header\"><i class=\"fa-solid fa-lightbulb\"></i> ¿Por qué cambia respecto al inicial?</div>\n      En la fase final, el pollo ya no crece tanto pero <strong>come mucho más</strong>.\n      Por eso este alimento es <strong>más energético</strong> y <strong>menos proteico</strong>\n      que el inicial. La <strong>Lisina</strong> se mantiene alta para sostener el desarrollo\n      muscular final. Fijate cómo la <strong>PB baja a ~20%</strong> pero la Lisina digestible\n      sigue en ~1.14% — esa es la magia de formular por aminoácidos, no por PB total.\n    ",
+    "config": {
+      "species": "aves",
+      "category": "broilers",
+      "phase": "final-ii",
+      "sex": "Mixto",
+      "performance": "superior"
+    },
+    "ingredientes": [
+      "maiz_grano_media",
+      "harina_soja_45_media",
+      "aceite_soja_desgomado",
+      "harina_carne_huesos_bov_48",
+      "carbonato_calcitico",
+      "fosfato_bicalcico",
+      "sal_comun",
+      "l_lisina_hcl",
+      "dl_metionina",
+      "l_treonina",
+      "l_triptofano"
+    ]
+  },
+  "ponedora_pico": {
+    "id": "ponedora_pico",
+    "nombre": "Ponedora Pico",
+    "icono": "fa-egg",
+    "color": "#22d3ee",
+    "grupo": "aves",
+    "descripcion": "Pico de postura 25-45 sem · Superior",
+    "notaDidactica": "\n      <div class=\"nota-header\"><i class=\"fa-solid fa-lightbulb\"></i> ¿Por qué tanto calcio?</div>\n      En el pico de postura, la gallina pone un huevo casi todos los días, movilizando\n      <strong>~2 g de calcio diarios</strong>. Por eso el <strong>carbonato calcítico</strong>\n      sube al 10% de la ración. El <strong>aceite de soja</strong> se usa para elevar la\n      densidad energética sin diluir la proteína — clave porque las ponedoras ajustan el\n      consumo según la energía de la dieta. La <strong>Lisina</strong> y <strong>Metionina</strong>\n      son los aminoácidos limitantes.\n    ",
+    "config": {
+      "species": "aves",
+      "category": "ponedoras",
+      "phase": "pico",
+      "performance": "superior"
+    },
+    "ingredientes": [
+      "maiz_grano_media",
+      "harina_soja_45_media",
+      "salvado_trigo",
+      "aceite_soja_desgomado",
+      "carbonato_calcitico",
+      "fosfato_bicalcico",
+      "sal_comun",
+      "dl_metionina",
+      "l_lisina_hcl"
+    ]
+  },
+  "ponedora_final": {
+    "id": "ponedora_final",
+    "nombre": "Ponedora Final",
+    "icono": "fa-egg",
+    "color": "#0891b2",
+    "grupo": "aves",
+    "descripcion": "Final 66-80 sem · Superior",
+    "notaDidactica": "\n      <div class=\"nota-header\"><i class=\"fa-solid fa-lightbulb\"></i> ¿Qué cambia al final del ciclo?</div>\n      En la fase final de postura, la gallina <strong>pone menos huevos</strong> pero\n      <strong>los hace más grandes</strong>. Baja el nivel de PB y de aminoácidos, pero se\n      mantiene alto el <strong>calcio</strong> (el cascarón consume lo mismo por huevo).\n      El <strong>salvado de trigo</strong> aporta fibra; el <strong>aceite de soja</strong>\n      sostiene la densidad energética.\n    ",
+    "config": {
+      "species": "aves",
+      "category": "ponedoras",
+      "phase": "final",
+      "performance": "superior"
+    },
+    "ingredientes": [
+      "maiz_grano_media",
+      "harina_soja_45_media",
+      "salvado_trigo",
+      "aceite_soja_desgomado",
+      "carbonato_calcitico",
+      "fosfato_bicalcico",
+      "sal_comun",
+      "dl_metionina",
+      "l_lisina_hcl"
+    ]
+  },
+  "codorniz_jap_cria": {
+    "id": "codorniz_jap_cria",
+    "nombre": "Codorniz Japonesa Cría",
+    "icono": "fa-egg",
+    "color": "#a78bfa",
+    "grupo": "codornices",
+    "descripcion": "Cría 1-14 días · Rostagno 4.07",
+    "notaDidactica": "\n      <div class=\"nota-header\"><i class=\"fa-solid fa-lightbulb\"></i> ¿Por qué usa gluten de maíz y plumas?</div>\n      La codorniz japonesa en cría tiene un requerimiento muy alto de <strong>leucina (1.918%)</strong>\n      y de <strong>fenilalanina+tirosina (2.044%)</strong> (Tabla 4.07, p. 365). Ese nivel de\n      leucina <strong>no se alcanza</strong> con maíz y soja solos: hay que recurrir a\n      <strong>gluten de maíz 60%</strong> (Leu 9.85%) y <strong>harina de plumas 80%</strong>\n      (Leu 5.32%). Es una receta didáctica perfecta para mostrar que no todo se resuelve con\n      los dos ingredientes clásicos: hay que conocer los coproductos y sus perfiles de\n      aminoácidos. Los AA cristalinos (Lis, Met, Thr, Trp, Val, Ile) cubren los demás\n      limitantes para no sobrecargar la PB.\n    ",
+    "config": {
+      "species": "aves",
+      "category": "codornices_jap",
+      "phase": "cria"
+    },
+    "ingredientes": [
+      "maiz_grano_media",
+      "harina_soja_48",
+      "gluten_maiz_60",
+      "harina_plumas_80",
+      "aceite_soja_desgomado",
+      "carbonato_calcitico",
+      "fosfato_bicalcico",
+      "sal_comun",
+      "l_lisina_hcl",
+      "dl_metionina",
+      "l_treonina",
+      "l_triptofano",
+      "l_valina",
+      "l_isoleucina"
+    ]
+  },
+  "codorniz_eur_inicial": {
+    "id": "codorniz_eur_inicial",
+    "nombre": "Codorniz Europea Inicial",
+    "icono": "fa-egg",
+    "color": "#c084fc",
+    "grupo": "codornices",
+    "descripcion": "Inicial 1-14 días · Rostagno 4.18",
+    "notaDidactica": "\n      <div class=\"nota-header\"><i class=\"fa-solid fa-lightbulb\"></i> ¿Qué la hace distinta?</div>\n      La codorniz europea (Coturnix coturnix) en fase inicial tiene el requerimiento\n      más exigente del libro: <strong>isoleucina y leucina en 2.466%</strong> cada una,\n      <strong>histidina 0.799%</strong>, <strong>fenilalanina 1.415%</strong> y\n      <strong>Phe+Tir 2.073%</strong> (Tabla 4.18, p. 378). En el original <em>Ile y Leu\n      son idénticos por diseño</em> del libro — no es un error de transcripción. Para\n      llegar a esos niveles hay que combinar <strong>gluten de maíz 60</strong>,\n      <strong>harina de plumas 80</strong> y todos los AA cristalinos disponibles.\n    ",
+    "config": {
+      "species": "aves",
+      "category": "codornices_eur",
+      "phase": "inicial"
+    },
+    "ingredientes": [
+      "maiz_grano_media",
+      "harina_soja_48",
+      "gluten_maiz_60",
+      "harina_plumas_80",
+      "aceite_soja_desgomado",
+      "carbonato_calcitico",
+      "fosfato_bicalcico",
+      "sal_comun",
+      "l_lisina_hcl",
+      "dl_metionina",
+      "l_treonina",
+      "l_triptofano",
+      "l_valina",
+      "l_isoleucina",
+      "l_leucina",
+      "l_histidina"
+    ]
+  },
+  "cerdo_crecimiento": {
+    "id": "cerdo_crecimiento",
+    "nombre": "Cerdo Crecimiento",
+    "icono": "fa-piggy-bank",
+    "color": "#22c55e",
+    "grupo": "cerdos",
+    "descripcion": "Machos castrados 27-51 kg · Superior",
+    "notaDidactica": "\n      <div class=\"nota-header\"><i class=\"fa-solid fa-lightbulb\"></i> ¿Por qué esta combinación?</div>\n      En crecimiento (27-51 kg), el cerdo tiene una <strong>excelente conversión</strong>:\n      come bien y crece rápido. Se busca <strong>maximizar la ganancia diaria</strong> con\n      un alimento denso en energía. El <strong>maíz</strong> y el <strong>aceite de soja</strong>\n      dan la energía, la <strong>harina de soja</strong> la proteína, y los\n      <strong>aminoácidos industriales</strong> ajustan el perfil. La <strong>Lisina</strong>\n      es el primer aminoácido limitante en cerdos, seguida por Metionina, Treonina y Triptófano.\n    ",
+    "config": {
+      "species": "cerdos",
+      "category": "machos_castrados",
+      "phase": "crec",
+      "performance": "superior"
+    },
+    "ingredientes": [
+      "maiz_grano_media",
+      "harina_soja_45_media",
+      "salvado_trigo",
+      "aceite_soja_desgomado",
+      "harina_carne_huesos_bov_48",
+      "carbonato_calcitico",
+      "fosfato_bicalcico",
+      "sal_comun",
+      "l_lisina_hcl",
+      "dl_metionina",
+      "l_treonina",
+      "l_triptofano"
+    ]
+  },
+  "cerdo_terminacion": {
+    "id": "cerdo_terminacion",
+    "nombre": "Cerdo Terminación",
+    "icono": "fa-piggy-bank",
+    "color": "#16a34a",
+    "grupo": "cerdos",
+    "descripcion": "Machos castrados 82-113 kg · Superior",
+    "notaDidactica": "\n      <div class=\"nota-header\"><i class=\"fa-solid fa-lightbulb\"></i> ¿Por qué baja la proteína?</div>\n      En terminación el cerdo ya no forma tanto músculo — acumula <strong>grasa</strong>.\n      Por eso la proteína baja (de ~17% a ~12%) pero la energía se mantiene alta\n      (con <strong>aceite de soja</strong>). Se mantiene <strong>L-Triptófano</strong>\n      industrial porque con dietas bajas en PB es un limitante silencioso: sin él el\n      solver no encuentra solución.\n    ",
+    "config": {
+      "species": "cerdos",
+      "category": "machos_castrados",
+      "phase": "term-ii",
+      "performance": "superior"
+    },
+    "ingredientes": [
+      "maiz_grano_media",
+      "harina_soja_45_media",
+      "salvado_trigo",
+      "aceite_soja_desgomado",
+      "harina_carne_huesos_bov_48",
+      "carbonato_calcitico",
+      "fosfato_bicalcico",
+      "sal_comun",
+      "l_lisina_hcl",
+      "dl_metionina",
+      "l_treonina",
+      "l_triptofano"
+    ]
+  },
+  "cerda_hembra_crecimiento": {
+    "id": "cerda_hembra_crecimiento",
+    "nombre": "Cerda Joven (Crecimiento)",
+    "icono": "fa-piggy-bank",
+    "color": "#4ade80",
+    "grupo": "cerdos",
+    "descripcion": "Hembras 27-50 kg · Superior",
+    "notaDidactica": "\n      <div class=\"nota-header\"><i class=\"fa-solid fa-lightbulb\"></i> ¿Por qué difiere del macho?</div>\n      Las hembras tienen <strong>menos apetito</strong> que los machos castrados. Por eso la\n      dieta lleva <strong>ligeramente más energía</strong> (maíz + aceite) para asegurar\n      consumo suficiente. El <strong>requerimiento de Lisina es menor</strong> (forman menos\n      músculo). El objetivo es que crezcan bien, no que engorden — son futuras madres.\n    ",
+    "config": {
+      "species": "cerdos",
+      "category": "hembras",
+      "phase": "crec",
+      "performance": "superior"
+    },
+    "ingredientes": [
+      "maiz_grano_media",
+      "harina_soja_45_media",
+      "salvado_trigo",
+      "aceite_soja_desgomado",
+      "harina_carne_huesos_bov_48",
+      "carbonato_calcitico",
+      "fosfato_bicalcico",
+      "sal_comun",
+      "l_lisina_hcl",
+      "dl_metionina",
+      "l_treonina",
+      "l_triptofano"
+    ]
+  },
+  "cerda_hembra_terminacion": {
+    "id": "cerda_hembra_terminacion",
+    "nombre": "Cerda Joven (Terminación)",
+    "icono": "fa-piggy-bank",
+    "color": "#10b981",
+    "grupo": "cerdos",
+    "descripcion": "Hembras 77-107 kg · Superior",
+    "notaDidactica": "\n      <div class=\"nota-header\"><i class=\"fa-solid fa-lightbulb\"></i> Preparando a la futura madre</div>\n      La hembra se prepara para reproducción. El objetivo <strong>no es engordarla</strong>\n      sino que llegue al primer servicio con buena condición corporal. Se mantiene\n      <strong>Ca y P</strong> porque los va a necesitar para la futura gestación. El\n      <strong>L-Triptófano</strong> se agrega como aminoácido industrial porque al bajar\n      la PB, el Trp se vuelve limitante.\n    ",
+    "config": {
+      "species": "cerdos",
+      "category": "hembras",
+      "phase": "term-ii",
+      "performance": "superior"
+    },
+    "ingredientes": [
+      "maiz_grano_media",
+      "harina_soja_45_media",
+      "salvado_trigo",
+      "aceite_soja_desgomado",
+      "harina_carne_huesos_bov_48",
+      "carbonato_calcitico",
+      "fosfato_bicalcico",
+      "sal_comun",
+      "l_lisina_hcl",
+      "dl_metionina",
+      "l_treonina",
+      "l_triptofano"
+    ]
+  },
+  "vac_terminacion_corral": {
+    "id": "vac_terminacion_corral",
+    "nombre": "Novillo Nelore — Terminación a corral",
+    "icono": "fa-cow",
+    "color": "#f59e0b",
+    "grupo": "vacunos",
+    "descripcion": "Cebú macho entero · confinamiento · 570 kg · 1,3 kg/d",
+    "notaDidactica": "\n      <div class=\"nota-header\"><i class=\"fa-solid fa-lightbulb\"></i> ¿Por qué funciona esta receta?</div>\n      Requerimientos de <strong>BR-CORTE 2023 (Tabla 17.3)</strong> interpolados por peso vivo y GMD.\n      El motor formula en <strong>kg de materia seca</strong> y elige la combinación de menor costo que cumple\n      las restricciones: según los precios, puede dejar fuera ingredientes disponibles (por ejemplo, silaje).\n      La <strong>urea</strong> está limitada a un máximo conservador de 1 % de la MS y puede aportar N no proteico;\n      la PDR de cada ingrediente debe estar documentada para que el resultado se marque como verificado.\n      Fijate en las columnas <strong>kg MN</strong> y <strong>kg MS</strong>: un alimento húmedo pesa más en el mixer.\n    ",
+    "config": {
+      "species": "vacunos",
+      "category": "zebu",
+      "phase": "terminacion",
+      "sex": "Macho entero",
+      "system": "Confinamiento"
+    },
+    "ingredientes": [
+      "silaje_maiz_brc",
+      "maiz_grano_rum",
+      "harina_soja_rum",
+      "cascara_soja_rum",
+      "urea_agricola",
+      "rum_carbonato_calcio",
+      "rum_fosfato_dicalcico",
+      "rum_sal_comun"
+    ]
+  },
+  "vac_recria_avena": {
+    "id": "vac_recria_avena",
+    "nombre": "Recría a pasto — Avena negra + suplemento",
+    "icono": "fa-seedling",
+    "color": "#84cc16",
+    "grupo": "vacunos",
+    "descripcion": "Cebú macho entero · pastoreo · 240 kg · 0,8 kg/d",
+    "notaDidactica": "\n      <div class=\"nota-header\"><i class=\"fa-solid fa-lightbulb\"></i> Pastoreo de invierno</div>\n      Combinación basada en la tabla de pastoreo de BR-CORTE (<strong>Tabla 17.12</strong>, Nelore macho entero).\n      La <strong>avena negra</strong> aporta proteína y el maíz, energía. La Brachiaria diferida no tiene Ca, P ni PDR\n      documentados en las fuentes cargadas: el LP no cuenta esos aportes y la fórmula se marca como\n      <strong>datos incompletos</strong>. Usá un análisis de laboratorio o reemplazá el forraje por uno con datos completos.\n    ",
+    "config": {
+      "species": "vacunos",
+      "category": "zebu",
+      "phase": "recria",
+      "sex": "Macho entero",
+      "system": "Pastoreo"
+    },
+    "ingredientes": [
+      "avena_negra_verde",
+      "decumbens_46_60",
+      "maiz_grano_rum",
+      "rum_carbonato_calcio",
+      "rum_fosfato_dicalcico",
+      "rum_sal_comun"
+    ]
+  },
+  "vac_engorde_cruzado": {
+    "id": "vac_engorde_cruzado",
+    "nombre": "Cruza de corte — Engorde con algodón",
+    "icono": "fa-cow",
+    "color": "#d97706",
+    "grupo": "vacunos",
+    "descripcion": "Cruzado de corte macho castrado · confinamiento · 450 kg · 1,2 kg/d",
+    "notaDidactica": "\n      <div class=\"nota-header\"><i class=\"fa-solid fa-lightbulb\"></i> Subproductos de algodón</div>\n      Tabla <strong>17.7</strong> de BR-CORTE. La <strong>semilla de algodón</strong> aporta energía (grasa) y fibra efectiva\n      a la vez; su inclusión queda topeada en 15 % de la MS. El optimizador puede elegir urea o proteína verdadera\n      según los precios y requerimientos; la urea no puede superar el límite de seguridad configurado.\n      Los ingredientes disponibles que queden en 0 % no forman parte de la ración final.\n    ",
+    "config": {
+      "species": "vacunos",
+      "category": "cruzado_corte",
+      "phase": "engorde",
+      "sex": "Macho castrado",
+      "system": null
+    },
+    "ingredientes": [
+      "silaje_sorgo",
+      "sorgo_grano_rum",
+      "semilla_algodon_rum",
+      "harina_algodon38_rum",
+      "urea_agricola",
+      "rum_carbonato_calcio",
+      "rum_fosfato_dicalcico",
+      "rum_sal_comun"
+    ]
+  },
+  "vac_vaca_lactante": {
+    "id": "vac_vaca_lactante",
+    "nombre": "Vaca de cría multípara lactante",
+    "icono": "fa-cow",
+    "color": "#a855f7",
+    "grupo": "vacunos",
+    "descripcion": "Multípara · 450 kg · semana 10 de lactancia",
+    "notaDidactica": "\n      <div class=\"nota-header\"><i class=\"fa-solid fa-lightbulb\"></i> Vaca de cría</div>\n      Requerimientos de <strong>BR-CORTE 2023 (Tabla 17.14)</strong>, interpolados por peso, semana de lactancia y GMD.\n      El <strong>FDN mínimo (27 %)</strong> se basa en Anrique et al. 2014 (Cuadro 19). El optimizador puede elegir\n      heno y subproductos según costo y restricciones, por lo que no todos los ingredientes disponibles aparecerán\n      en la fórmula final. En el catálogo actual, Ca, P y PDR del heno Tifton 85 no están documentados; si se utiliza,\n      la ración queda como <strong>datos incompletos</strong> hasta disponer de un análisis o valores respaldados.\n    ",
+    "config": {
+      "species": "vacunos",
+      "category": "vacas_lactantes",
+      "phase": "multipara",
+      "sex": null,
+      "system": null
+    },
+    "ingredientes": [
+      "heno_tifton85",
+      "silaje_maiz_brc",
+      "afrechillo_trigo_rum",
+      "harina_soja_rum",
+      "maiz_grano_rum",
+      "rum_carbonato_calcio",
+      "rum_fosfato_dicalcico",
+      "rum_sal_comun"
+    ]
+  }
+}

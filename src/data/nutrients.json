@@ -1,0 +1,362 @@
+{
+  "em_kcal_kg": {
+    "label": "Energía Metabolizable",
+    "unit": "kcal/kg",
+    "mandatory": true,
+    "decimals": 0,
+    "key": "em",
+    "hasMax": false,
+    "ingredientField": {
+      "aves": [
+        "energy",
+        "em_aves"
+      ],
+      "cerdos": [
+        "energy",
+        "em_cerdos"
+      ]
+    }
+  },
+  "pb_total_pct": {
+    "label": "Proteína Bruta Total",
+    "unit": "%",
+    "mandatory": true,
+    "decimals": 2,
+    "key": "pb",
+    "hasMax": true,
+    "ingredientField": [
+      "composition",
+      "pb"
+    ]
+  },
+  "ca_total_pct": {
+    "label": "Calcio Total",
+    "unit": "%",
+    "mandatory": true,
+    "decimals": 3,
+    "key": "ca",
+    "hasMax": true,
+    "ingredientField": [
+      "minerals",
+      "ca_total"
+    ]
+  },
+  "p_disp_pct": {
+    "label": "Fósforo Disponible",
+    "unit": "%",
+    "mandatory": true,
+    "decimals": 3,
+    "key": "pd",
+    "hasMax": true,
+    "ingredientField": [
+      "minerals",
+      "p_disponible"
+    ]
+  },
+  "p_dig_estd_pct": {
+    "label": "Fósforo Digestible Estd.",
+    "unit": "%",
+    "mandatory": false,
+    "decimals": 3,
+    "key": "pdg",
+    "hasMax": true,
+    "ingredientField": {
+      "aves": [
+        "minerals",
+        "p_dig_estd_aves"
+      ],
+      "cerdos": [
+        "minerals",
+        "p_dig_estd_cerdos"
+      ]
+    }
+  },
+  "lys_dig_pct": {
+    "label": "Lisina Digestible",
+    "unit": "%",
+    "mandatory": true,
+    "decimals": 3,
+    "key": "lys",
+    "hasMax": true,
+    "ingredientField": {
+      "aves": [
+        "aminoAcids",
+        "lys_dig_aves"
+      ],
+      "cerdos": [
+        "aminoAcids",
+        "lys_dig_cerdos"
+      ]
+    }
+  },
+  "met_dig_pct": {
+    "label": "Metionina Digestible",
+    "unit": "%",
+    "mandatory": true,
+    "decimals": 3,
+    "key": "met",
+    "hasMax": true,
+    "ingredientField": {
+      "aves": [
+        "aminoAcids",
+        "met_dig_aves"
+      ],
+      "cerdos": [
+        "aminoAcids",
+        "met_dig_cerdos"
+      ]
+    }
+  },
+  "met_cis_dig_pct": {
+    "label": "Metionina + Cisteína",
+    "unit": "%",
+    "mandatory": true,
+    "decimals": 3,
+    "key": "mc",
+    "hasMax": true,
+    "ingredientField": {
+      "aves": [
+        "aminoAcids",
+        "met_cis_dig_aves"
+      ],
+      "cerdos": [
+        "aminoAcids",
+        "met_cis_dig_cerdos"
+      ]
+    }
+  },
+  "thr_dig_pct": {
+    "label": "Treonina Digestible",
+    "unit": "%",
+    "mandatory": true,
+    "decimals": 3,
+    "key": "thr",
+    "hasMax": true,
+    "ingredientField": {
+      "aves": [
+        "aminoAcids",
+        "thr_dig_aves"
+      ],
+      "cerdos": [
+        "aminoAcids",
+        "thr_dig_cerdos"
+      ]
+    }
+  },
+  "trp_dig_pct": {
+    "label": "Triptófano Digestible",
+    "unit": "%",
+    "mandatory": true,
+    "decimals": 3,
+    "key": "trp",
+    "hasMax": true,
+    "ingredientField": {
+      "aves": [
+        "aminoAcids",
+        "trp_dig_aves"
+      ],
+      "cerdos": [
+        "aminoAcids",
+        "trp_dig_cerdos"
+      ]
+    }
+  },
+  "na_pct": {
+    "label": "Sodio",
+    "unit": "%",
+    "mandatory": false,
+    "decimals": 3,
+    "key": "na",
+    "hasMax": true,
+    "ingredientField": [
+      "minerals",
+      "na"
+    ]
+  },
+  "k_pct": {
+    "label": "Potasio",
+    "unit": "%",
+    "mandatory": false,
+    "decimals": 3,
+    "key": "k",
+    "hasMax": true,
+    "ingredientField": [
+      "minerals",
+      "k"
+    ]
+  },
+  "cl_pct": {
+    "label": "Cloro",
+    "unit": "%",
+    "mandatory": false,
+    "decimals": 3,
+    "key": "cl",
+    "hasMax": true,
+    "ingredientField": [
+      "minerals",
+      "cl"
+    ]
+  },
+  "arg_dig_pct": {
+    "label": "Arginina Digestible",
+    "unit": "%",
+    "mandatory": false,
+    "decimals": 3,
+    "key": "arg",
+    "hasMax": true,
+    "ingredientField": {
+      "aves": [
+        "aminoAcids",
+        "arg_dig_aves"
+      ],
+      "cerdos": [
+        "aminoAcids",
+        "arg_dig_cerdos"
+      ]
+    }
+  },
+  "val_dig_pct": {
+    "label": "Valina Digestible",
+    "unit": "%",
+    "mandatory": false,
+    "decimals": 3,
+    "key": "val",
+    "hasMax": true,
+    "ingredientField": {
+      "aves": [
+        "aminoAcids",
+        "val_dig_aves"
+      ],
+      "cerdos": [
+        "aminoAcids",
+        "val_dig_cerdos"
+      ]
+    }
+  },
+  "ile_dig_pct": {
+    "label": "Isoleucina Digestible",
+    "unit": "%",
+    "mandatory": false,
+    "decimals": 3,
+    "key": "ile",
+    "hasMax": true,
+    "ingredientField": {
+      "aves": [
+        "aminoAcids",
+        "ile_dig_aves"
+      ],
+      "cerdos": [
+        "aminoAcids",
+        "ile_dig_cerdos"
+      ]
+    }
+  },
+  "leu_dig_pct": {
+    "label": "Leucina Digestible",
+    "unit": "%",
+    "mandatory": false,
+    "decimals": 3,
+    "key": "leu",
+    "hasMax": true,
+    "ingredientField": {
+      "aves": [
+        "aminoAcids",
+        "leu_dig_aves"
+      ],
+      "cerdos": [
+        "aminoAcids",
+        "leu_dig_cerdos"
+      ]
+    }
+  },
+  "his_dig_pct": {
+    "label": "Histidina Digestible",
+    "unit": "%",
+    "mandatory": false,
+    "decimals": 3,
+    "key": "his",
+    "hasMax": true,
+    "ingredientField": {
+      "aves": [
+        "aminoAcids",
+        "his_dig_aves"
+      ],
+      "cerdos": [
+        "aminoAcids",
+        "his_dig_cerdos"
+      ]
+    }
+  },
+  "phe_dig_pct": {
+    "label": "Fenilalanina Digestible",
+    "unit": "%",
+    "mandatory": false,
+    "decimals": 3,
+    "key": "phe",
+    "hasMax": true,
+    "ingredientField": {
+      "aves": [
+        "aminoAcids",
+        "phe_dig_aves"
+      ],
+      "cerdos": [
+        "aminoAcids",
+        "phe_dig_cerdos"
+      ]
+    }
+  },
+  "phe_tir_dig_pct": {
+    "label": "Fenilalanina + Tirosina",
+    "unit": "%",
+    "mandatory": false,
+    "decimals": 3,
+    "key": "pht",
+    "hasMax": true,
+    "ingredientField": {
+      "aves": [
+        "aminoAcids",
+        "phe_tir_dig_aves"
+      ],
+      "cerdos": [
+        "aminoAcids",
+        "phe_tir_dig_cerdos"
+      ]
+    }
+  },
+  "linoleic_pct": {
+    "label": "Ácido Linoleico",
+    "unit": "%",
+    "mandatory": false,
+    "decimals": 3,
+    "key": "lin",
+    "hasMax": true,
+    "ingredientField": [
+      "fattyAcids",
+      "linoleico"
+    ]
+  },
+  "ndt_pct": {
+    "label": "NDT",
+    "unit": "%",
+    "mandatory": false,
+    "decimals": 2,
+    "key": "ndt",
+    "hasMax": true,
+    "ingredientField": [
+      "energy",
+      "ndt"
+    ]
+  },
+  "em_rum_mcal_kg": {
+    "label": "EM Rumiantes",
+    "unit": "Mcal/kg",
+    "mandatory": false,
+    "decimals": 2,
+    "key": "emr",
+    "hasMax": false,
+    "ingredientField": [
+      "energy",
+      "em_rum_mcal_kg"
+    ]
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "xilanasa": {
+    "label": "Xilanasa",
+    "dose": "16 000 BXU/kg · 100 g/t",
+    "pct": 0.01,
+    "source": "Matriz típica de proveedor (maíz-soja / trigo) — editable",
+    "aves": {
+      "em_kcal_kg": 40
+    },
+    "cerdos": {
+      "em_kcal_kg": 25
+    }
+  },
+  "carbohidrasa": {
+    "label": "Carbohidrasa (NSPasa multienzima)",
+    "dose": "Xilanasa + β-glucanasa + α-galactosidasa · 100 g/t",
+    "pct": 0.01,
+    "source": "Matriz típica de proveedor — editable",
+    "aves": {
+      "em_kcal_kg": 60,
+      "pb_total_pct": 0.1,
+      "lys_dig_pct": 0.005,
+      "met_cis_dig_pct": 0.005,
+      "thr_dig_pct": 0.006
+    },
+    "cerdos": {
+      "em_kcal_kg": 40,
+      "pb_total_pct": 0.08,
+      "lys_dig_pct": 0.004,
+      "met_cis_dig_pct": 0.004,
+      "thr_dig_pct": 0.005
+    }
+  },
+  "proteasa": {
+    "label": "Proteasa",
+    "dose": "15 000 PROT/kg · 200 g/t",
+    "pct": 0.02,
+    "source": "Matriz típica de proveedor — editable",
+    "aves": {
+      "em_kcal_kg": 20,
+      "pb_total_pct": 0.4,
+      "lys_dig_pct": 0.017,
+      "met_dig_pct": 0.008,
+      "met_cis_dig_pct": 0.016,
+      "thr_dig_pct": 0.024,
+      "trp_dig_pct": 0.004,
+      "arg_dig_pct": 0.018,
+      "val_dig_pct": 0.02,
+      "ile_dig_pct": 0.016,
+      "leu_dig_pct": 0.025,
+      "his_dig_pct": 0.008,
+      "phe_dig_pct": 0.015
+    },
+    "cerdos": {
+      "em_kcal_kg": 15,
+      "pb_total_pct": 0.32,
+      "lys_dig_pct": 0.014,
+      "met_dig_pct": 0.006,
+      "met_cis_dig_pct": 0.013,
+      "thr_dig_pct": 0.019,
+      "trp_dig_pct": 0.003,
+      "arg_dig_pct": 0.014,
+      "val_dig_pct": 0.016,
+      "ile_dig_pct": 0.013,
+      "leu_dig_pct": 0.02,
+      "his_dig_pct": 0.006,
+      "phe_dig_pct": 0.012
+    }
+  }
+}

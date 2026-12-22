@@ -1,0 +1,7335 @@
+{
+  "version": "3.2.0",
+  "source": "Rostagno et al. (2024) 5ª ed. español · CQBAL 4.0 (prep rumiantes)",
+  "unit": "materia natural (como ofrecido)",
+  "ingredients": [
+    {
+      "id": "maiz_grano_media",
+      "name": "Maíz Grano (Media)",
+      "category": "energetico",
+      "source": "Tabla 1.01",
+      "composition": {
+        "ms": 88.63,
+        "pb": 7.81,
+        "ee": 3.73,
+        "fb": 1.72,
+        "enn": 74.2,
+        "fdn": 13.83,
+        "fda": 3.16,
+        "almidon": 63.41,
+        "mm": 1.12
+      },
+      "energy": {
+        "eb": 3929,
+        "em_aves": 3360,
+        "em_gallinas": 3452,
+        "em_cerdos": 3364,
+        "em_cerdas": 3391,
+        "en_aves": 2711,
+        "en_gallinas": 2734,
+        "en_cerdos": 2711,
+        "en_cerdas": 2738,
+        "ed_cerdos": 3442,
+        "ed_cerdas": 3529
+      },
+      "minerals": {
+        "ca_total": 0.02,
+        "p_total": 0.23,
+        "p_fitico": 0.187,
+        "p_disponible": 0.05,
+        "p_dig_estd_aves": 0.09,
+        "p_dig_estd_cerdos": 0.1,
+        "coef_dig_p_aves": 40.8,
+        "coef_dig_p_cerdos": 44,
+        "na": 0.014,
+        "k": 0.324,
+        "cl": 0.093,
+        "mg": 0.114,
+        "s": 0.082,
+        "mn_mg_kg": 6.89,
+        "fe_mg_kg": 22.8,
+        "cu_mg_kg": 2.23,
+        "zn_mg_kg": 21.5,
+        "se_mg_kg": 0.071
+      },
+      "aminoAcids": {
+        "lys_dig_aves": 0.21,
+        "lys_dig_cerdos": 0.2,
+        "met_dig_aves": 0.15,
+        "met_dig_cerdos": 0.14,
+        "met_cis_dig_aves": 0.29,
+        "met_cis_dig_cerdos": 0.29,
+        "thr_dig_aves": 0.28,
+        "thr_dig_cerdos": 0.24,
+        "trp_dig_aves": 0.06,
+        "trp_dig_cerdos": 0.05,
+        "arg_dig_aves": 0.36,
+        "arg_dig_cerdos": 0.35,
+        "val_dig_aves": 0.34,
+        "val_dig_cerdos": 0.35,
+        "ile_dig_aves": 0.26,
+        "ile_dig_cerdos": 0.25,
+        "leu_dig_aves": 0.91,
+        "leu_dig_cerdos": 0.85,
+        "his_dig_aves": 0.22,
+        "his_dig_cerdos": 0.2,
+        "phe_dig_aves": 0.33,
+        "phe_dig_cerdos": 0.33,
+        "phe_tir_dig_aves": 0.6,
+        "phe_tir_dig_cerdos": 0.59
+      },
+      "fattyAcids": {
+        "linoleico": 1.91,
+        "linolenico": 0.03
+      },
+      "recommendation": {
+        "aves_broiler": {
+          "inicial": 60,
+          "crecimiento": 60,
+          "final": 70,
+          "max": 70
+        },
+        "aves_ponedora": {
+          "practical": 65,
+          "max": 70
+        },
+        "cerdos": {
+          "inicial": 60,
+          "crecimiento": 65,
+          "terminacion": 70,
+          "gestacion": 65,
+          "lactacion": 70
+        }
+      }
+    },
+    {
+      "id": "maiz_alta_grasa",
+      "name": "Maíz Alta Grasa",
+      "category": "energetico",
+      "source": "Tabla 1.01",
+      "composition": {
+        "ms": 87.7,
+        "pb": 8.21,
+        "ee": 6.3,
+        "fb": 2.6,
+        "enn": 69.4,
+        "fdn": 10.8,
+        "fda": 3.35,
+        "almidon": 59,
+        "mm": 1.18
+      },
+      "energy": {
+        "eb": 4216,
+        "em_aves": 3582,
+        "em_gallinas": 3649,
+        "em_cerdos": 3560,
+        "em_cerdas": 3579,
+        "en_aves": 2890,
+        "en_gallinas": 2884,
+        "en_cerdos": 2835,
+        "en_cerdas": 2909,
+        "ed_cerdos": 3630,
+        "ed_cerdas": 3720
+      },
+      "minerals": {
+        "ca_total": 0.02,
+        "p_total": 0.27,
+        "p_fitico": 0.2,
+        "p_disponible": 0.07,
+        "p_dig_estd_aves": 0.11,
+        "p_dig_estd_cerdos": 0.12,
+        "na": 0.01,
+        "k": 0.35,
+        "cl": 0.05,
+        "mg": 0.1,
+        "mn_mg_kg": 4.3,
+        "fe_mg_kg": 93,
+        "cu_mg_kg": 3,
+        "zn_mg_kg": 21.5,
+        "se_mg_kg": 0.19
+      },
+      "aminoAcids": {
+        "lys_dig_aves": 0.21,
+        "lys_dig_cerdos": 0.21,
+        "met_dig_aves": 0.16,
+        "met_dig_cerdos": 0.14,
+        "met_cis_dig_aves": 0.34,
+        "met_cis_dig_cerdos": 0.33,
+        "thr_dig_aves": 0.27,
+        "thr_dig_cerdos": 0.26,
+        "trp_dig_aves": 0.06,
+        "trp_dig_cerdos": 0.06,
+        "arg_dig_aves": 0.37,
+        "arg_dig_cerdos": 0.37,
+        "val_dig_aves": 0.34,
+        "val_dig_cerdos": 0.36,
+        "ile_dig_aves": 0.27,
+        "ile_dig_cerdos": 0.28,
+        "leu_dig_aves": 0.95,
+        "leu_dig_cerdos": 0.9,
+        "his_dig_aves": 0.25,
+        "his_dig_cerdos": 0.24,
+        "phe_dig_aves": 0.37,
+        "phe_dig_cerdos": 0.38,
+        "phe_tir_dig_aves": 0.65,
+        "phe_tir_dig_cerdos": 0.64
+      },
+      "fattyAcids": {
+        "linoleico": 3.3,
+        "linolenico": 0.04
+      },
+      "recommendation": {
+        "aves_broiler": {
+          "inicial": 60,
+          "crecimiento": 60,
+          "final": 65,
+          "max": 70
+        },
+        "aves_ponedora": {
+          "practical": 65,
+          "max": 70
+        },
+        "cerdos": {
+          "inicial": 60,
+          "crecimiento": 65,
+          "terminacion": 70,
+          "gestacion": 65,
+          "lactacion": 70
+        }
+      }
+    },
+    {
+      "id": "maiz_precocido",
+      "name": "Maíz Precocido",
+      "category": "energetico",
+      "source": "Tabla 1.01",
+      "composition": {
+        "ms": 88.6,
+        "pb": 7.94,
+        "ee": 1.64,
+        "fb": 1.34,
+        "enn": 76.8,
+        "fdn": 10.1,
+        "fda": 2.33,
+        "almidon": 62,
+        "mm": 0.92
+      },
+      "energy": {
+        "eb": 3987,
+        "em_aves": 3444,
+        "em_gallinas": 3498,
+        "em_cerdos": 3429,
+        "em_cerdas": 3451,
+        "en_aves": 2744,
+        "en_gallinas": 2738,
+        "en_cerdos": 2699,
+        "en_cerdas": 2766,
+        "ed_cerdos": 3519,
+        "ed_cerdas": 3565
+      },
+      "minerals": {
+        "ca_total": 0.02,
+        "p_total": 0.19,
+        "p_fitico": 0.16,
+        "p_disponible": 0.03,
+        "p_dig_estd_aves": 0.08,
+        "p_dig_estd_cerdos": 0.08,
+        "na": 0.02,
+        "k": 0.23,
+        "mg": 0.04,
+        "mn_mg_kg": 11.4,
+        "fe_mg_kg": 43.9,
+        "cu_mg_kg": 2.7,
+        "zn_mg_kg": 26.5,
+        "se_mg_kg": 0.16
+      },
+      "aminoAcids": {
+        "lys_dig_aves": 0.21,
+        "lys_dig_cerdos": 0.22,
+        "met_dig_aves": 0.16,
+        "met_dig_cerdos": 0.16,
+        "met_cis_dig_aves": 0.3,
+        "met_cis_dig_cerdos": 0.31,
+        "thr_dig_aves": 0.26,
+        "thr_dig_cerdos": 0.27,
+        "trp_dig_aves": 0.06,
+        "trp_dig_cerdos": 0.06,
+        "arg_dig_aves": 0.31,
+        "arg_dig_cerdos": 0.32,
+        "val_dig_aves": 0.35,
+        "val_dig_cerdos": 0.35,
+        "ile_dig_aves": 0.29,
+        "ile_dig_cerdos": 0.28,
+        "leu_dig_aves": 0.95,
+        "leu_dig_cerdos": 0.92,
+        "his_dig_aves": 0.24,
+        "his_dig_cerdos": 0.23,
+        "phe_dig_aves": 0.37,
+        "phe_dig_cerdos": 0.37,
+        "phe_tir_dig_aves": 0.61,
+        "phe_tir_dig_cerdos": 0.59
+      },
+      "fattyAcids": {
+        "linoleico": 0.62
+      },
+      "recommendation": {
+        "aves_broiler": {
+          "inicial": 60,
+          "crecimiento": 60,
+          "final": 65,
+          "max": 70
+        },
+        "aves_ponedora": {
+          "practical": 65,
+          "max": 70
+        },
+        "cerdos": {
+          "inicial": 60,
+          "crecimiento": 65,
+          "terminacion": 70,
+          "gestacion": 65,
+          "lactacion": 70
+        }
+      }
+    },
+    {
+      "id": "sorgo_grano",
+      "name": "Sorgo Grano",
+      "category": "energetico",
+      "source": "Tabla 1.01",
+      "composition": {
+        "ms": 87.5,
+        "pb": 8.65,
+        "ee": 3.13,
+        "fb": 2.58,
+        "enn": 71.9,
+        "fdn": 11.2,
+        "fda": 5.24,
+        "almidon": 66.6,
+        "mm": 1.3
+      },
+      "energy": {
+        "eb": 3988,
+        "em_aves": 3204,
+        "em_gallinas": 3234,
+        "em_cerdos": 3358,
+        "em_cerdas": 3432,
+        "en_aves": 2572,
+        "en_gallinas": 2710,
+        "en_cerdos": 2656,
+        "en_cerdas": 2602,
+        "ed_cerdos": 3410,
+        "ed_cerdas": 3512
+      },
+      "minerals": {
+        "ca_total": 0.03,
+        "p_total": 0.23,
+        "p_fitico": 0.16,
+        "p_disponible": 0.07,
+        "p_dig_estd_aves": 0.08,
+        "p_dig_estd_cerdos": 0.08,
+        "na": 0.02,
+        "k": 0.36,
+        "cl": 0.06,
+        "mg": 0.14,
+        "s": 0.082,
+        "mn_mg_kg": 10.9,
+        "fe_mg_kg": 59.7,
+        "cu_mg_kg": 5.6,
+        "zn_mg_kg": 49.8,
+        "se_mg_kg": 0.35
+      },
+      "aminoAcids": {
+        "lys_dig_aves": 0.18,
+        "lys_dig_cerdos": 0.16,
+        "met_dig_aves": 0.13,
+        "met_dig_cerdos": 0.13,
+        "met_cis_dig_aves": 0.27,
+        "met_cis_dig_cerdos": 0.26,
+        "thr_dig_aves": 0.25,
+        "thr_dig_cerdos": 0.24,
+        "trp_dig_aves": 0.09,
+        "trp_dig_cerdos": 0.08,
+        "arg_dig_aves": 0.31,
+        "arg_dig_cerdos": 0.32,
+        "val_dig_aves": 0.41,
+        "val_dig_cerdos": 0.4,
+        "ile_dig_aves": 0.33,
+        "ile_dig_cerdos": 0.31,
+        "leu_dig_aves": 1.12,
+        "leu_dig_cerdos": 1.04,
+        "his_dig_aves": 0.19,
+        "his_dig_cerdos": 0.17,
+        "phe_dig_aves": 0.45,
+        "phe_dig_cerdos": 0.42,
+        "phe_tir_dig_aves": 0.78,
+        "phe_tir_dig_cerdos": 0.76
+      },
+      "fattyAcids": {
+        "linoleico": 1.05,
+        "linolenico": 0.08
+      },
+      "recommendation": {
+        "aves_broiler": {
+          "inicial": 30,
+          "crecimiento": 30,
+          "final": 30,
+          "max": 65
+        },
+        "aves_ponedora": {
+          "practical": 30,
+          "max": 65
+        },
+        "cerdos": {
+          "inicial": 30,
+          "crecimiento": 35,
+          "terminacion": 35,
+          "gestacion": 35,
+          "lactacion": 35
+        }
+      }
+    },
+    {
+      "id": "trigo_grano",
+      "name": "Trigo Grano",
+      "category": "energetico",
+      "source": "Tabla 1.01",
+      "composition": {
+        "ms": 88,
+        "pb": 13.6,
+        "ee": 1.8,
+        "fb": 2.08,
+        "enn": 69,
+        "fdn": 11.3,
+        "fda": 3.09,
+        "almidon": 56.7,
+        "mm": 1.51
+      },
+      "energy": {
+        "eb": 3835,
+        "em_aves": 3039,
+        "em_gallinas": 3084,
+        "em_cerdos": 3243,
+        "em_cerdas": 3332,
+        "en_aves": 2422,
+        "en_gallinas": 2555,
+        "en_cerdos": 2489,
+        "en_cerdas": 2462,
+        "ed_cerdos": 3340,
+        "ed_cerdas": 3448
+      },
+      "minerals": {
+        "ca_total": 0.05,
+        "p_total": 0.3,
+        "p_fitico": 0.22,
+        "p_disponible": 0.08,
+        "p_dig_estd_aves": 0.15,
+        "p_dig_estd_cerdos": 0.15,
+        "coef_dig_p_aves": 50,
+        "coef_dig_p_cerdos": 49,
+        "na": 0.01,
+        "k": 0.39,
+        "cl": 0.08,
+        "mg": 0.11,
+        "s": 0.15,
+        "mn_mg_kg": 22.93,
+        "fe_mg_kg": 42.69,
+        "cu_mg_kg": 3.36,
+        "zn_mg_kg": 28.51
+      },
+      "aminoAcids": {
+        "lys_dig_aves": 0.29,
+        "lys_dig_cerdos": 0.29,
+        "met_dig_aves": 0.18,
+        "met_dig_cerdos": 0.18,
+        "met_cis_dig_aves": 0.43,
+        "met_cis_dig_cerdos": 0.43,
+        "thr_dig_aves": 0.29,
+        "thr_dig_cerdos": 0.3,
+        "trp_dig_aves": 0.12,
+        "trp_dig_cerdos": 0.13,
+        "arg_dig_aves": 0.53,
+        "arg_dig_cerdos": 0.52,
+        "val_dig_aves": 0.45,
+        "val_dig_cerdos": 0.46,
+        "ile_dig_aves": 0.39,
+        "ile_dig_cerdos": 0.39,
+        "leu_dig_aves": 0.76,
+        "leu_dig_cerdos": 0.75,
+        "his_dig_aves": 0.27,
+        "his_dig_cerdos": 0.27,
+        "phe_dig_aves": 0.52,
+        "phe_dig_cerdos": 0.52,
+        "phe_tir_dig_aves": 0.72,
+        "phe_tir_dig_cerdos": 0.73
+      },
+      "fattyAcids": {
+        "linoleico": 0.68,
+        "linolenico": 0.05
+      },
+      "recommendation": {
+        "aves_broiler": {
+          "inicial": 12,
+          "crecimiento": 20,
+          "final": 20,
+          "max": 20
+        },
+        "aves_ponedora": {
+          "practical": 20,
+          "max": 30
+        },
+        "cerdos": {
+          "inicial": 10,
+          "crecimiento": 20,
+          "terminacion": 20,
+          "gestacion": 20,
+          "lactacion": 20
+        }
+      }
+    },
+    {
+      "id": "salvado_trigo",
+      "name": "Salvado de Trigo",
+      "category": "energetico",
+      "source": "Tabla 1.01",
+      "composition": {
+        "ms": 88.5,
+        "pb": 15.2,
+        "ee": 3.4,
+        "fb": 9.07,
+        "enn": 56.5,
+        "fdn": 39.8,
+        "fda": 13.1,
+        "almidon": 29.6,
+        "mm": 4.43
+      },
+      "energy": {
+        "eb": 3922,
+        "em_aves": 1810,
+        "em_gallinas": 1927,
+        "em_cerdos": 2370,
+        "em_cerdas": 2605,
+        "en_aves": 1444,
+        "en_gallinas": 1866,
+        "en_cerdos": 1694,
+        "en_cerdas": 1561,
+        "ed_cerdos": 2481,
+        "ed_cerdas": 2767
+      },
+      "minerals": {
+        "ca_total": 0.14,
+        "p_total": 0.94,
+        "p_fitico": 0.45,
+        "p_disponible": 0.49,
+        "p_dig_estd_aves": 0.47,
+        "p_dig_estd_cerdos": 0.49,
+        "coef_dig_p_aves": 50,
+        "coef_dig_p_cerdos": 52,
+        "na": 0.02,
+        "k": 1.1,
+        "cl": 0.07,
+        "mg": 0.43,
+        "s": 0.2,
+        "mn_mg_kg": 102.7,
+        "fe_mg_kg": 205.3,
+        "cu_mg_kg": 15,
+        "zn_mg_kg": 134.5,
+        "se_mg_kg": 0.31
+      },
+      "aminoAcids": {
+        "lys_dig_aves": 0.44,
+        "lys_dig_cerdos": 0.43,
+        "met_dig_aves": 0.18,
+        "met_dig_cerdos": 0.19,
+        "met_cis_dig_aves": 0.42,
+        "met_cis_dig_cerdos": 0.41,
+        "thr_dig_aves": 0.37,
+        "thr_dig_cerdos": 0.33,
+        "trp_dig_aves": 0.17,
+        "trp_dig_cerdos": 0.16,
+        "arg_dig_aves": 0.93,
+        "arg_dig_cerdos": 0.88,
+        "val_dig_aves": 0.5,
+        "val_dig_cerdos": 0.53,
+        "ile_dig_aves": 0.39,
+        "ile_dig_cerdos": 0.37,
+        "leu_dig_aves": 0.74,
+        "leu_dig_cerdos": 0.72,
+        "his_dig_aves": 0.29,
+        "his_dig_cerdos": 0.34,
+        "phe_dig_aves": 0.5,
+        "phe_dig_cerdos": 0.49,
+        "phe_tir_dig_aves": 0.86,
+        "phe_tir_dig_cerdos": 0.83
+      },
+      "fattyAcids": {
+        "linoleico": 1.54,
+        "linolenico": 0.12
+      },
+      "recommendation": {
+        "aves_broiler": {
+          "inicial": 3,
+          "crecimiento": 5,
+          "final": 6,
+          "max": 15
+        },
+        "aves_ponedora": {
+          "practical": 6,
+          "max": 15
+        },
+        "cerdos": {
+          "inicial": 2,
+          "crecimiento": 5,
+          "terminacion": 8,
+          "gestacion": 15,
+          "lactacion": 5
+        }
+      }
+    },
+    {
+      "id": "arroz_quebrado",
+      "name": "Arroz Quebrado",
+      "category": "energetico",
+      "source": "Tabla 1.01",
+      "composition": {
+        "ms": 88.2,
+        "pb": 8,
+        "ee": 1.48,
+        "fb": 0.607,
+        "enn": 77.2,
+        "fdn": 6.33,
+        "fda": 2.09,
+        "almidon": 74.95,
+        "mm": 0.896
+      },
+      "energy": {
+        "eb": 3842,
+        "em_aves": 3489,
+        "em_gallinas": 3532,
+        "em_cerdos": 3219,
+        "em_cerdas": 3254,
+        "en_aves": 2575,
+        "en_gallinas": 2816,
+        "en_cerdos": 2784,
+        "en_cerdas": 2609,
+        "ed_cerdos": 3572,
+        "ed_cerdas": 3597
+      },
+      "minerals": {
+        "ca_total": 0.058,
+        "p_total": 0.188,
+        "p_fitico": 0.132,
+        "p_disponible": 0.06,
+        "p_dig_estd_aves": 0.06,
+        "p_dig_estd_cerdos": 0.06,
+        "na": 0.026,
+        "k": 0.205,
+        "cl": 0.054,
+        "mg": 0.081,
+        "mn_mg_kg": 16.6,
+        "fe_mg_kg": 15.6,
+        "cu_mg_kg": 2.3,
+        "zn_mg_kg": 10.3,
+        "se_mg_kg": 0.31
+      },
+      "aminoAcids": {
+        "lys_dig_aves": 0.24,
+        "lys_dig_cerdos": 0.25,
+        "met_dig_aves": 0.16,
+        "met_dig_cerdos": 0.17,
+        "met_cis_dig_aves": 0.26,
+        "met_cis_dig_cerdos": 0.3,
+        "thr_dig_aves": 0.22,
+        "thr_dig_cerdos": 0.23,
+        "trp_dig_aves": 0.08,
+        "trp_dig_cerdos": 0.08,
+        "arg_dig_aves": 0.54,
+        "arg_dig_cerdos": 0.57,
+        "val_dig_aves": 0.37,
+        "val_dig_cerdos": 0.41,
+        "ile_dig_aves": 0.27,
+        "ile_dig_cerdos": 0.3,
+        "leu_dig_aves": 0.55,
+        "leu_dig_cerdos": 0.61,
+        "his_dig_aves": 0.15,
+        "his_dig_cerdos": 0.18,
+        "phe_dig_aves": 0.3,
+        "phe_dig_cerdos": 0.35,
+        "phe_tir_dig_aves": 0.6,
+        "phe_tir_dig_cerdos": 0.68
+      },
+      "fattyAcids": {
+        "linoleico": 0.373,
+        "linolenico": 0.143
+      },
+      "recommendation": {
+        "aves_broiler": {
+          "inicial": 30,
+          "crecimiento": 30,
+          "final": 30,
+          "max": 65
+        },
+        "aves_ponedora": {
+          "practical": 30,
+          "max": 65
+        },
+        "cerdos": {
+          "inicial": 30,
+          "crecimiento": 40,
+          "terminacion": 40,
+          "gestacion": 40,
+          "lactacion": 40
+        }
+      }
+    },
+    {
+      "id": "mandioca_integral_raspa",
+      "name": "Mandioca Integral Raspa",
+      "category": "energetico",
+      "source": "Tabla 1.01",
+      "composition": {
+        "ms": 87.7,
+        "pb": 2.64,
+        "ee": 0.52,
+        "fb": 4.21,
+        "enn": 76.9,
+        "fdn": 13.2,
+        "fda": 5.73,
+        "almidon": 73.7,
+        "mm": 3.44
+      },
+      "energy": {
+        "eb": 3621,
+        "em_aves": 3020,
+        "em_gallinas": 3108,
+        "em_cerdos": 2973,
+        "em_cerdas": 3003,
+        "en_aves": 2378,
+        "en_gallinas": 2490,
+        "en_cerdos": 2426,
+        "en_cerdas": 2408,
+        "ed_cerdos": 3048,
+        "ed_cerdas": 3154
+      },
+      "minerals": {
+        "ca_total": 0.21,
+        "p_total": 0.082,
+        "p_fitico": 0.06,
+        "p_disponible": 0.02,
+        "p_dig_estd_aves": 0.03,
+        "p_dig_estd_cerdos": 0.03,
+        "na": 0.022,
+        "k": 0.352,
+        "cl": 0.05,
+        "mg": 0.05,
+        "mn_mg_kg": 23.9,
+        "fe_mg_kg": 92.6,
+        "cu_mg_kg": 4.5,
+        "zn_mg_kg": 11.1,
+        "se_mg_kg": 0.15
+      },
+      "aminoAcids": {
+        "lys_dig_aves": 0.1,
+        "lys_dig_cerdos": 0.07,
+        "met_dig_aves": 0.03,
+        "met_dig_cerdos": 0.03,
+        "met_cis_dig_aves": 0.07,
+        "met_cis_dig_cerdos": 0.06,
+        "thr_dig_aves": 0.07,
+        "thr_dig_cerdos": 0.05,
+        "trp_dig_aves": 0.02,
+        "trp_dig_cerdos": 0.02,
+        "arg_dig_aves": 0.16,
+        "arg_dig_cerdos": 0.14,
+        "val_dig_aves": 0.12,
+        "val_dig_cerdos": 0.09,
+        "ile_dig_aves": 0.1,
+        "ile_dig_cerdos": 0.08,
+        "leu_dig_aves": 0.13,
+        "leu_dig_cerdos": 0.1,
+        "his_dig_aves": 0.09,
+        "his_dig_cerdos": 0.07,
+        "phe_dig_aves": 0.09,
+        "phe_dig_cerdos": 0.07,
+        "phe_tir_dig_aves": 0.17,
+        "phe_tir_dig_cerdos": 0.12
+      },
+      "fattyAcids": {
+        "linoleico": 0.08
+      },
+      "recommendation": {
+        "aves_broiler": {
+          "inicial": 5,
+          "crecimiento": 10,
+          "final": 10,
+          "max": 20
+        },
+        "aves_ponedora": {
+          "practical": 10,
+          "max": 20
+        },
+        "cerdos": {
+          "inicial": 10,
+          "crecimiento": 15,
+          "terminacion": 20,
+          "gestacion": 30,
+          "lactacion": 30
+        }
+      }
+    },
+    {
+      "id": "maiz_ddgs",
+      "name": "Maíz DDGS (6-9% EE)",
+      "category": "energetico",
+      "source": "Tabla 1.01",
+      "composition": {
+        "ms": 90.2,
+        "pb": 30.5,
+        "ee": 7.68,
+        "fb": 7.9,
+        "enn": 40.7,
+        "fdn": 48.56,
+        "fda": 11.92,
+        "almidon": 3.09,
+        "mm": 3.43
+      },
+      "energy": {
+        "eb": 4779,
+        "em_aves": 2930,
+        "em_gallinas": 3148,
+        "em_cerdos": 2410,
+        "em_cerdas": 2504,
+        "en_aves": 1948,
+        "en_gallinas": 2129,
+        "en_cerdos": 1970,
+        "en_cerdas": 2042,
+        "ed_cerdos": 3123,
+        "ed_cerdas": 3381
+      },
+      "minerals": {
+        "ca_total": 0.043,
+        "p_total": 0.383,
+        "p_fitico": 0.262,
+        "p_disponible": 0.12,
+        "p_dig_estd_aves": 0.14,
+        "p_dig_estd_cerdos": 0.13,
+        "na": 0.032,
+        "k": 0.17,
+        "cl": 0.14,
+        "mg": 0.061,
+        "s": 0.292,
+        "mn_mg_kg": 9.33,
+        "fe_mg_kg": 402.7,
+        "cu_mg_kg": 4.38,
+        "zn_mg_kg": 36.9
+      },
+      "aminoAcids": {
+        "lys_dig_aves": 0.53,
+        "lys_dig_cerdos": 0.45,
+        "met_dig_aves": 0.32,
+        "met_dig_cerdos": 0.31,
+        "met_cis_dig_aves": 0.68,
+        "met_cis_dig_cerdos": 0.63,
+        "thr_dig_aves": 0.79,
+        "thr_dig_cerdos": 0.73,
+        "trp_dig_aves": 0.13,
+        "trp_dig_cerdos": 0.11,
+        "arg_dig_aves": 0.99,
+        "arg_dig_cerdos": 0.95,
+        "val_dig_aves": 1.19,
+        "val_dig_cerdos": 1.1,
+        "ile_dig_aves": 0.91,
+        "ile_dig_cerdos": 0.83,
+        "leu_dig_aves": 3.38,
+        "leu_dig_cerdos": 3.26,
+        "his_dig_aves": 0.65,
+        "his_dig_cerdos": 0.6,
+        "phe_dig_aves": 1.29,
+        "phe_dig_cerdos": 1.24,
+        "phe_tir_dig_aves": 2.09,
+        "phe_tir_dig_cerdos": 2.05
+      },
+      "fattyAcids": {
+        "linoleico": 0.14,
+        "linolenico": 0.03
+      },
+      "recommendation": {
+        "aves_broiler": {
+          "inicial": 5,
+          "crecimiento": 9,
+          "final": 10,
+          "max": 13
+        },
+        "aves_ponedora": {
+          "practical": 7,
+          "max": 11
+        },
+        "cerdos": {
+          "inicial": 8,
+          "crecimiento": 10,
+          "terminacion": 12,
+          "gestacion": 15,
+          "lactacion": 18
+        }
+      }
+    },
+    {
+      "id": "arroz_harina",
+      "name": "Arroz Harina",
+      "category": "energetico",
+      "source": "Tabla 1.01",
+      "composition": {
+        "ms": 89.4,
+        "pb": 13.13,
+        "ee": 15.32,
+        "fb": 7.35,
+        "fdn": 22.58,
+        "fda": 12.36,
+        "almidon": 23.87,
+        "mm": 9.01
+      },
+      "energy": {
+        "eb": 4428,
+        "em_aves": 3027,
+        "em_gallinas": 3203,
+        "em_cerdos": 2583,
+        "em_cerdas": 2658,
+        "en_aves": 2148,
+        "en_gallinas": 2468,
+        "en_cerdos": 2339,
+        "en_cerdas": 2223,
+        "ed_cerdos": 3110,
+        "ed_cerdas": 3329
+      },
+      "minerals": {
+        "ca_total": 0.0716,
+        "p_total": 2.0018,
+        "p_fitico": 1.372,
+        "p_disponible": 0.63,
+        "p_dig_estd_aves": 0.58,
+        "p_dig_estd_cerdos": 0.56,
+        "coef_dig_p_aves": 29,
+        "coef_dig_p_cerdos": 28,
+        "na": 0.045,
+        "k": 1.415,
+        "cl": 0.073,
+        "mg": 1.001,
+        "s": 0.183,
+        "mn_mg_kg": 194.5,
+        "fe_mg_kg": 98.2,
+        "cu_mg_kg": 28.2,
+        "zn_mg_kg": 54.9,
+        "se_mg_kg": 0.35
+      },
+      "aminoAcids": {
+        "lys_dig_aves": 0.49,
+        "lys_dig_cerdos": 0.47,
+        "met_dig_aves": 0.19,
+        "met_dig_cerdos": 0.18,
+        "met_cis_dig_aves": 0.33,
+        "met_cis_dig_cerdos": 0.34,
+        "thr_dig_aves": 0.4,
+        "thr_dig_cerdos": 0.41,
+        "trp_dig_aves": 0.11,
+        "trp_dig_cerdos": 0.11,
+        "arg_dig_aves": 0.91,
+        "arg_dig_cerdos": 0.9,
+        "val_dig_aves": 0.59,
+        "val_dig_cerdos": 0.55,
+        "ile_dig_aves": 0.35,
+        "ile_dig_cerdos": 0.33,
+        "leu_dig_aves": 0.7,
+        "leu_dig_cerdos": 0.66,
+        "his_dig_aves": 0.31,
+        "his_dig_cerdos": 0.31,
+        "phe_dig_aves": 0.42,
+        "phe_dig_cerdos": 0.42,
+        "phe_tir_dig_aves": 0.78,
+        "phe_tir_dig_cerdos": 0.78
+      },
+      "fattyAcids": {
+        "linoleico": 3.153,
+        "linolenico": 0.083
+      },
+      "recommendation": {
+        "aves_broiler": {
+          "inicial": 6,
+          "crecimiento": 6,
+          "final": 6,
+          "max": 12
+        },
+        "aves_ponedora": {
+          "practical": 6,
+          "max": 12
+        },
+        "cerdos": {
+          "inicial": 4,
+          "crecimiento": 7,
+          "terminacion": 10,
+          "gestacion": 15,
+          "lactacion": 10
+        }
+      }
+    },
+    {
+      "id": "arroz_harina_desengrasado",
+      "name": "Arroz Harina Desengrasado",
+      "category": "energetico",
+      "source": "Tabla 1.01",
+      "composition": {
+        "ms": 89.88,
+        "pb": 15.99,
+        "ee": 1.6,
+        "fb": 10.54,
+        "fdn": 24.76,
+        "fda": 14.34,
+        "almidon": 26.86,
+        "mm": 10.76
+      },
+      "energy": {
+        "eb": 3833,
+        "em_aves": 2270,
+        "em_gallinas": 2481,
+        "em_cerdos": 1843,
+        "em_cerdas": 1937,
+        "en_aves": 1463,
+        "en_gallinas": 1723,
+        "en_cerdos": 1569,
+        "en_cerdas": 1558,
+        "ed_cerdos": 2364,
+        "ed_cerdas": 2630
+      },
+      "minerals": {
+        "ca_total": 0.125,
+        "p_total": 1.826,
+        "p_fitico": 1.504,
+        "p_disponible": 0.32,
+        "p_dig_estd_aves": 0.53,
+        "p_dig_estd_cerdos": 0.51,
+        "coef_dig_p_aves": 29,
+        "coef_dig_p_cerdos": 28,
+        "na": 0.044,
+        "k": 1.514,
+        "cl": 0.083,
+        "mg": 0.751,
+        "s": 0.182,
+        "mn_mg_kg": 170.3,
+        "fe_mg_kg": 170.1,
+        "cu_mg_kg": 14.7,
+        "zn_mg_kg": 47.7
+      },
+      "aminoAcids": {
+        "lys_dig_aves": 0.54,
+        "lys_dig_cerdos": 0.52,
+        "met_dig_aves": 0.25,
+        "met_dig_cerdos": 0.25,
+        "met_cis_dig_aves": 0.46,
+        "met_cis_dig_cerdos": 0.47,
+        "thr_dig_aves": 0.41,
+        "thr_dig_cerdos": 0.44,
+        "trp_dig_aves": 0.15,
+        "trp_dig_cerdos": 0.14,
+        "arg_dig_aves": 1.05,
+        "arg_dig_cerdos": 1.05,
+        "val_dig_aves": 0.63,
+        "val_dig_cerdos": 0.64,
+        "ile_dig_aves": 0.4,
+        "ile_dig_cerdos": 0.41,
+        "leu_dig_aves": 0.8,
+        "leu_dig_cerdos": 0.82,
+        "his_dig_aves": 0.35,
+        "his_dig_cerdos": 0.33,
+        "phe_dig_aves": 0.5,
+        "phe_dig_cerdos": 0.51,
+        "phe_tir_dig_aves": 0.81,
+        "phe_tir_dig_cerdos": 0.82
+      },
+      "fattyAcids": {
+        "linoleico": 0.583,
+        "linolenico": 0.031
+      },
+      "recommendation": {
+        "aves_broiler": {
+          "inicial": 5,
+          "crecimiento": 10,
+          "final": 8,
+          "max": 10
+        },
+        "aves_ponedora": {
+          "practical": 10,
+          "max": 20
+        },
+        "cerdos": {
+          "inicial": 5,
+          "crecimiento": 10,
+          "terminacion": 15,
+          "gestacion": 18,
+          "lactacion": 20
+        }
+      }
+    },
+    {
+      "id": "cebada_grano",
+      "name": "Cebada Grano",
+      "category": "energetico",
+      "source": "Tabla 1.01",
+      "composition": {
+        "ms": 87.7,
+        "pb": 10.3,
+        "ee": 2.02,
+        "fb": 4.74,
+        "fdn": 16.26,
+        "fda": 5.31,
+        "almidon": 52.1,
+        "mm": 2.183
+      },
+      "energy": {
+        "eb": 3857,
+        "em_aves": 3019,
+        "em_gallinas": 3133,
+        "em_cerdos": 2701,
+        "em_cerdas": 2768,
+        "en_aves": 2154,
+        "en_gallinas": 2391,
+        "en_cerdos": 2308,
+        "en_cerdas": 2221,
+        "ed_cerdos": 3106,
+        "ed_cerdas": 3231
+      },
+      "minerals": {
+        "ca_total": 0.041,
+        "p_total": 0.351,
+        "p_fitico": 0.202,
+        "p_disponible": 0.15,
+        "p_dig_estd_aves": 0.13,
+        "coef_dig_p_aves": 38,
+        "na": 0.022,
+        "k": 0.432,
+        "cl": 0.122,
+        "mg": 0.132,
+        "s": 0.132,
+        "mn_mg_kg": 16.2,
+        "fe_mg_kg": 116,
+        "cu_mg_kg": 7.22,
+        "zn_mg_kg": 29,
+        "se_mg_kg": 0.112
+      },
+      "aminoAcids": {
+        "lys_dig_aves": 0.32,
+        "lys_dig_cerdos": 0.3,
+        "met_dig_aves": 0.15,
+        "met_dig_cerdos": 0.15,
+        "met_cis_dig_aves": 0.36,
+        "met_cis_dig_cerdos": 0.36,
+        "thr_dig_aves": 0.27,
+        "thr_dig_cerdos": 0.27,
+        "trp_dig_aves": 0.1,
+        "trp_dig_cerdos": 0.1,
+        "arg_dig_aves": 0.44,
+        "arg_dig_cerdos": 0.44,
+        "val_dig_aves": 0.38,
+        "val_dig_cerdos": 0.38,
+        "ile_dig_aves": 0.29,
+        "ile_dig_cerdos": 0.29,
+        "leu_dig_aves": 0.6,
+        "leu_dig_cerdos": 0.6,
+        "his_dig_aves": 0.22,
+        "his_dig_cerdos": 0.2,
+        "phe_dig_aves": 0.45,
+        "phe_dig_cerdos": 0.44,
+        "phe_tir_dig_aves": 0.7,
+        "phe_tir_dig_cerdos": 0.7
+      },
+      "fattyAcids": {},
+      "recommendation": {
+        "aves_broiler": {
+          "inicial": 8,
+          "crecimiento": 10,
+          "final": 12,
+          "max": 20
+        },
+        "aves_ponedora": {
+          "practical": 10,
+          "max": 20
+        },
+        "cerdos": {
+          "inicial": 5,
+          "crecimiento": 10,
+          "terminacion": 15,
+          "gestacion": 15,
+          "lactacion": 10
+        }
+      }
+    },
+    {
+      "id": "triticale_grano",
+      "name": "Triticale Grano",
+      "category": "energetico",
+      "source": "Tabla 1.01",
+      "composition": {
+        "ms": 88,
+        "pb": 13.6,
+        "ee": 1.56,
+        "fb": 2.13,
+        "fdn": 12.6,
+        "fda": 3.87,
+        "almidon": 60.3,
+        "mm": 1.7
+      },
+      "energy": {
+        "eb": 3880,
+        "em_aves": 3185,
+        "em_gallinas": 3279,
+        "em_cerdos": 2968,
+        "em_cerdas": 3016,
+        "en_aves": 2363,
+        "en_gallinas": 2526,
+        "en_cerdos": 2457,
+        "en_cerdas": 2411,
+        "ed_cerdos": 3268,
+        "ed_cerdas": 3388
+      },
+      "minerals": {
+        "ca_total": 0.05,
+        "p_total": 0.31,
+        "p_fitico": 0.18,
+        "p_disponible": 0.13,
+        "p_dig_estd_aves": 0.15,
+        "p_dig_estd_cerdos": 0.15,
+        "coef_dig_p_aves": 50,
+        "coef_dig_p_cerdos": 50,
+        "na": 0.02,
+        "k": 0.46,
+        "cl": 0.05,
+        "mg": 0.1,
+        "s": 0.14,
+        "mn_mg_kg": 44.6,
+        "fe_mg_kg": 156,
+        "cu_mg_kg": 21.8,
+        "zn_mg_kg": 64.1
+      },
+      "aminoAcids": {
+        "lys_dig_aves": 0.34,
+        "lys_dig_cerdos": 0.34,
+        "met_dig_aves": 0.17,
+        "met_dig_cerdos": 0.18,
+        "met_cis_dig_aves": 0.39,
+        "met_cis_dig_cerdos": 0.41,
+        "thr_dig_aves": 0.3,
+        "thr_dig_cerdos": 0.29,
+        "trp_dig_aves": 0.12,
+        "trp_dig_cerdos": 0.12,
+        "arg_dig_aves": 0.53,
+        "arg_dig_cerdos": 0.54,
+        "val_dig_aves": 0.42,
+        "val_dig_cerdos": 0.41,
+        "ile_dig_aves": 0.36,
+        "ile_dig_cerdos": 0.36,
+        "leu_dig_aves": 0.67,
+        "leu_dig_cerdos": 0.67,
+        "his_dig_aves": 0.25,
+        "his_dig_cerdos": 0.24,
+        "phe_dig_aves": 0.46,
+        "phe_dig_cerdos": 0.45,
+        "phe_tir_dig_aves": 0.73,
+        "phe_tir_dig_cerdos": 0.71
+      },
+      "fattyAcids": {
+        "linoleico": 0.5,
+        "linolenico": 0.04
+      },
+      "recommendation": {
+        "aves_broiler": {
+          "inicial": 10,
+          "crecimiento": 15,
+          "final": 15,
+          "max": 30
+        },
+        "aves_ponedora": {
+          "practical": 15,
+          "max": 30
+        },
+        "cerdos": {
+          "inicial": 10,
+          "crecimiento": 20,
+          "terminacion": 20,
+          "gestacion": 20,
+          "lactacion": 20
+        }
+      }
+    },
+    {
+      "id": "maiz_grano_mas_1_de_ms",
+      "name": "Maíz Grano (Media +1 DE MS)",
+      "category": "energetico",
+      "source": "Tabla 1.01",
+      "composition": {
+        "ms": 90.5,
+        "pb": 7.98,
+        "ee": 3.81,
+        "fb": 1.76,
+        "fdn": 14.1,
+        "fda": 3.23,
+        "almidon": 64.8,
+        "mm": 1.14
+      },
+      "energy": {
+        "eb": 4014,
+        "em_aves": 3433,
+        "em_gallinas": 3525,
+        "em_cerdos": 3437,
+        "em_cerdas": 3463,
+        "en_aves": 2766,
+        "en_gallinas": 2796,
+        "en_cerdos": 2725,
+        "en_cerdas": 2793,
+        "ed_cerdos": 3517,
+        "ed_cerdas": 3604
+      },
+      "minerals": {
+        "ca_total": 0.02,
+        "p_total": 0.23,
+        "p_fitico": 0.18,
+        "p_disponible": 0.05,
+        "p_dig_estd_aves": 0.09,
+        "p_dig_estd_cerdos": 0.1,
+        "coef_dig_p_aves": 40.8,
+        "coef_dig_p_cerdos": 44,
+        "na": 0.01,
+        "k": 0.33,
+        "cl": 0.09,
+        "mg": 0.11,
+        "s": 0.08,
+        "mn_mg_kg": 7.03,
+        "fe_mg_kg": 23.3,
+        "cu_mg_kg": 2.27,
+        "zn_mg_kg": 22,
+        "se_mg_kg": 0.07
+      },
+      "aminoAcids": {
+        "lys_dig_aves": 0.21,
+        "lys_dig_cerdos": 0.2,
+        "met_dig_aves": 0.15,
+        "met_dig_cerdos": 0.14,
+        "met_cis_dig_aves": 0.3,
+        "met_cis_dig_cerdos": 0.29,
+        "thr_dig_aves": 0.29,
+        "thr_dig_cerdos": 0.24,
+        "trp_dig_aves": 0.06,
+        "trp_dig_cerdos": 0.05,
+        "arg_dig_aves": 0.36,
+        "arg_dig_cerdos": 0.36,
+        "val_dig_aves": 0.35,
+        "val_dig_cerdos": 0.36,
+        "ile_dig_aves": 0.26,
+        "ile_dig_cerdos": 0.25,
+        "leu_dig_aves": 0.93,
+        "leu_dig_cerdos": 0.87,
+        "his_dig_aves": 0.22,
+        "his_dig_cerdos": 0.21,
+        "phe_dig_aves": 0.34,
+        "phe_dig_cerdos": 0.33,
+        "phe_tir_dig_aves": 0.62,
+        "phe_tir_dig_cerdos": 0.61
+      },
+      "fattyAcids": {
+        "linoleico": 1.95,
+        "linolenico": 0.03
+      },
+      "recommendation": {
+        "aves_broiler": {
+          "inicial": 60,
+          "crecimiento": 60,
+          "final": 70,
+          "max": 70
+        },
+        "aves_ponedora": {
+          "practical": 65,
+          "max": 70
+        },
+        "cerdos": {
+          "inicial": 60,
+          "crecimiento": 65,
+          "terminacion": 70,
+          "gestacion": 65,
+          "lactacion": 70
+        }
+      }
+    },
+    {
+      "id": "maiz_grano_menos_1_de_ms",
+      "name": "Maíz Grano (Media -1 DE MS)",
+      "category": "energetico",
+      "source": "Tabla 1.01",
+      "composition": {
+        "ms": 86.8,
+        "pb": 7.65,
+        "ee": 3.56,
+        "fb": 1.69,
+        "fdn": 13.5,
+        "fda": 3.1,
+        "almidon": 62.1,
+        "mm": 1.1
+      },
+      "energy": {
+        "eb": 3850,
+        "em_aves": 3292,
+        "em_gallinas": 3379,
+        "em_cerdos": 3296,
+        "em_cerdas": 3324,
+        "en_aves": 2656,
+        "en_gallinas": 2677,
+        "en_cerdos": 2613,
+        "en_cerdas": 2684,
+        "ed_cerdos": 3373,
+        "ed_cerdas": 3455
+      },
+      "minerals": {
+        "ca_total": 0.01,
+        "p_total": 0.22,
+        "p_fitico": 0.18,
+        "p_disponible": 0.05,
+        "p_dig_estd_aves": 0.09,
+        "p_dig_estd_cerdos": 0.1,
+        "coef_dig_p_aves": 40.8,
+        "coef_dig_p_cerdos": 44,
+        "na": 0.01,
+        "k": 0.31,
+        "cl": 0.09,
+        "mg": 0.11,
+        "s": 0.08,
+        "mn_mg_kg": 6.75,
+        "fe_mg_kg": 22.3,
+        "cu_mg_kg": 2.18,
+        "zn_mg_kg": 21.1,
+        "se_mg_kg": 0.07
+      },
+      "aminoAcids": {
+        "lys_dig_aves": 0.2,
+        "lys_dig_cerdos": 0.2,
+        "met_dig_aves": 0.14,
+        "met_dig_cerdos": 0.13,
+        "met_cis_dig_aves": 0.28,
+        "met_cis_dig_cerdos": 0.28,
+        "thr_dig_aves": 0.28,
+        "thr_dig_cerdos": 0.23,
+        "trp_dig_aves": 0.06,
+        "trp_dig_cerdos": 0.05,
+        "arg_dig_aves": 0.35,
+        "arg_dig_cerdos": 0.34,
+        "val_dig_aves": 0.34,
+        "val_dig_cerdos": 0.34,
+        "ile_dig_aves": 0.25,
+        "ile_dig_cerdos": 0.24,
+        "leu_dig_aves": 0.89,
+        "leu_dig_cerdos": 0.84,
+        "his_dig_aves": 0.21,
+        "his_dig_cerdos": 0.2,
+        "phe_dig_aves": 0.32,
+        "phe_dig_cerdos": 0.32,
+        "phe_tir_dig_aves": 0.59,
+        "phe_tir_dig_cerdos": 0.58
+      },
+      "fattyAcids": {
+        "linoleico": 1.87,
+        "linolenico": 0.03
+      },
+      "recommendation": {
+        "aves_broiler": {
+          "inicial": 60,
+          "crecimiento": 60,
+          "final": 65,
+          "max": 70
+        },
+        "aves_ponedora": {
+          "practical": 65,
+          "max": 70
+        },
+        "cerdos": {
+          "inicial": 60,
+          "crecimiento": 65,
+          "terminacion": 70,
+          "gestacion": 65,
+          "lactacion": 70
+        }
+      }
+    },
+    {
+      "id": "harina_soja_45_media",
+      "name": "Harina de Soja 45.6% PB",
+      "category": "proteico_veg",
+      "source": "Tabla 1.01",
+      "composition": {
+        "ms": 89.5,
+        "pb": 45.6,
+        "ee": 1.91,
+        "fb": 4.82,
+        "enn": 31.3,
+        "fdn": 11.6,
+        "fda": 7.07,
+        "almidon": 4.74,
+        "mm": 5.91
+      },
+      "energy": {
+        "eb": 4153,
+        "em_aves": 3179,
+        "em_gallinas": 3301,
+        "em_cerdos": 3179,
+        "em_cerdas": 3301,
+        "en_aves": 2538,
+        "en_gallinas": 2100,
+        "en_cerdos": 2011,
+        "en_cerdas": 1820,
+        "ed_cerdos": 3437,
+        "ed_cerdas": 3626
+      },
+      "minerals": {
+        "ca_total": 0.3,
+        "p_total": 0.58,
+        "p_fitico": 0.36,
+        "p_disponible": 0.22,
+        "p_dig_estd_aves": 0.24,
+        "p_dig_estd_cerdos": 0.26,
+        "coef_dig_p_aves": 42,
+        "coef_dig_p_cerdos": 45.7,
+        "na": 0.01,
+        "k": 1.97,
+        "cl": 0.05,
+        "mg": 0.33,
+        "s": 0.31,
+        "mn_mg_kg": 30.4,
+        "fe_mg_kg": 146.9,
+        "cu_mg_kg": 16.9,
+        "zn_mg_kg": 47.9,
+        "se_mg_kg": 0.44
+      },
+      "aminoAcids": {
+        "lys_dig_aves": 2.6,
+        "lys_dig_cerdos": 2.59,
+        "met_dig_aves": 0.56,
+        "met_dig_cerdos": 0.56,
+        "met_cis_dig_aves": 1.11,
+        "met_cis_dig_cerdos": 1.15,
+        "thr_dig_aves": 1.58,
+        "thr_dig_cerdos": 1.59,
+        "trp_dig_aves": 0.57,
+        "trp_dig_cerdos": 0.57,
+        "arg_dig_aves": 3.09,
+        "arg_dig_cerdos": 3.13,
+        "val_dig_aves": 1.94,
+        "val_dig_cerdos": 1.95,
+        "ile_dig_aves": 1.86,
+        "ile_dig_cerdos": 1.87,
+        "leu_dig_aves": 3.12,
+        "leu_dig_cerdos": 3.12,
+        "his_dig_aves": 1.07,
+        "his_dig_cerdos": 1.09,
+        "phe_dig_aves": 2.1,
+        "phe_dig_cerdos": 2.11,
+        "phe_tir_dig_aves": 3.6,
+        "phe_tir_dig_cerdos": 3.64
+      },
+      "fattyAcids": {
+        "linoleico": 0.67,
+        "linolenico": 0.09
+      },
+      "recommendation": {
+        "aves_broiler": {
+          "inicial": 35,
+          "crecimiento": 35,
+          "final": 35,
+          "max": 35
+        },
+        "aves_ponedora": {
+          "practical": 30,
+          "max": 35
+        },
+        "aves_codorniz": {
+          "cria": 35,
+          "recria": 35,
+          "postura": 30,
+          "inicial": 35,
+          "crec": 35,
+          "max": 35
+        },
+        "cerdos": {
+          "inicial": 30,
+          "crecimiento": 25,
+          "terminacion": 20,
+          "gestacion": 15,
+          "lactacion": 25
+        }
+      }
+    },
+    {
+      "id": "harina_soja_48",
+      "name": "Harina de Soja 48% PB",
+      "category": "proteico_veg",
+      "source": "Tabla 1.01",
+      "composition": {
+        "ms": 88.9,
+        "pb": 48.2,
+        "ee": 1.72,
+        "fb": 4.55,
+        "enn": 28.3,
+        "fdn": 11.5,
+        "fda": 8.6,
+        "almidon": 3,
+        "mm": 6.1
+      },
+      "energy": {
+        "eb": 4187,
+        "em_aves": 3306,
+        "em_gallinas": 3447,
+        "em_cerdos": 3317,
+        "em_cerdas": 3801,
+        "en_aves": 1769,
+        "en_gallinas": 2183,
+        "en_cerdos": 2080,
+        "en_cerdas": 1845,
+        "ed_cerdos": 3548,
+        "ed_cerdas": 3801
+      },
+      "minerals": {
+        "ca_total": 0.34,
+        "p_total": 0.59,
+        "p_fitico": 0.36,
+        "p_disponible": 0.23,
+        "p_dig_estd_aves": 0.27,
+        "p_dig_estd_cerdos": 0.27,
+        "coef_dig_p_aves": 45,
+        "coef_dig_p_cerdos": 45.7,
+        "na": 0.02,
+        "k": 2.13,
+        "cl": 0.05,
+        "mg": 0.27,
+        "s": 0.42,
+        "mn_mg_kg": 30.7,
+        "fe_mg_kg": 159.5,
+        "cu_mg_kg": 9,
+        "zn_mg_kg": 47.7,
+        "se_mg_kg": 0.34
+      },
+      "aminoAcids": {
+        "lys_dig_aves": 2.74,
+        "lys_dig_cerdos": 2.71,
+        "met_dig_aves": 0.59,
+        "met_dig_cerdos": 0.58,
+        "met_cis_dig_aves": 1.21,
+        "met_cis_dig_cerdos": 1.22,
+        "thr_dig_aves": 1.64,
+        "thr_dig_cerdos": 1.64,
+        "trp_dig_aves": 0.61,
+        "trp_dig_cerdos": 0.61,
+        "arg_dig_aves": 3.23,
+        "arg_dig_cerdos": 3.31,
+        "val_dig_aves": 2,
+        "val_dig_cerdos": 2.05,
+        "ile_dig_aves": 1.99,
+        "ile_dig_cerdos": 2.01,
+        "leu_dig_aves": 3.35,
+        "leu_dig_cerdos": 3.3,
+        "his_dig_aves": 1.14,
+        "his_dig_cerdos": 1.14,
+        "phe_dig_aves": 2.34,
+        "phe_dig_cerdos": 2.24,
+        "phe_tir_dig_aves": 3.83,
+        "phe_tir_dig_cerdos": 3.81
+      },
+      "fattyAcids": {
+        "linoleico": 0.77,
+        "linolenico": 0.1
+      },
+      "recommendation": {
+        "aves_broiler": {
+          "inicial": 35,
+          "crecimiento": 35,
+          "final": 35,
+          "max": 35
+        },
+        "aves_ponedora": {
+          "practical": 30,
+          "max": 35
+        },
+        "cerdos": {
+          "inicial": 30,
+          "crecimiento": 25,
+          "terminacion": 20,
+          "gestacion": 15,
+          "lactacion": 25
+        }
+      },
+      "estimatedFields": [
+        "em_cerdos"
+      ],
+      "auditNote": "Valores completados o corregidos con tablas internacionales (NRC / NASEM / FEDNA / INRA). Editables manualmente."
+    },
+    {
+      "id": "harina_canola",
+      "name": "Harina de Canola",
+      "category": "proteico_veg",
+      "source": "Tabla 1.01",
+      "composition": {
+        "ms": 89.5,
+        "pb": 36.2,
+        "ee": 2.55,
+        "fb": 10.9,
+        "enn": 33.3,
+        "fdn": 25.1,
+        "fda": 8.45,
+        "almidon": 5.1,
+        "mm": 6.57
+      },
+      "energy": {
+        "eb": 4230,
+        "em_aves": 2746,
+        "em_gallinas": 2933,
+        "em_cerdos": 1743,
+        "em_cerdas": 1856,
+        "en_aves": 1358,
+        "en_gallinas": 1845,
+        "en_cerdos": 1709,
+        "en_cerdas": 1470,
+        "ed_cerdos": 2983,
+        "ed_cerdas": 3197
+      },
+      "minerals": {
+        "ca_total": 0.632,
+        "p_total": 1.142,
+        "p_fitico": 0.751,
+        "p_disponible": 0.39,
+        "p_dig_estd_aves": 0.49,
+        "p_dig_estd_cerdos": 0.4,
+        "na": 0.102,
+        "k": 0.551,
+        "cl": 0.111,
+        "mg": 0.521
+      },
+      "aminoAcids": {
+        "lys_dig_aves": 1.63,
+        "lys_dig_cerdos": 1.54,
+        "met_dig_aves": 0.7,
+        "met_dig_cerdos": 0.67,
+        "met_cis_dig_aves": 1.42,
+        "met_cis_dig_cerdos": 1.43,
+        "thr_dig_aves": 1.26,
+        "thr_dig_cerdos": 1.17,
+        "trp_dig_aves": 0.39,
+        "trp_dig_cerdos": 0.35,
+        "arg_dig_aves": 2.03,
+        "arg_dig_cerdos": 1.92,
+        "val_dig_aves": 1.38,
+        "val_dig_cerdos": 1.27,
+        "ile_dig_aves": 1.09,
+        "ile_dig_cerdos": 1.02,
+        "leu_dig_aves": 2.2,
+        "leu_dig_cerdos": 2.04,
+        "his_dig_aves": 0.88,
+        "his_dig_cerdos": 0.83,
+        "phe_dig_aves": 1.23,
+        "phe_dig_cerdos": 1.15,
+        "phe_tir_dig_aves": 2.01,
+        "phe_tir_dig_cerdos": 1.87
+      },
+      "fattyAcids": {
+        "linoleico": 0.48,
+        "linolenico": 0.24
+      },
+      "recommendation": {
+        "aves_broiler": {
+          "inicial": 6,
+          "crecimiento": 8,
+          "final": 8,
+          "max": 12
+        },
+        "aves_ponedora": {
+          "practical": 8,
+          "max": 12
+        },
+        "cerdos": {
+          "inicial": 6,
+          "crecimiento": 8,
+          "terminacion": 9,
+          "gestacion": 8,
+          "lactacion": 6
+        }
+      }
+    },
+    {
+      "id": "harina_algodon_38",
+      "name": "Harina de Algodón 38% PB",
+      "category": "proteico_veg",
+      "source": "Tabla 1.01",
+      "composition": {
+        "ms": 90,
+        "pb": 38.1,
+        "ee": 2.658,
+        "fb": 15.41,
+        "enn": 27.8,
+        "fdn": 29.68,
+        "fda": 17.47,
+        "almidon": 3.966,
+        "mm": 6.101
+      },
+      "energy": {
+        "eb": 4254,
+        "em_aves": 1951,
+        "em_gallinas": 2050,
+        "em_cerdos": 2432,
+        "em_cerdas": 2691,
+        "en_aves": 1530,
+        "en_gallinas": 1609,
+        "en_cerdos": 1425,
+        "en_cerdas": 1629,
+        "ed_cerdos": 2634,
+        "ed_cerdas": 2982
+      },
+      "minerals": {
+        "ca_total": 0.306,
+        "p_total": 1.036,
+        "p_fitico": 0.652,
+        "p_disponible": 0.38,
+        "p_dig_estd_aves": 0.4,
+        "p_dig_estd_cerdos": 0.42,
+        "coef_dig_p_cerdos": 40.8,
+        "na": 0.094,
+        "k": 1.414,
+        "cl": 0.054,
+        "mg": 0.532,
+        "s": 0.341,
+        "mn_mg_kg": 14.3,
+        "fe_mg_kg": 157.9,
+        "cu_mg_kg": 10.5,
+        "zn_mg_kg": 56.7,
+        "se_mg_kg": 0.58
+      },
+      "aminoAcids": {
+        "lys_dig_aves": 1.15,
+        "lys_dig_cerdos": 0.97,
+        "met_dig_aves": 0.46,
+        "met_dig_cerdos": 0.42,
+        "met_cis_dig_aves": 0.87,
+        "met_cis_dig_cerdos": 0.9,
+        "thr_dig_aves": 0.92,
+        "thr_dig_cerdos": 0.86,
+        "trp_dig_aves": 0.36,
+        "trp_dig_cerdos": 0.35,
+        "arg_dig_aves": 3.62,
+        "arg_dig_cerdos": 3.68,
+        "val_dig_aves": 1.25,
+        "val_dig_cerdos": 1.25,
+        "ile_dig_aves": 0.85,
+        "ile_dig_cerdos": 0.86,
+        "leu_dig_aves": 1.71,
+        "leu_dig_cerdos": 1.61,
+        "his_dig_aves": 0.85,
+        "his_dig_cerdos": 0.81,
+        "phe_dig_aves": 1.68,
+        "phe_dig_cerdos": 1.62,
+        "phe_tir_dig_aves": 2.42,
+        "phe_tir_dig_cerdos": 2.42
+      },
+      "fattyAcids": {
+        "linoleico": 0.843,
+        "linolenico": 0.011
+      },
+      "recommendation": {
+        "aves_broiler": {
+          "inicial": 3,
+          "crecimiento": 5,
+          "final": 5,
+          "max": 8
+        },
+        "aves_ponedora": {
+          "practical": 5,
+          "max": 10
+        },
+        "cerdos": {
+          "inicial": 4,
+          "crecimiento": 5,
+          "terminacion": 5,
+          "gestacion": 5,
+          "lactacion": 5
+        }
+      }
+    },
+    {
+      "id": "harina_girasol",
+      "name": "Harina de Girasol",
+      "category": "proteico_veg",
+      "source": "Tabla 1.01",
+      "composition": {
+        "ms": 89.8,
+        "pb": 33,
+        "ee": 1.981,
+        "fb": 25.87,
+        "enn": 23,
+        "fdn": 40.77,
+        "fda": 26.37,
+        "almidon": 4.382,
+        "mm": 6.111
+      },
+      "energy": {
+        "eb": 4216,
+        "em_aves": 1951,
+        "em_gallinas": 2285,
+        "em_cerdos": 1795,
+        "em_cerdas": 1913,
+        "en_aves": 1396,
+        "en_gallinas": 1239,
+        "en_cerdos": 995,
+        "en_cerdas": 1514,
+        "ed_cerdos": 2159,
+        "ed_cerdas": 2588
+      },
+      "minerals": {
+        "ca_total": 0.357,
+        "p_total": 0.986,
+        "p_fitico": 0.661,
+        "p_disponible": 0.32,
+        "p_dig_estd_aves": 0.38,
+        "p_dig_estd_cerdos": 0.25,
+        "coef_dig_p_aves": 39,
+        "coef_dig_p_cerdos": 25,
+        "na": 0.026,
+        "k": 1.426,
+        "cl": 0.153,
+        "mg": 0.653,
+        "s": 0.322,
+        "mn_mg_kg": 0.341,
+        "fe_mg_kg": 248,
+        "cu_mg_kg": 26,
+        "zn_mg_kg": 79,
+        "se_mg_kg": 0.501
+      },
+      "aminoAcids": {
+        "lys_dig_aves": 0.94,
+        "lys_dig_cerdos": 0.9,
+        "met_dig_aves": 0.64,
+        "met_dig_cerdos": 0.63,
+        "met_cis_dig_aves": 1.08,
+        "met_cis_dig_cerdos": 1.08,
+        "thr_dig_aves": 0.96,
+        "thr_dig_cerdos": 0.92,
+        "trp_dig_aves": 0.37,
+        "trp_dig_cerdos": 0.36,
+        "arg_dig_aves": 2.45,
+        "arg_dig_cerdos": 2.48,
+        "val_dig_aves": 1.35,
+        "val_dig_cerdos": 1.24,
+        "ile_dig_aves": 1.12,
+        "ile_dig_cerdos": 1.04,
+        "leu_dig_aves": 1.76,
+        "leu_dig_cerdos": 1.66,
+        "his_dig_aves": 0.69,
+        "his_dig_cerdos": 0.65,
+        "phe_dig_aves": 1.31,
+        "phe_dig_cerdos": 1.25,
+        "phe_tir_dig_aves": 2,
+        "phe_tir_dig_cerdos": 1.95
+      },
+      "fattyAcids": {
+        "linoleico": 1.031
+      },
+      "recommendation": {
+        "aves_broiler": {
+          "inicial": 5,
+          "crecimiento": 8,
+          "final": 8,
+          "max": 15
+        },
+        "aves_ponedora": {
+          "practical": 10,
+          "max": 15
+        },
+        "cerdos": {
+          "inicial": 5,
+          "crecimiento": 8,
+          "terminacion": 10,
+          "gestacion": 13,
+          "lactacion": 10
+        }
+      }
+    },
+    {
+      "id": "gluten_maiz_60",
+      "name": "Gluten de Maíz 60% PB",
+      "category": "proteico_veg",
+      "source": "Tabla 1.01",
+      "composition": {
+        "ms": 91.2,
+        "pb": 61.7,
+        "ee": 1.986,
+        "fb": 1.236,
+        "enn": 24.5,
+        "fdn": 6.285,
+        "fda": 6.185,
+        "almidon": 13.44,
+        "mm": 1.866
+      },
+      "energy": {
+        "eb": 4977,
+        "em_aves": 3929,
+        "em_gallinas": 3977,
+        "em_cerdos": 3705,
+        "em_cerdas": 3665,
+        "en_aves": 2891,
+        "en_gallinas": 2553,
+        "en_cerdos": 2518,
+        "en_cerdas": 2851,
+        "ed_cerdos": 4341,
+        "ed_cerdas": 4389
+      },
+      "minerals": {
+        "ca_total": 0.036,
+        "p_total": 0.527,
+        "p_fitico": 0.473,
+        "p_disponible": 0.05,
+        "p_dig_estd_aves": 0.16,
+        "p_dig_estd_cerdos": 0.16,
+        "coef_dig_p_aves": 30,
+        "coef_dig_p_cerdos": 30,
+        "na": 0.023,
+        "k": 0.303,
+        "cl": 0.051,
+        "mg": 0.083,
+        "s": 0.531,
+        "mn_mg_kg": 3.1,
+        "fe_mg_kg": 113,
+        "cu_mg_kg": 19.1,
+        "zn_mg_kg": 25.3,
+        "se_mg_kg": 0.201
+      },
+      "aminoAcids": {
+        "lys_dig_aves": 0.95,
+        "lys_dig_cerdos": 0.92,
+        "met_dig_aves": 1.41,
+        "met_dig_cerdos": 1.38,
+        "met_cis_dig_aves": 2.19,
+        "met_cis_dig_cerdos": 2.18,
+        "thr_dig_aves": 1.94,
+        "thr_dig_cerdos": 1.89,
+        "trp_dig_aves": 0.27,
+        "trp_dig_cerdos": 0.24,
+        "arg_dig_aves": 1.89,
+        "arg_dig_cerdos": 1.88,
+        "val_dig_aves": 2.72,
+        "val_dig_cerdos": 2.61,
+        "ile_dig_aves": 2.37,
+        "ile_dig_cerdos": 2.3,
+        "leu_dig_aves": 9.85,
+        "leu_dig_cerdos": 9.49,
+        "his_dig_aves": 1.19,
+        "his_dig_cerdos": 1.22,
+        "phe_dig_aves": 3.48,
+        "phe_dig_cerdos": 3.64,
+        "phe_tir_dig_aves": 6.48,
+        "phe_tir_dig_cerdos": 6.47
+      },
+      "fattyAcids": {
+        "linoleico": 1.211
+      },
+      "recommendation": {
+        "aves_broiler": {
+          "inicial": 4,
+          "crecimiento": 4,
+          "final": 4,
+          "max": 10
+        },
+        "aves_ponedora": {
+          "practical": 4,
+          "max": 12
+        },
+        "aves_codorniz": {
+          "cria": 8,
+          "recria": 8,
+          "postura": 6,
+          "inicial": 8,
+          "crec": 8,
+          "max": 12
+        },
+        "cerdos": {
+          "inicial": 3,
+          "crecimiento": 5,
+          "terminacion": 5,
+          "gestacion": 4,
+          "lactacion": 5
+        }
+      }
+    },
+    {
+      "id": "gluten_trigo",
+      "name": "Gluten de Trigo",
+      "category": "proteico_veg",
+      "source": "Tabla 1.01",
+      "composition": {
+        "ms": 91.7,
+        "pb": 74.4,
+        "ee": 1.06,
+        "fb": 1.13,
+        "fdn": 5.27,
+        "mm": 0.78
+      },
+      "energy": {
+        "eb": 5123,
+        "em_aves": 3493,
+        "em_gallinas": 3493,
+        "em_cerdos": 3400,
+        "em_cerdas": 3400,
+        "en_aves": 2400,
+        "en_gallinas": 2400,
+        "en_cerdos": 2400,
+        "en_cerdas": 2400,
+        "ed_cerdos": 3800,
+        "ed_cerdas": 3800
+      },
+      "minerals": {
+        "ca_total": 0.12,
+        "p_total": 0.18,
+        "p_fitico": 0.13,
+        "p_disponible": 0.05
+      },
+      "aminoAcids": {
+        "lys_dig_aves": 1.11,
+        "lys_dig_cerdos": 0.99,
+        "met_dig_aves": 1.15,
+        "met_dig_cerdos": 1.02,
+        "met_cis_dig_aves": 2.66,
+        "met_cis_dig_cerdos": 2.3,
+        "thr_dig_aves": 1.83,
+        "thr_dig_cerdos": 1.4,
+        "trp_dig_aves": 0.72,
+        "trp_dig_cerdos": 0.61,
+        "arg_dig_aves": 2.14,
+        "arg_dig_cerdos": 2.2,
+        "val_dig_aves": 2.76,
+        "val_dig_cerdos": 2.57,
+        "ile_dig_aves": 2.47,
+        "ile_dig_cerdos": 2.35,
+        "leu_dig_aves": 4.52,
+        "leu_dig_cerdos": 4.71,
+        "his_dig_aves": 1.5,
+        "his_dig_cerdos": 1.38,
+        "phe_dig_aves": 3.47,
+        "phe_dig_cerdos": 3.35,
+        "phe_tir_dig_aves": 6.08,
+        "phe_tir_dig_cerdos": 5.46
+      },
+      "fattyAcids": {},
+      "recommendation": {
+        "aves_broiler": {
+          "inicial": 3,
+          "crecimiento": 3,
+          "final": 3,
+          "max": 6
+        },
+        "aves_ponedora": {
+          "practical": 3,
+          "max": 6
+        },
+        "aves_codorniz": {
+          "cria": 5,
+          "recria": 5,
+          "postura": 5,
+          "inicial": 5,
+          "crec": 5,
+          "max": 8
+        },
+        "cerdos": {
+          "inicial": 3,
+          "crecimiento": 3,
+          "terminacion": 3,
+          "gestacion": 3,
+          "lactacion": 3
+        }
+      }
+    },
+    {
+      "id": "harina_mani",
+      "name": "Harina de Maní",
+      "category": "proteico_veg",
+      "source": "Tabla 1.01",
+      "composition": {
+        "ms": 89.8,
+        "pb": 48.2,
+        "ee": 0.914,
+        "fb": 6.885,
+        "fdn": 15.36,
+        "fda": 11.06,
+        "almidon": 12.3,
+        "mm": 5.825
+      },
+      "energy": {
+        "eb": 4438,
+        "em_aves": 3155,
+        "em_gallinas": 3277,
+        "em_cerdos": 2228,
+        "em_cerdas": 2306,
+        "en_aves": 1718,
+        "en_gallinas": 2060,
+        "en_cerdos": 1971,
+        "en_cerdas": 1796,
+        "ed_cerdos": 3455,
+        "ed_cerdas": 3607
+      },
+      "minerals": {
+        "ca_total": 0.206,
+        "p_total": 0.636,
+        "p_fitico": 0.421,
+        "p_disponible": 0.21,
+        "na": 0.054,
+        "k": 1.254,
+        "cl": 0.054,
+        "mg": 0.322,
+        "s": 0.311,
+        "mn_mg_kg": 37,
+        "fe_mg_kg": 195,
+        "cu_mg_kg": 17.5,
+        "zn_mg_kg": 48.3,
+        "se_mg_kg": 0.251
+      },
+      "aminoAcids": {
+        "lys_dig_aves": 1.16,
+        "lys_dig_cerdos": 1.18,
+        "met_dig_aves": 0.43,
+        "met_dig_cerdos": 0.42,
+        "met_cis_dig_aves": 0.9,
+        "met_cis_dig_cerdos": 0.9,
+        "thr_dig_aves": 1,
+        "thr_dig_cerdos": 0.99,
+        "trp_dig_aves": 0.4,
+        "trp_dig_cerdos": 0.38,
+        "arg_dig_aves": 4.83,
+        "arg_dig_cerdos": 5.08,
+        "val_dig_aves": 1.56,
+        "val_dig_cerdos": 1.54,
+        "ile_dig_aves": 1.3,
+        "ile_dig_cerdos": 1.33,
+        "leu_dig_aves": 2.49,
+        "leu_dig_cerdos": 2.5,
+        "his_dig_aves": 0.95,
+        "his_dig_cerdos": 0.92,
+        "phe_dig_aves": 2.02,
+        "phe_dig_cerdos": 2.06,
+        "phe_tir_dig_aves": 3.57,
+        "phe_tir_dig_cerdos": 3.63
+      },
+      "fattyAcids": {
+        "linoleico": 0.281
+      },
+      "recommendation": {
+        "aves_broiler": {
+          "inicial": 5,
+          "crecimiento": 5,
+          "final": 5,
+          "max": 10
+        },
+        "aves_ponedora": {
+          "practical": 5,
+          "max": 10
+        },
+        "cerdos": {
+          "inicial": 4,
+          "crecimiento": 6,
+          "terminacion": 6,
+          "gestacion": 6,
+          "lactacion": 6
+        }
+      }
+    },
+    {
+      "id": "harina_coco",
+      "name": "Harina de Coco",
+      "category": "proteico_veg",
+      "source": "Tabla 1.01",
+      "composition": {
+        "ms": 90.56,
+        "pb": 22.07,
+        "ee": 2.923,
+        "fb": 13.73,
+        "fdn": 50.74,
+        "fda": 29.04,
+        "mm": 6.373
+      },
+      "energy": {
+        "eb": 4151,
+        "em_aves": 2873,
+        "em_gallinas": 3017,
+        "em_cerdos": 1921,
+        "em_cerdas": 2033,
+        "en_aves": 1532,
+        "en_gallinas": 1960,
+        "en_cerdos": 1855,
+        "en_cerdas": 1643,
+        "ed_cerdos": 3020,
+        "ed_cerdas": 3160
+      },
+      "minerals": {
+        "ca_total": 0.15,
+        "p_total": 0.634,
+        "p_fitico": 0.411,
+        "p_disponible": 0.22,
+        "coef_dig_p_cerdos": 35.2,
+        "na": 1.634,
+        "k": 0.611,
+        "cl": 0.701,
+        "mg": 0.423,
+        "s": 0.303,
+        "mn_mg_kg": 68.2,
+        "fe_mg_kg": 423,
+        "cu_mg_kg": 25.6,
+        "zn_mg_kg": 62.3
+      },
+      "aminoAcids": {
+        "lys_dig_aves": 0.47,
+        "lys_dig_cerdos": 0.3,
+        "met_dig_aves": 0.3,
+        "met_dig_cerdos": 0.23,
+        "met_cis_dig_aves": 0.47,
+        "met_cis_dig_cerdos": 0.4,
+        "thr_dig_aves": 0.42,
+        "thr_dig_cerdos": 0.33,
+        "trp_dig_aves": 0.16,
+        "trp_dig_cerdos": 0.13,
+        "arg_dig_aves": 2.14,
+        "arg_dig_cerdos": 2.01,
+        "val_dig_aves": 0.89,
+        "val_dig_cerdos": 0.72,
+        "ile_dig_aves": 0.59,
+        "ile_dig_cerdos": 0.45,
+        "leu_dig_aves": 1.06,
+        "leu_dig_cerdos": 0.89,
+        "his_dig_aves": 0.31,
+        "his_dig_cerdos": 0.26,
+        "phe_dig_aves": 0.76,
+        "phe_dig_cerdos": 0.62,
+        "phe_tir_dig_aves": 1.1,
+        "phe_tir_dig_cerdos": 0.85
+      },
+      "fattyAcids": {
+        "linoleico": 0.061
+      },
+      "recommendation": {
+        "aves_broiler": {
+          "inicial": 3,
+          "crecimiento": 4,
+          "final": 5,
+          "max": 8
+        },
+        "aves_ponedora": {
+          "practical": 5,
+          "max": 8
+        },
+        "cerdos": {
+          "inicial": 2,
+          "crecimiento": 4,
+          "terminacion": 5,
+          "gestacion": 5,
+          "lactacion": 5
+        }
+      }
+    },
+    {
+      "id": "harina_algodon_28",
+      "name": "Harina de Algodón 28% PB",
+      "category": "proteico_veg",
+      "source": "Tabla 1.01",
+      "composition": {
+        "ms": 90.6,
+        "pb": 28.3,
+        "ee": 1.284,
+        "fb": 23.76,
+        "fdn": 42.75,
+        "fda": 33.15,
+        "almidon": 3.084,
+        "mm": 4.988
+      },
+      "energy": {
+        "eb": 4173,
+        "em_aves": 1622,
+        "em_gallinas": 1749,
+        "em_cerdos": 2078,
+        "em_cerdas": 2577,
+        "en_aves": 1066,
+        "en_gallinas": 1397,
+        "en_cerdos": 1270,
+        "en_cerdas": 1302,
+        "ed_cerdos": 2222,
+        "ed_cerdas": 2577
+      },
+      "minerals": {
+        "ca_total": 0.225,
+        "p_total": 0.755,
+        "p_fitico": 0.561,
+        "p_disponible": 0.19,
+        "coef_dig_p_aves": 37.8,
+        "coef_dig_p_cerdos": 39.2,
+        "na": 0.043,
+        "k": 0.833,
+        "cl": 0.054,
+        "mg": 0.521,
+        "s": 0.341,
+        "mn_mg_kg": 9.7,
+        "fe_mg_kg": 53.9,
+        "cu_mg_kg": 6.7,
+        "zn_mg_kg": 23.9,
+        "se_mg_kg": 0.311
+      },
+      "aminoAcids": {
+        "lys_dig_aves": 0.93,
+        "lys_dig_cerdos": 0.74,
+        "met_dig_aves": 0.35,
+        "met_dig_cerdos": 0.32,
+        "met_cis_dig_aves": 0.68,
+        "met_cis_dig_cerdos": 0.69,
+        "thr_dig_aves": 0.68,
+        "thr_dig_cerdos": 0.6,
+        "trp_dig_aves": 0.37,
+        "trp_dig_cerdos": 0.33,
+        "arg_dig_aves": 2.41,
+        "arg_dig_cerdos": 2.96,
+        "val_dig_aves": 1,
+        "val_dig_cerdos": 0.87,
+        "ile_dig_aves": 0.82,
+        "ile_dig_cerdos": 0.61,
+        "leu_dig_aves": 1.41,
+        "leu_dig_cerdos": 1.19,
+        "his_dig_aves": 0.56,
+        "his_dig_cerdos": 0.63,
+        "phe_dig_aves": 1.17,
+        "phe_dig_cerdos": 1.2,
+        "phe_tir_dig_aves": 1.8,
+        "phe_tir_dig_cerdos": 1.81
+      },
+      "fattyAcids": {
+        "linoleico": 0.841
+      },
+      "recommendation": {
+        "aves_broiler": {
+          "inicial": 2,
+          "crecimiento": 2,
+          "final": 3,
+          "max": 5
+        },
+        "aves_ponedora": {
+          "practical": 3,
+          "max": 5
+        },
+        "cerdos": {
+          "inicial": 2,
+          "crecimiento": 3,
+          "terminacion": 4,
+          "gestacion": 5,
+          "lactacion": 4
+        }
+      },
+      "estimatedFields": [
+        "em_cerdos"
+      ],
+      "auditNote": "Valores completados o corregidos con tablas internacionales (NRC / NASEM / FEDNA / INRA). Editables manualmente."
+    },
+    {
+      "id": "harina_algodon_43",
+      "name": "Harina de Algodón 43% PB",
+      "category": "proteico_veg",
+      "source": "Tabla 1.01",
+      "composition": {
+        "ms": 89.95,
+        "pb": 42.95,
+        "ee": 3.264,
+        "fb": 12.63,
+        "fdn": 28.72,
+        "fda": 17.92,
+        "almidon": 2.552,
+        "mm": 5.853
+      },
+      "energy": {
+        "eb": 4346,
+        "em_aves": 2000,
+        "em_gallinas": 2093,
+        "em_cerdos": 2690,
+        "em_cerdas": 3174,
+        "en_aves": 1565,
+        "en_gallinas": 1761,
+        "en_cerdos": 1595,
+        "en_cerdas": 1658,
+        "ed_cerdos": 2877,
+        "ed_cerdas": 3174
+      },
+      "minerals": {
+        "ca_total": 0.232,
+        "p_total": 1.072,
+        "p_fitico": 0.611,
+        "p_disponible": 0.46,
+        "coef_dig_p_aves": 37.8,
+        "coef_dig_p_cerdos": 38,
+        "na": 0.132,
+        "k": 1.562,
+        "cl": 0.031,
+        "mg": 0.482
+      },
+      "aminoAcids": {
+        "lys_dig_aves": 1.11,
+        "lys_dig_cerdos": 1.18,
+        "met_dig_aves": 0.4,
+        "met_dig_cerdos": 0.4,
+        "met_cis_dig_aves": 0.93,
+        "met_cis_dig_cerdos": 1,
+        "thr_dig_aves": 0.94,
+        "thr_dig_cerdos": 1.04,
+        "trp_dig_aves": 0.4,
+        "trp_dig_cerdos": 0.41,
+        "arg_dig_aves": 3.99,
+        "arg_dig_cerdos": 4.22,
+        "val_dig_aves": 1.42,
+        "val_dig_cerdos": 1.5,
+        "ile_dig_aves": 0.94,
+        "ile_dig_cerdos": 1.02,
+        "leu_dig_aves": 1.77,
+        "leu_dig_cerdos": 1.88,
+        "his_dig_aves": 0.86,
+        "his_dig_cerdos": 0.91,
+        "phe_dig_aves": 1.84,
+        "phe_dig_cerdos": 1.9,
+        "phe_tir_dig_aves": 2.81,
+        "phe_tir_dig_cerdos": 2.82
+      },
+      "fattyAcids": {
+        "linoleico": 1.121,
+        "linolenico": 0.011
+      },
+      "recommendation": {
+        "aves_broiler": {
+          "inicial": 3,
+          "crecimiento": 5,
+          "final": 5,
+          "max": 8
+        },
+        "aves_ponedora": {
+          "practical": 5,
+          "max": 8
+        },
+        "cerdos": {
+          "inicial": 3,
+          "crecimiento": 5,
+          "terminacion": 5,
+          "gestacion": 5,
+          "lactacion": 5
+        }
+      },
+      "estimatedFields": [
+        "em_cerdos"
+      ],
+      "auditNote": "Valores completados o corregidos con tablas internacionales (NRC / NASEM / FEDNA / INRA). Editables manualmente."
+    },
+    {
+      "id": "harina_carne_huesos_bov_48",
+      "name": "Harina de Carne y Huesos Bov. 48% PB",
+      "category": "proteico_anim",
+      "source": "Tabla 1.01",
+      "composition": {
+        "ms": 95.2,
+        "pb": 47.4,
+        "ee": 11.8,
+        "enn": 1.7,
+        "mm": 34.4
+      },
+      "energy": {
+        "eb": 3665,
+        "em_aves": 2373,
+        "em_gallinas": 2373,
+        "em_cerdos": 2389,
+        "em_cerdas": 2389,
+        "en_aves": 1899,
+        "en_gallinas": 1899,
+        "en_cerdos": 1581,
+        "en_cerdas": 1581,
+        "ed_cerdos": 2634,
+        "ed_cerdas": 2634
+      },
+      "minerals": {
+        "ca_total": 12,
+        "p_total": 5.9,
+        "p_disponible": 5.31,
+        "p_dig_estd_aves": 3.66,
+        "p_dig_estd_cerdos": 3.78,
+        "coef_dig_p_aves": 62,
+        "coef_dig_p_cerdos": 64,
+        "na": 0.663,
+        "k": 0.573,
+        "cl": 0.601,
+        "mg": 0.281,
+        "mn_mg_kg": 12.9,
+        "fe_mg_kg": 449.7,
+        "cu_mg_kg": 14,
+        "zn_mg_kg": 80.6,
+        "se_mg_kg": 0.301
+      },
+      "aminoAcids": {
+        "lys_dig_aves": 2.03,
+        "lys_dig_cerdos": 1.88,
+        "met_dig_aves": 0.5,
+        "met_dig_cerdos": 0.49,
+        "met_cis_dig_aves": 0.79,
+        "met_cis_dig_cerdos": 0.71,
+        "thr_dig_aves": 1.23,
+        "thr_dig_cerdos": 1.19,
+        "trp_dig_aves": 0.19,
+        "trp_dig_cerdos": 0.18,
+        "arg_dig_aves": 2.93,
+        "arg_dig_cerdos": 3.08,
+        "val_dig_aves": 1.6,
+        "val_dig_cerdos": 1.56,
+        "ile_dig_aves": 1.08,
+        "ile_dig_cerdos": 1,
+        "leu_dig_aves": 2.15,
+        "leu_dig_cerdos": 2.04,
+        "his_dig_aves": 0.63,
+        "his_dig_cerdos": 0.62,
+        "phe_dig_aves": 1.07,
+        "phe_dig_cerdos": 1.05,
+        "phe_tir_dig_aves": 1.83,
+        "phe_tir_dig_cerdos": 1.76
+      },
+      "fattyAcids": {
+        "linoleico": 0.362,
+        "linolenico": 0.082
+      },
+      "recommendation": {
+        "aves_broiler": {
+          "inicial": 5,
+          "crecimiento": 5,
+          "final": 5,
+          "max": 10
+        },
+        "aves_ponedora": {
+          "practical": 5,
+          "max": 10
+        },
+        "aves_codorniz": {
+          "cria": 5,
+          "recria": 5,
+          "postura": 5,
+          "inicial": 5,
+          "crec": 5,
+          "max": 10
+        },
+        "cerdos": {
+          "inicial": 4,
+          "crecimiento": 4,
+          "terminacion": 4,
+          "gestacion": 4,
+          "lactacion": 4
+        }
+      }
+    },
+    {
+      "id": "harina_pescado_62",
+      "name": "Harina de Pescado 62% PB",
+      "category": "proteico_anim",
+      "source": "Tabla 1.01",
+      "composition": {
+        "ms": 93.5,
+        "pb": 62.5,
+        "ee": 6.68,
+        "enn": 3.26,
+        "mm": 21
+      },
+      "energy": {
+        "eb": 4413,
+        "em_aves": 2949,
+        "em_gallinas": 2949,
+        "em_cerdos": 3136,
+        "em_cerdas": 3136,
+        "en_aves": 2333,
+        "en_gallinas": 2333,
+        "en_cerdos": 1958,
+        "en_cerdas": 1958,
+        "ed_cerdos": 3488,
+        "ed_cerdas": 3488
+      },
+      "minerals": {
+        "ca_total": 5.86,
+        "p_total": 3.46,
+        "p_disponible": 3.46,
+        "p_dig_estd_aves": 2.6,
+        "p_dig_estd_cerdos": 2.79,
+        "coef_dig_p_aves": 75,
+        "coef_dig_p_cerdos": 80.7,
+        "na": 0.5,
+        "k": 0.58
+      },
+      "aminoAcids": {
+        "lys_dig_aves": 4.11,
+        "lys_dig_cerdos": 4.09,
+        "met_dig_aves": 1.57,
+        "met_dig_cerdos": 1.51,
+        "met_cis_dig_aves": 2.12,
+        "met_cis_dig_cerdos": 2.06,
+        "thr_dig_aves": 2.33,
+        "thr_dig_cerdos": 2.27,
+        "trp_dig_aves": 0.53,
+        "trp_dig_cerdos": 0.51,
+        "arg_dig_aves": 3.54,
+        "arg_dig_cerdos": 3.45,
+        "val_dig_aves": 2.68,
+        "val_dig_cerdos": 2.6,
+        "ile_dig_aves": 2.32,
+        "ile_dig_cerdos": 2.24,
+        "leu_dig_aves": 3.91,
+        "leu_dig_cerdos": 3.79,
+        "his_dig_aves": 1.34,
+        "his_dig_cerdos": 1.3,
+        "phe_dig_aves": 2.19,
+        "phe_dig_cerdos": 2.1,
+        "phe_tir_dig_aves": 3.82,
+        "phe_tir_dig_cerdos": 3.73
+      },
+      "fattyAcids": {
+        "linoleico": 0.13,
+        "linolenico": 0.1
+      },
+      "recommendation": {
+        "aves_broiler": {
+          "inicial": 3,
+          "crecimiento": 3,
+          "final": 3,
+          "max": 7
+        },
+        "aves_ponedora": {
+          "practical": 2,
+          "max": 5
+        },
+        "aves_codorniz": {
+          "cria": 5,
+          "recria": 5,
+          "postura": 5,
+          "inicial": 5,
+          "crec": 5,
+          "max": 8
+        },
+        "cerdos": {
+          "inicial": 5,
+          "crecimiento": 5,
+          "terminacion": 5,
+          "gestacion": 10,
+          "lactacion": 10
+        }
+      }
+    },
+    {
+      "id": "harina_plumas_80",
+      "name": "Harina de Plumas 80% PB",
+      "category": "proteico_anim",
+      "source": "Tabla 1.01",
+      "composition": {
+        "ms": 91.8,
+        "pb": 83.1,
+        "ee": 3.187,
+        "mm": 2.721
+      },
+      "energy": {
+        "eb": 5256,
+        "em_aves": 2922,
+        "em_gallinas": 2922,
+        "em_cerdos": 2666,
+        "em_cerdas": 2666,
+        "en_aves": 2039,
+        "en_gallinas": 2039,
+        "en_cerdos": 1666,
+        "en_cerdas": 1666,
+        "ed_cerdos": 3380,
+        "ed_cerdas": 3380
+      },
+      "minerals": {
+        "ca_total": 0.335,
+        "p_total": 0.476,
+        "p_disponible": 0.47,
+        "p_dig_estd_aves": 0.26,
+        "p_dig_estd_cerdos": 0.26,
+        "coef_dig_p_aves": 56,
+        "coef_dig_p_cerdos": 56,
+        "na": 0.25,
+        "k": 0.271
+      },
+      "aminoAcids": {
+        "lys_dig_aves": 1.72,
+        "lys_dig_cerdos": 1.83,
+        "met_dig_aves": 0.54,
+        "met_dig_cerdos": 0.57,
+        "met_cis_dig_aves": 2.71,
+        "met_cis_dig_cerdos": 3.03,
+        "thr_dig_aves": 2.78,
+        "thr_dig_cerdos": 3.09,
+        "trp_dig_aves": 0.49,
+        "trp_dig_cerdos": 0.43,
+        "arg_dig_aves": 4.54,
+        "arg_dig_cerdos": 4.83,
+        "val_dig_aves": 4.64,
+        "val_dig_cerdos": 4.93,
+        "ile_dig_aves": 2.89,
+        "ile_dig_cerdos": 3.17,
+        "leu_dig_aves": 5.32,
+        "leu_dig_cerdos": 5.85,
+        "his_dig_aves": 0.89,
+        "his_dig_cerdos": 0.93,
+        "phe_dig_aves": 3.18,
+        "phe_dig_cerdos": 3.39,
+        "phe_tir_dig_aves": 5.26,
+        "phe_tir_dig_cerdos": 5.32
+      },
+      "fattyAcids": {
+        "linoleico": 0.7
+      },
+      "recommendation": {
+        "aves_broiler": {
+          "inicial": 1,
+          "crecimiento": 2,
+          "final": 2,
+          "max": 4
+        },
+        "aves_ponedora": {
+          "practical": 2,
+          "max": 4
+        },
+        "aves_codorniz": {
+          "cria": 3,
+          "recria": 3,
+          "postura": 3,
+          "inicial": 3,
+          "crec": 3,
+          "max": 5
+        },
+        "cerdos": {
+          "inicial": 1,
+          "crecimiento": 2,
+          "terminacion": 2,
+          "gestacion": 2,
+          "lactacion": 2
+        }
+      }
+    },
+    {
+      "id": "harina_sangre",
+      "name": "Harina de Sangre",
+      "category": "proteico_anim",
+      "source": "Tabla 1.01",
+      "composition": {
+        "ms": 92.7,
+        "pb": 85.8,
+        "ee": 0.605,
+        "enn": 2.85,
+        "mm": 3.455
+      },
+      "energy": {
+        "eb": 5103,
+        "em_aves": 2986,
+        "em_gallinas": 2986,
+        "em_cerdos": 2857,
+        "em_cerdas": 2857,
+        "en_aves": 2167,
+        "en_gallinas": 2167,
+        "en_cerdos": 1613,
+        "en_cerdas": 1613,
+        "ed_cerdos": 3381,
+        "ed_cerdas": 3381
+      },
+      "minerals": {
+        "ca_total": 0.205,
+        "p_total": 0.245,
+        "p_disponible": 0.24,
+        "p_dig_estd_aves": 0.22,
+        "p_dig_estd_cerdos": 0.22,
+        "coef_dig_p_aves": 92,
+        "coef_dig_p_cerdos": 92,
+        "na": 0.573,
+        "k": 0.234,
+        "cl": 0.361,
+        "mg": 0.101,
+        "mn_mg_kg": 7.3,
+        "fe_mg_kg": 1664.2,
+        "cu_mg_kg": 13.8,
+        "zn_mg_kg": 36.1,
+        "se_mg_kg": 0.581
+      },
+      "aminoAcids": {
+        "lys_dig_aves": 6.08,
+        "lys_dig_cerdos": 6.08,
+        "met_dig_aves": 0.84,
+        "met_dig_cerdos": 0.75,
+        "met_cis_dig_aves": 1.32,
+        "met_cis_dig_cerdos": 1.25,
+        "thr_dig_aves": 3.27,
+        "thr_dig_cerdos": 3.03,
+        "trp_dig_aves": 1.17,
+        "trp_dig_cerdos": 1.12,
+        "arg_dig_aves": 2.86,
+        "arg_dig_cerdos": 2.78,
+        "val_dig_aves": 5.96,
+        "val_dig_cerdos": 5.48,
+        "ile_dig_aves": 0.5,
+        "ile_dig_cerdos": 0.56,
+        "leu_dig_aves": 9.18,
+        "leu_dig_cerdos": 7.78,
+        "his_dig_aves": 4.23,
+        "his_dig_cerdos": 3.8,
+        "phe_dig_aves": 5.12,
+        "phe_dig_cerdos": 4.58,
+        "phe_tir_dig_aves": 6.52,
+        "phe_tir_dig_cerdos": 6.42
+      },
+      "fattyAcids": {},
+      "recommendation": {
+        "aves_broiler": {
+          "inicial": 1,
+          "crecimiento": 1,
+          "final": 2,
+          "max": 3
+        },
+        "aves_ponedora": {
+          "practical": 2,
+          "max": 4
+        },
+        "cerdos": {
+          "inicial": 2,
+          "crecimiento": 3,
+          "terminacion": 3,
+          "gestacion": 3,
+          "lactacion": 3
+        }
+      }
+    },
+    {
+      "id": "plasma_porcino",
+      "name": "Plasma Porcino Spray-Dried",
+      "category": "proteico_anim",
+      "source": "Tabla 1.01",
+      "composition": {
+        "ms": 91.3,
+        "pb": 71.7,
+        "ee": 1.035,
+        "enn": 6.67,
+        "mm": 11.95
+      },
+      "energy": {
+        "eb": 4550,
+        "em_aves": 3763,
+        "em_gallinas": 3763,
+        "em_cerdos": 3234,
+        "em_cerdas": 3234,
+        "en_aves": 2534,
+        "en_gallinas": 2534,
+        "en_cerdos": 2280,
+        "en_cerdas": 2280,
+        "ed_cerdos": 4122,
+        "ed_cerdas": 4122
+      },
+      "minerals": {
+        "ca_total": 0.175,
+        "p_total": 0.464,
+        "p_disponible": 0.46,
+        "p_dig_estd_aves": 0.42,
+        "p_dig_estd_cerdos": 0.42,
+        "coef_dig_p_aves": 92,
+        "coef_dig_p_cerdos": 92,
+        "na": 3.12,
+        "k": 0.561,
+        "mg": 0.021,
+        "fe_mg_kg": 106,
+        "cu_mg_kg": 45.9,
+        "zn_mg_kg": 89.2,
+        "se_mg_kg": 0.421
+      },
+      "aminoAcids": {
+        "lys_dig_aves": 6.09,
+        "lys_dig_cerdos": 6.2,
+        "met_dig_aves": 0.83,
+        "met_dig_cerdos": 0.83,
+        "met_cis_dig_aves": 2.81,
+        "met_cis_dig_cerdos": 2.85,
+        "thr_dig_aves": 4.18,
+        "thr_dig_cerdos": 4.13,
+        "trp_dig_aves": 1.13,
+        "trp_dig_cerdos": 1.18,
+        "arg_dig_aves": 3.66,
+        "arg_dig_cerdos": 3.8,
+        "val_dig_aves": 4.42,
+        "val_dig_cerdos": 4.6,
+        "ile_dig_aves": 1.89,
+        "ile_dig_cerdos": 2.02,
+        "leu_dig_aves": 6.57,
+        "leu_dig_cerdos": 6.5,
+        "his_dig_aves": 2.05,
+        "his_dig_cerdos": 2.1,
+        "phe_dig_aves": 3.7,
+        "phe_dig_cerdos": 3.64,
+        "phe_tir_dig_aves": 6.68,
+        "phe_tir_dig_cerdos": 6.48
+      },
+      "fattyAcids": {},
+      "recommendation": {
+        "aves_broiler": {
+          "inicial": 0,
+          "crecimiento": 0,
+          "final": 0,
+          "max": 0
+        },
+        "aves_ponedora": {
+          "practical": 0,
+          "max": 0
+        },
+        "cerdos": {
+          "inicial": 4,
+          "crecimiento": 2,
+          "terminacion": 0,
+          "gestacion": 0,
+          "lactacion": 0
+        }
+      }
+    },
+    {
+      "id": "harina_carne_huesos_bov_38",
+      "name": "Harina de Carne y Huesos Bov. 38% PB",
+      "category": "proteico_anim",
+      "source": "Tabla 1.01",
+      "composition": {
+        "ms": 93.7,
+        "pb": 38,
+        "ee": 12.411,
+        "mm": 40.71
+      },
+      "energy": {
+        "eb": 3145,
+        "em_aves": 1786,
+        "em_gallinas": 1786,
+        "em_cerdos": 1809,
+        "em_cerdas": 1935,
+        "en_aves": 1417,
+        "en_gallinas": 1417,
+        "en_cerdos": 1176,
+        "en_cerdas": 1176,
+        "ed_cerdos": 1935,
+        "ed_cerdas": 1935
+      },
+      "minerals": {
+        "ca_total": 14.211,
+        "p_total": 7.411,
+        "p_disponible": 6.67,
+        "p_dig_estd_aves": 4.59,
+        "p_dig_estd_cerdos": 4.74,
+        "coef_dig_p_aves": 62,
+        "coef_dig_p_cerdos": 64,
+        "na": 0.411,
+        "k": 0.701,
+        "cl": 0.501,
+        "mg": 0.221,
+        "mn_mg_kg": 11.7,
+        "fe_mg_kg": 816,
+        "cu_mg_kg": 36.6,
+        "zn_mg_kg": 66.9,
+        "se_mg_kg": 0.42
+      },
+      "aminoAcids": {
+        "lys_dig_aves": 1.38,
+        "lys_dig_cerdos": 1.28,
+        "met_dig_aves": 0.33,
+        "met_dig_cerdos": 0.37,
+        "met_cis_dig_aves": 0.42,
+        "met_cis_dig_cerdos": 0.44,
+        "thr_dig_aves": 0.77,
+        "thr_dig_cerdos": 0.77,
+        "trp_dig_aves": 0.11,
+        "trp_dig_cerdos": 0.11,
+        "arg_dig_aves": 2.46,
+        "arg_dig_cerdos": 2.42,
+        "val_dig_aves": 1.06,
+        "val_dig_cerdos": 1.04,
+        "ile_dig_aves": 0.66,
+        "ile_dig_cerdos": 0.65,
+        "leu_dig_aves": 1.4,
+        "leu_dig_cerdos": 1.41,
+        "his_dig_aves": 0.36,
+        "his_dig_cerdos": 0.41,
+        "phe_dig_aves": 1,
+        "phe_dig_cerdos": 0.99,
+        "phe_tir_dig_aves": 1.27,
+        "phe_tir_dig_cerdos": 1.22
+      },
+      "fattyAcids": {
+        "linoleico": 0.344,
+        "linolenico": 0.084
+      },
+      "recommendation": {
+        "aves_broiler": {
+          "inicial": 4,
+          "crecimiento": 4,
+          "final": 4,
+          "max": 8
+        },
+        "aves_ponedora": {
+          "practical": 4,
+          "max": 8
+        },
+        "cerdos": {
+          "inicial": 3,
+          "crecimiento": 3,
+          "terminacion": 3,
+          "gestacion": 3,
+          "lactacion": 3
+        }
+      },
+      "estimatedFields": [
+        "em_cerdos"
+      ],
+      "auditNote": "Valores completados o corregidos con tablas internacionales (NRC / NASEM / FEDNA / INRA). Editables manualmente."
+    },
+    {
+      "id": "harina_carne_huesos_bov_43",
+      "name": "Harina de Carne y Huesos Bov. 43% PB",
+      "category": "proteico_anim",
+      "source": "Tabla 1.01",
+      "composition": {
+        "ms": 93.9,
+        "pb": 42.8,
+        "ee": 12.047,
+        "mm": 36.647
+      },
+      "energy": {
+        "eb": 3422,
+        "em_aves": 2124,
+        "em_gallinas": 2124,
+        "em_cerdos": 2165,
+        "em_cerdas": 2315,
+        "en_aves": 1695,
+        "en_gallinas": 1695,
+        "en_cerdos": 1391,
+        "en_cerdas": 1391,
+        "ed_cerdos": 2315,
+        "ed_cerdas": 2315
+      },
+      "minerals": {
+        "ca_total": 13.015,
+        "p_total": 6.561,
+        "p_disponible": 5.91,
+        "p_dig_estd_aves": 4.07,
+        "p_dig_estd_cerdos": 4.2,
+        "coef_dig_p_aves": 62,
+        "coef_dig_p_cerdos": 64,
+        "na": 0.564,
+        "k": 0.553,
+        "cl": 0.622,
+        "mg": 0.232,
+        "mn_mg_kg": 1.5,
+        "fe_mg_kg": 324,
+        "cu_mg_kg": 48,
+        "zn_mg_kg": 69.3,
+        "se_mg_kg": 0.36
+      },
+      "aminoAcids": {
+        "lys_dig_aves": 1.7,
+        "lys_dig_cerdos": 1.59,
+        "met_dig_aves": 0.45,
+        "met_dig_cerdos": 0.44,
+        "met_cis_dig_aves": 0.57,
+        "met_cis_dig_cerdos": 0.57,
+        "thr_dig_aves": 1.01,
+        "thr_dig_cerdos": 0.98,
+        "trp_dig_aves": 0.15,
+        "trp_dig_cerdos": 0.14,
+        "arg_dig_aves": 2.71,
+        "arg_dig_cerdos": 2.66,
+        "val_dig_aves": 1.31,
+        "val_dig_cerdos": 1.21,
+        "ile_dig_aves": 0.87,
+        "ile_dig_cerdos": 0.81,
+        "leu_dig_aves": 1.86,
+        "leu_dig_cerdos": 1.64,
+        "his_dig_aves": 0.51,
+        "his_dig_cerdos": 0.49,
+        "phe_dig_aves": 1.13,
+        "phe_dig_cerdos": 1.07,
+        "phe_tir_dig_aves": 1.61,
+        "phe_tir_dig_cerdos": 1.52
+      },
+      "fattyAcids": {
+        "linoleico": 0.324,
+        "linolenico": 0.084
+      },
+      "recommendation": {
+        "aves_broiler": {
+          "inicial": 4,
+          "crecimiento": 4,
+          "final": 4,
+          "max": 8
+        },
+        "aves_ponedora": {
+          "practical": 4,
+          "max": 8
+        },
+        "cerdos": {
+          "inicial": 3,
+          "crecimiento": 4,
+          "terminacion": 4,
+          "gestacion": 4,
+          "lactacion": 4
+        }
+      },
+      "estimatedFields": [
+        "em_cerdos"
+      ],
+      "auditNote": "Valores completados o corregidos con tablas internacionales (NRC / NASEM / FEDNA / INRA). Editables manualmente."
+    },
+    {
+      "id": "harina_plumas_76",
+      "name": "Harina de Plumas 76% PB",
+      "category": "proteico_anim",
+      "source": "Tabla 1.01",
+      "composition": {
+        "ms": 90.4,
+        "pb": 76.3,
+        "ee": 7.413,
+        "mm": 3.103
+      },
+      "energy": {
+        "eb": 5137,
+        "em_aves": 2805,
+        "em_gallinas": 2805,
+        "em_cerdos": 2656,
+        "em_cerdas": 2656,
+        "en_aves": 2061,
+        "en_gallinas": 2061,
+        "en_cerdos": 1634,
+        "en_cerdas": 1634,
+        "ed_cerdos": 3170,
+        "ed_cerdas": 3170
+      },
+      "minerals": {
+        "ca_total": 0.346,
+        "p_total": 0.677,
+        "p_disponible": 0.67,
+        "p_dig_estd_aves": 0.38,
+        "p_dig_estd_cerdos": 0.38,
+        "coef_dig_p_aves": 56,
+        "coef_dig_p_cerdos": 56,
+        "na": 0.221,
+        "k": 0.161,
+        "cl": 0.191,
+        "mg": 0.031,
+        "s": 0.141,
+        "mn_mg_kg": 3.3,
+        "fe_mg_kg": 568,
+        "cu_mg_kg": 20.9,
+        "zn_mg_kg": 72.4,
+        "se_mg_kg": 0.29
+      },
+      "aminoAcids": {
+        "lys_dig_aves": 1.73,
+        "lys_dig_cerdos": 1.84,
+        "met_dig_aves": 0.57,
+        "met_dig_cerdos": 0.55,
+        "met_cis_dig_aves": 2.35,
+        "met_cis_dig_cerdos": 2.66,
+        "thr_dig_aves": 2.34,
+        "thr_dig_cerdos": 2.69,
+        "trp_dig_aves": 0.46,
+        "trp_dig_cerdos": 0.45,
+        "arg_dig_aves": 4.04,
+        "arg_dig_cerdos": 4.46,
+        "val_dig_aves": 3.96,
+        "val_dig_cerdos": 4.13,
+        "ile_dig_aves": 2.58,
+        "ile_dig_cerdos": 2.62,
+        "leu_dig_aves": 4.81,
+        "leu_dig_cerdos": 4.91,
+        "his_dig_aves": 0.78,
+        "his_dig_cerdos": 0.82,
+        "phe_dig_aves": 2.87,
+        "phe_dig_cerdos": 2.91,
+        "phe_tir_dig_aves": 4.46,
+        "phe_tir_dig_cerdos": 4.49
+      },
+      "fattyAcids": {},
+      "recommendation": {
+        "aves_broiler": {
+          "inicial": 1,
+          "crecimiento": 2,
+          "final": 2,
+          "max": 4
+        },
+        "aves_ponedora": {
+          "practical": 2,
+          "max": 4
+        },
+        "cerdos": {
+          "inicial": 1,
+          "crecimiento": 2,
+          "terminacion": 2,
+          "gestacion": 2,
+          "lactacion": 2
+        }
+      }
+    },
+    {
+      "id": "harina_plumas_84",
+      "name": "Harina de Plumas 84% PB",
+      "category": "proteico_anim",
+      "source": "Tabla 1.01",
+      "composition": {
+        "ms": 91.8,
+        "pb": 84.5,
+        "ee": 3.187,
+        "mm": 2.721
+      },
+      "energy": {
+        "eb": 5256,
+        "em_aves": 2922,
+        "em_gallinas": 2922,
+        "em_cerdos": 2666,
+        "em_cerdas": 2666,
+        "en_aves": 2039,
+        "en_gallinas": 2039,
+        "en_cerdos": 1666,
+        "en_cerdas": 1666,
+        "ed_cerdos": 3380,
+        "ed_cerdas": 3380
+      },
+      "minerals": {
+        "ca_total": 0.335,
+        "p_total": 0.476,
+        "p_disponible": 0.47,
+        "p_dig_estd_aves": 0.26,
+        "p_dig_estd_cerdos": 0.26,
+        "coef_dig_p_aves": 56,
+        "coef_dig_p_cerdos": 56,
+        "na": 0.25,
+        "k": 0.27
+      },
+      "aminoAcids": {
+        "lys_dig_aves": 1.749,
+        "lys_dig_cerdos": 1.861,
+        "met_dig_aves": 0.549,
+        "met_dig_cerdos": 0.58,
+        "met_cis_dig_aves": 2.756,
+        "met_cis_dig_cerdos": 3.081,
+        "thr_dig_aves": 2.827,
+        "thr_dig_cerdos": 3.142,
+        "trp_dig_aves": 0.498,
+        "trp_dig_cerdos": 0.437,
+        "arg_dig_aves": 4.616,
+        "arg_dig_cerdos": 4.911,
+        "val_dig_aves": 4.718,
+        "val_dig_cerdos": 5.013,
+        "ile_dig_aves": 2.939,
+        "ile_dig_cerdos": 3.223,
+        "leu_dig_aves": 5.41,
+        "leu_dig_cerdos": 5.949,
+        "his_dig_aves": 0.905,
+        "his_dig_cerdos": 0.946,
+        "phe_dig_aves": 3.234,
+        "phe_dig_cerdos": 3.447,
+        "phe_tir_dig_aves": 5.349,
+        "phe_tir_dig_cerdos": 5.41
+      },
+      "fattyAcids": {
+        "linoleico": 0.7
+      },
+      "recommendation": {
+        "aves_broiler": {
+          "inicial": 1,
+          "crecimiento": 2,
+          "final": 2,
+          "max": 4
+        },
+        "aves_ponedora": {
+          "practical": 2,
+          "max": 4
+        },
+        "cerdos": {
+          "inicial": 1,
+          "crecimiento": 2,
+          "terminacion": 2,
+          "gestacion": 2,
+          "lactacion": 2
+        }
+      },
+      "estimatedFields": [
+        "pb",
+        "aminoAcids"
+      ],
+      "auditNote": "Valores completados o corregidos con tablas internacionales (NRC / NASEM / FEDNA / INRA). Editables manualmente."
+    },
+    {
+      "id": "harina_viceras_aves",
+      "name": "Harina de Vísceras de Aves",
+      "category": "proteico_anim",
+      "source": "Tabla 1.01",
+      "composition": {
+        "ms": 93.6,
+        "pb": 57.4,
+        "ee": 14,
+        "mm": 16.5
+      },
+      "energy": {
+        "eb": 4957,
+        "em_aves": 3566,
+        "em_gallinas": 3566,
+        "em_cerdos": 3294,
+        "em_cerdas": 3294,
+        "en_aves": 2689,
+        "en_gallinas": 2689,
+        "en_cerdos": 2402,
+        "en_cerdas": 2402,
+        "ed_cerdos": 3905,
+        "ed_cerdas": 3905
+      },
+      "minerals": {
+        "ca_total": 4.01,
+        "p_total": 2.72,
+        "p_disponible": 2.72,
+        "p_dig_estd_aves": 1.44,
+        "p_dig_estd_cerdos": 1.44,
+        "coef_dig_p_aves": 53,
+        "coef_dig_p_cerdos": 53,
+        "na": 0.361,
+        "k": 0.501,
+        "cl": 0.511,
+        "mg": 0.081,
+        "s": 0.551,
+        "mn_mg_kg": 2.1,
+        "fe_mg_kg": 177,
+        "cu_mg_kg": 19.3,
+        "zn_mg_kg": 80.4,
+        "se_mg_kg": 0.52
+      },
+      "aminoAcids": {
+        "lys_dig_aves": 2.66,
+        "lys_dig_cerdos": 2.48,
+        "met_dig_aves": 0.92,
+        "met_dig_cerdos": 0.87,
+        "met_cis_dig_aves": 1.54,
+        "met_cis_dig_cerdos": 1.44,
+        "thr_dig_aves": 1.85,
+        "thr_dig_cerdos": 1.82,
+        "trp_dig_aves": 0.42,
+        "trp_dig_cerdos": 0.41,
+        "arg_dig_aves": 3.6,
+        "arg_dig_cerdos": 3.5,
+        "val_dig_aves": 2.41,
+        "val_dig_cerdos": 2.09,
+        "ile_dig_aves": 1.93,
+        "ile_dig_cerdos": 1.76,
+        "leu_dig_aves": 3.4,
+        "leu_dig_cerdos": 3.12,
+        "his_dig_aves": 0.78,
+        "his_dig_cerdos": 0.87,
+        "phe_dig_aves": 2.03,
+        "phe_dig_cerdos": 1.85,
+        "phe_tir_dig_aves": 3.38,
+        "phe_tir_dig_cerdos": 3.06
+      },
+      "fattyAcids": {
+        "linoleico": 2.93,
+        "linolenico": 0.18
+      },
+      "recommendation": {
+        "aves_broiler": {
+          "inicial": 3,
+          "crecimiento": 3,
+          "final": 3,
+          "max": 8
+        },
+        "aves_ponedora": {
+          "practical": 4,
+          "max": 8
+        },
+        "cerdos": {
+          "inicial": 3,
+          "crecimiento": 4,
+          "terminacion": 4,
+          "gestacion": 4,
+          "lactacion": 4
+        }
+      }
+    },
+    {
+      "id": "aceite_soja_desgomado",
+      "name": "Aceite de Soja Desgomado",
+      "category": "grasa",
+      "source": "Tabla 1.01",
+      "composition": {
+        "ms": 99.7,
+        "ee": 99.4
+      },
+      "energy": {
+        "eb": 9344,
+        "em_aves": 8790,
+        "em_gallinas": 8790,
+        "em_cerdos": 8300,
+        "em_cerdas": 8300,
+        "en_aves": 7912,
+        "en_gallinas": 7912,
+        "en_cerdos": 7362,
+        "en_cerdas": 7362,
+        "ed_cerdos": 8600,
+        "ed_cerdas": 8600
+      },
+      "minerals": {},
+      "aminoAcids": {},
+      "fattyAcids": {
+        "linoleico": 52.2,
+        "linolenico": 6.8
+      },
+      "recommendation": {
+        "aves_broiler": {
+          "inicial": 6,
+          "crecimiento": 7,
+          "final": 7,
+          "max": 7
+        },
+        "aves_ponedora": {
+          "practical": 3,
+          "max": 7
+        },
+        "cerdos": {
+          "inicial": 5,
+          "crecimiento": 5,
+          "terminacion": 5,
+          "gestacion": 4,
+          "lactacion": 5
+        }
+      }
+    },
+    {
+      "id": "grasa_aves",
+      "name": "Grasa de Aves",
+      "category": "grasa",
+      "source": "Tabla 1.01",
+      "composition": {
+        "ms": 99.6,
+        "ee": 89.6
+      },
+      "energy": {
+        "eb": 9373,
+        "em_aves": 8228,
+        "em_gallinas": 8228,
+        "em_cerdos": 8681,
+        "em_cerdas": 8681,
+        "en_aves": 7812,
+        "en_gallinas": 7812,
+        "en_cerdos": 7311,
+        "en_cerdas": 7311,
+        "ed_cerdos": 8560,
+        "ed_cerdas": 8560
+      },
+      "minerals": {},
+      "aminoAcids": {},
+      "fattyAcids": {
+        "linoleico": 20.51,
+        "linolenico": 1.29
+      },
+      "recommendation": {
+        "aves_broiler": {
+          "inicial": 3,
+          "crecimiento": 3,
+          "final": 3,
+          "max": 6
+        },
+        "aves_ponedora": {
+          "practical": 3,
+          "max": 6
+        },
+        "cerdos": {
+          "inicial": 2,
+          "crecimiento": 2,
+          "terminacion": 2,
+          "gestacion": 2,
+          "lactacion": 2
+        }
+      }
+    },
+    {
+      "id": "sebo_bovino",
+      "name": "Sebo Bovino",
+      "category": "grasa",
+      "source": "Tabla 1.01",
+      "composition": {
+        "ms": 99.4,
+        "ee": 99.4
+      },
+      "energy": {
+        "eb": 9408,
+        "em_aves": 7886,
+        "em_gallinas": 7886,
+        "em_cerdos": 7401,
+        "em_cerdas": 7401,
+        "en_aves": 7059,
+        "en_gallinas": 7059,
+        "en_cerdos": 6660,
+        "en_cerdas": 6660,
+        "ed_cerdos": 8193,
+        "ed_cerdas": 8193
+      },
+      "minerals": {},
+      "aminoAcids": {},
+      "fattyAcids": {
+        "linoleico": 3.1,
+        "linolenico": 0.6
+      },
+      "recommendation": {
+        "aves_broiler": {
+          "inicial": 2,
+          "crecimiento": 2,
+          "final": 2,
+          "max": 4
+        },
+        "aves_ponedora": {
+          "practical": 2,
+          "max": 4
+        },
+        "cerdos": {
+          "inicial": 2,
+          "crecimiento": 2,
+          "terminacion": 2,
+          "gestacion": 2,
+          "lactacion": 2
+        }
+      }
+    },
+    {
+      "id": "aceite_maiz",
+      "name": "Aceite de Maíz",
+      "category": "grasa",
+      "source": "Tabla 1.01",
+      "composition": {
+        "ms": 99.3,
+        "ee": 99.3
+      },
+      "energy": {
+        "eb": 9350,
+        "em_aves": 8280,
+        "em_gallinas": 8280,
+        "em_cerdos": 8773,
+        "em_cerdas": 8773,
+        "en_aves": 7896,
+        "en_gallinas": 7896,
+        "en_cerdos": 7345,
+        "en_cerdas": 7345,
+        "ed_cerdos": 8580,
+        "ed_cerdas": 8580
+      },
+      "minerals": {},
+      "aminoAcids": {},
+      "fattyAcids": {
+        "linoleico": 51.9,
+        "linolenico": 0.69
+      },
+      "recommendation": {
+        "aves_broiler": {
+          "inicial": 3,
+          "crecimiento": 3,
+          "final": 3,
+          "max": 6
+        },
+        "aves_ponedora": {
+          "practical": 3,
+          "max": 6
+        },
+        "cerdos": {
+          "inicial": 2,
+          "crecimiento": 2,
+          "terminacion": 2,
+          "gestacion": 0,
+          "lactacion": 4
+        }
+      }
+    },
+    {
+      "id": "aceite_canola",
+      "name": "Aceite de Canola",
+      "category": "grasa",
+      "source": "Tabla 1.01",
+      "composition": {
+        "ms": 99.5,
+        "ee": 99.5
+      },
+      "energy": {
+        "eb": 9399,
+        "em_aves": 8784,
+        "em_gallinas": 8784,
+        "em_cerdos": 8455,
+        "em_cerdas": 8455,
+        "en_aves": 7906,
+        "en_gallinas": 7906,
+        "en_cerdos": 7476,
+        "en_cerdas": 7476,
+        "ed_cerdos": 8630,
+        "ed_cerdas": 8630
+      },
+      "minerals": {},
+      "aminoAcids": {},
+      "fattyAcids": {
+        "linoleico": 18.7,
+        "linolenico": 9.5
+      },
+      "recommendation": {
+        "aves_broiler": {
+          "inicial": 3,
+          "crecimiento": 3,
+          "final": 3,
+          "max": 7
+        },
+        "aves_ponedora": {
+          "practical": 3,
+          "max": 7
+        },
+        "cerdos": {
+          "inicial": 2,
+          "crecimiento": 2,
+          "terminacion": 2,
+          "gestacion": 2,
+          "lactacion": 2
+        }
+      }
+    },
+    {
+      "id": "grasa_cerdos",
+      "name": "Grasa de Cerdos",
+      "category": "grasa",
+      "source": "Tabla 1.01",
+      "composition": {
+        "ms": 99.6,
+        "ee": 99.6
+      },
+      "energy": {
+        "eb": 9369,
+        "em_aves": 7939,
+        "em_gallinas": 7939,
+        "em_cerdos": 8080,
+        "em_cerdas": 8080,
+        "en_aves": 7272,
+        "en_gallinas": 7272,
+        "en_cerdos": 7100,
+        "en_cerdas": 7100,
+        "ed_cerdos": 8180,
+        "ed_cerdas": 8180
+      },
+      "minerals": {},
+      "aminoAcids": {},
+      "fattyAcids": {
+        "linoleico": 9.63,
+        "linolenico": 0.94
+      },
+      "recommendation": {
+        "aves_broiler": {
+          "inicial": 3,
+          "crecimiento": 3,
+          "final": 3,
+          "max": 6
+        },
+        "aves_ponedora": {
+          "practical": 3,
+          "max": 6
+        },
+        "cerdos": {
+          "inicial": 2,
+          "crecimiento": 2,
+          "terminacion": 2,
+          "gestacion": 2,
+          "lactacion": 2
+        }
+      }
+    },
+    {
+      "id": "carbonato_calcitico",
+      "name": "Carbonato Calcítico",
+      "category": "mineral",
+      "source": "Tabla 1.10",
+      "type": "fuente_calcio",
+      "composition": {
+        "ca_total": 37.5,
+        "mg": 0.27
+      },
+      "energy": {},
+      "minerals": {
+        "ca_total": 37.5,
+        "mg": 0.27
+      },
+      "aminoAcids": {},
+      "fattyAcids": {},
+      "recommendation": {
+        "aves_broiler": {
+          "inicial": 1,
+          "crecimiento": 1,
+          "final": 1,
+          "max": 2
+        },
+        "aves_ponedora": {
+          "practical": 8,
+          "max": 12
+        },
+        "aves_codorniz": {
+          "cria": 3,
+          "recria": 2,
+          "postura": 10,
+          "inicial": 1.5,
+          "crec": 2,
+          "max": 12
+        },
+        "cerdos": {
+          "inicial": 1,
+          "crecimiento": 1,
+          "terminacion": 1,
+          "gestacion": 2.5,
+          "lactacion": 3
+        }
+      }
+    },
+    {
+      "id": "fosfato_bicalcico",
+      "name": "Fosfato Bicálcico",
+      "category": "mineral",
+      "source": "Tabla 1.10",
+      "type": "fuente_fosforo",
+      "composition": {
+        "ca_total": 24,
+        "p_total": 18.5,
+        "p_disponible": 18.5,
+        "p_dig_estd_aves": 12.9,
+        "p_dig_estd_cerdos": 13.9,
+        "fluor": 0.14
+      },
+      "energy": {},
+      "minerals": {
+        "ca_total": 24,
+        "p_total": 18.5,
+        "p_disponible": 18.5,
+        "p_dig_estd_aves": 12.9,
+        "p_dig_estd_cerdos": 13.9
+      },
+      "aminoAcids": {},
+      "fattyAcids": {},
+      "recommendation": {
+        "aves_broiler": {
+          "inicial": 1.5,
+          "crecimiento": 1.5,
+          "final": 1.5,
+          "max": 3
+        },
+        "aves_ponedora": {
+          "practical": 1.5,
+          "max": 2.5
+        },
+        "aves_codorniz": {
+          "cria": 2.5,
+          "recria": 2,
+          "postura": 2.5,
+          "inicial": 1.5,
+          "crec": 1.5,
+          "max": 3
+        },
+        "cerdos": {
+          "inicial": 1,
+          "crecimiento": 1,
+          "terminacion": 1,
+          "gestacion": 2.5,
+          "lactacion": 2.5
+        }
+      }
+    },
+    {
+      "id": "sal_comun",
+      "name": "Sal Común",
+      "category": "mineral",
+      "source": "Tabla 1.10",
+      "type": "fuente_sodio",
+      "composition": {
+        "na": 39.7,
+        "cl": 59.6
+      },
+      "energy": {},
+      "minerals": {
+        "na": 39.7,
+        "cl": 59.6
+      },
+      "aminoAcids": {},
+      "fattyAcids": {},
+      "recommendation": {
+        "aves_broiler": {
+          "inicial": 0.3,
+          "crecimiento": 0.3,
+          "final": 0.3,
+          "max": 0.5
+        },
+        "aves_ponedora": {
+          "practical": 0.3,
+          "max": 0.4
+        },
+        "cerdos": {
+          "inicial": 0.3,
+          "crecimiento": 0.3,
+          "terminacion": 0.3,
+          "gestacion": 0.4,
+          "lactacion": 0.4
+        }
+      }
+    },
+    {
+      "id": "fosfato_monocalcico",
+      "name": "Fosfato Monocálcico",
+      "category": "mineral",
+      "source": "Tabla 1.10",
+      "type": "fuente_fosforo",
+      "composition": {
+        "ca_total": 18.9,
+        "p_total": 21.4,
+        "p_disponible": 22,
+        "p_dig_estd_aves": 15.2,
+        "p_dig_estd_cerdos": 16.4,
+        "fluor": 0.25
+      },
+      "energy": {},
+      "minerals": {
+        "ca_total": 18.9,
+        "p_total": 21.4,
+        "p_disponible": 20.3,
+        "p_dig_estd_aves": 15.2,
+        "p_dig_estd_cerdos": 16.4
+      },
+      "aminoAcids": {},
+      "fattyAcids": {},
+      "recommendation": {
+        "aves_broiler": {
+          "inicial": 1.5,
+          "crecimiento": 1.5,
+          "final": 1.5,
+          "max": 3
+        },
+        "aves_ponedora": {
+          "practical": 1.5,
+          "max": 2.5
+        },
+        "cerdos": {
+          "inicial": 1,
+          "crecimiento": 1,
+          "terminacion": 1,
+          "gestacion": 1.5,
+          "lactacion": 1.5
+        }
+      },
+      "estimatedFields": [
+        "p_disponible"
+      ],
+      "auditNote": "Valores completados o corregidos con tablas internacionales (NRC / NASEM / FEDNA / INRA). Editables manualmente."
+    },
+    {
+      "id": "acido_fosforico",
+      "name": "Ácido Fosfórico",
+      "category": "mineral",
+      "source": "Tabla 1.10",
+      "type": "fuente_fosforo",
+      "composition": {
+        "p_total": 21.5,
+        "p_disponible": 25.8,
+        "p_dig_estd_aves": 19.4,
+        "p_dig_estd_cerdos": 19.4,
+        "fluor": 0.16
+      },
+      "energy": {},
+      "minerals": {
+        "p_total": 21.5,
+        "p_disponible": 21.5,
+        "p_dig_estd_aves": 19.4,
+        "p_dig_estd_cerdos": 19.4
+      },
+      "aminoAcids": {},
+      "fattyAcids": {},
+      "recommendation": {
+        "aves_broiler": {
+          "inicial": 1,
+          "crecimiento": 1,
+          "final": 1,
+          "max": 2
+        },
+        "aves_ponedora": {
+          "practical": 1,
+          "max": 2
+        },
+        "cerdos": {
+          "inicial": 1,
+          "crecimiento": 1,
+          "terminacion": 1,
+          "gestacion": 1,
+          "lactacion": 1
+        }
+      },
+      "estimatedFields": [
+        "p_disponible"
+      ],
+      "auditNote": "Valores completados o corregidos con tablas internacionales (NRC / NASEM / FEDNA / INRA). Editables manualmente."
+    },
+    {
+      "id": "harina_hueso_autoclavada",
+      "name": "Harina de Hueso Autoclavada",
+      "category": "mineral",
+      "source": "Tabla 1.10",
+      "type": "fuente_fosforo",
+      "composition": {
+        "ca_total": 25,
+        "p_total": 11.4,
+        "p_disponible": 11.4,
+        "p_dig_estd_aves": 6.84,
+        "p_dig_estd_cerdos": 6.84
+      },
+      "energy": {},
+      "minerals": {
+        "ca_total": 25,
+        "p_total": 11.4,
+        "p_disponible": 11.4,
+        "p_dig_estd_aves": 6.84,
+        "p_dig_estd_cerdos": 6.84
+      },
+      "aminoAcids": {},
+      "fattyAcids": {},
+      "recommendation": {
+        "aves_broiler": {
+          "inicial": 1,
+          "crecimiento": 1,
+          "final": 1,
+          "max": 2
+        },
+        "aves_ponedora": {
+          "practical": 1,
+          "max": 2
+        },
+        "cerdos": {
+          "inicial": 1,
+          "crecimiento": 1,
+          "terminacion": 1,
+          "gestacion": 1,
+          "lactacion": 1
+        }
+      }
+    },
+    {
+      "id": "harina_hueso_calcinada",
+      "name": "Harina de Hueso Calcinada",
+      "category": "mineral",
+      "source": "Tabla 1.10",
+      "type": "fuente_fosforo",
+      "composition": {
+        "ca_total": 33.8,
+        "p_total": 16.2,
+        "p_disponible": 14.9,
+        "p_dig_estd_aves": 9.72,
+        "p_dig_estd_cerdos": 9.72
+      },
+      "energy": {},
+      "minerals": {
+        "ca_total": 33.8,
+        "p_total": 16.2,
+        "p_disponible": 14.9,
+        "p_dig_estd_aves": 9.72,
+        "p_dig_estd_cerdos": 9.72
+      },
+      "aminoAcids": {},
+      "fattyAcids": {},
+      "recommendation": {
+        "aves_broiler": {
+          "inicial": 1,
+          "crecimiento": 1,
+          "final": 1,
+          "max": 2
+        },
+        "aves_ponedora": {
+          "practical": 1,
+          "max": 2
+        },
+        "cerdos": {
+          "inicial": 1,
+          "crecimiento": 1,
+          "terminacion": 1,
+          "gestacion": 1,
+          "lactacion": 1
+        }
+      }
+    },
+    {
+      "id": "superfosfato_triple",
+      "name": "Superfosfato Triple",
+      "category": "mineral",
+      "source": "Tabla 1.10",
+      "type": "fuente_fosforo",
+      "composition": {
+        "ca_total": 17.9,
+        "p_total": 20.4,
+        "p_disponible": 20.4,
+        "p_dig_estd_aves": 18.9,
+        "p_dig_estd_cerdos": 15.7,
+        "fluor": 0.74
+      },
+      "energy": {},
+      "minerals": {
+        "ca_total": 17.9,
+        "p_total": 20.4,
+        "p_disponible": 20.4,
+        "p_dig_estd_aves": 18.9,
+        "p_dig_estd_cerdos": 15.7
+      },
+      "aminoAcids": {},
+      "fattyAcids": {},
+      "recommendation": {
+        "aves_broiler": {
+          "inicial": 1.5,
+          "crecimiento": 1.5,
+          "final": 1.5,
+          "max": 3
+        },
+        "aves_ponedora": {
+          "practical": 1.5,
+          "max": 2.5
+        },
+        "cerdos": {
+          "inicial": 1,
+          "crecimiento": 1,
+          "terminacion": 1,
+          "gestacion": 1.5,
+          "lactacion": 1.5
+        }
+      }
+    },
+    {
+      "id": "suero_leche_polvo",
+      "name": "Suero de Leche en Polvo",
+      "category": "lacteo",
+      "source": "Tabla 1.01",
+      "composition": {
+        "ms": 95.2,
+        "pb": 12.3,
+        "ee": 0.93,
+        "enn": 73.2,
+        "mm": 8.742
+      },
+      "energy": {
+        "eb": 3703,
+        "em_aves": 3371,
+        "em_gallinas": 3434,
+        "em_cerdos": 1947,
+        "em_cerdas": 1947,
+        "en_aves": 2391,
+        "en_gallinas": 2437,
+        "en_cerdos": 2680,
+        "en_cerdas": 2710,
+        "ed_cerdos": 3486,
+        "ed_cerdas": 3530
+      },
+      "minerals": {
+        "ca_total": 0.75,
+        "p_total": 0.68,
+        "p_disponible": 0.68,
+        "p_dig_estd_aves": 0.61,
+        "p_dig_estd_cerdos": 0.61,
+        "coef_dig_p_cerdos": 90,
+        "na": 0.79,
+        "k": 2.08,
+        "cl": 1.34,
+        "mg": 0.11,
+        "s": 0.3,
+        "mn_mg_kg": 3,
+        "fe_mg_kg": 12.3,
+        "cu_mg_kg": 16.5,
+        "zn_mg_kg": 115,
+        "se_mg_kg": 0.21
+      },
+      "aminoAcids": {
+        "lys_dig_aves": 0.87,
+        "lys_dig_cerdos": 0.87,
+        "met_dig_aves": 0.2,
+        "met_dig_cerdos": 0.2,
+        "met_cis_dig_aves": 0.39,
+        "met_cis_dig_cerdos": 0.39,
+        "thr_dig_aves": 0.62,
+        "thr_dig_cerdos": 0.62,
+        "trp_dig_aves": 0.16,
+        "trp_dig_cerdos": 0.16,
+        "arg_dig_aves": 0.32,
+        "arg_dig_cerdos": 0.32,
+        "val_dig_aves": 0.57,
+        "val_dig_cerdos": 0.57,
+        "ile_dig_aves": 0.59,
+        "ile_dig_cerdos": 0.59,
+        "leu_dig_aves": 1,
+        "leu_dig_cerdos": 1,
+        "his_dig_aves": 0.22,
+        "his_dig_cerdos": 0.22,
+        "phe_dig_aves": 0.36,
+        "phe_dig_cerdos": 0.36,
+        "phe_tir_dig_aves": 0.58,
+        "phe_tir_dig_cerdos": 0.58
+      },
+      "fattyAcids": {
+        "linoleico": 0.021
+      },
+      "recommendation": {
+        "aves_broiler": {
+          "inicial": 0,
+          "crecimiento": 0,
+          "final": 0,
+          "max": 0
+        },
+        "aves_ponedora": {
+          "practical": 0,
+          "max": 0
+        },
+        "cerdos": {
+          "inicial": 10,
+          "crecimiento": 5,
+          "terminacion": 0,
+          "gestacion": 0,
+          "lactacion": 5
+        }
+      },
+      "estimatedFields": [
+        "en_cerdos",
+        "en_cerdas"
+      ],
+      "auditNote": "Valores completados o corregidos con tablas internacionales (NRC / NASEM / FEDNA / INRA). Editables manualmente."
+    },
+    {
+      "id": "leche_desnatada_polvo",
+      "name": "Leche Desnatada en Polvo",
+      "category": "lacteo",
+      "source": "Tabla 1.01",
+      "composition": {
+        "ms": 94.1,
+        "pb": 33.4,
+        "ee": 0.793,
+        "enn": 51.8,
+        "mm": 8.105
+      },
+      "energy": {
+        "eb": 4238,
+        "em_aves": 3646,
+        "em_gallinas": 3678,
+        "em_cerdos": 2736,
+        "em_cerdas": 2736,
+        "en_aves": 2448,
+        "en_gallinas": 2472,
+        "en_cerdos": 2960,
+        "en_cerdas": 2990,
+        "ed_cerdos": 3876,
+        "ed_cerdas": 3901
+      },
+      "minerals": {
+        "ca_total": 1.305,
+        "p_total": 0.905,
+        "p_disponible": 0.9,
+        "p_dig_estd_aves": 0.81,
+        "p_dig_estd_cerdos": 0.81,
+        "coef_dig_p_cerdos": 90,
+        "na": 0.474,
+        "k": 1.534,
+        "cl": 0.944,
+        "mg": 0.111,
+        "s": 0.001
+      },
+      "aminoAcids": {
+        "lys_dig_aves": 2.43,
+        "lys_dig_cerdos": 2.43,
+        "met_dig_aves": 0.8,
+        "met_dig_cerdos": 0.8,
+        "met_cis_dig_aves": 1.04,
+        "met_cis_dig_cerdos": 1.04,
+        "thr_dig_aves": 1.35,
+        "thr_dig_cerdos": 1.35,
+        "trp_dig_aves": 0.34,
+        "trp_dig_cerdos": 0.34,
+        "arg_dig_aves": 1.13,
+        "arg_dig_cerdos": 1.13,
+        "val_dig_aves": 1.91,
+        "val_dig_cerdos": 1.91,
+        "ile_dig_aves": 1.62,
+        "ile_dig_cerdos": 1.62,
+        "leu_dig_aves": 3.01,
+        "leu_dig_cerdos": 3.01,
+        "his_dig_aves": 0.88,
+        "his_dig_cerdos": 0.88,
+        "phe_dig_aves": 1.58,
+        "phe_dig_cerdos": 1.58,
+        "phe_tir_dig_aves": 2.86,
+        "phe_tir_dig_cerdos": 2.86
+      },
+      "fattyAcids": {
+        "linoleico": 0.022
+      },
+      "recommendation": {
+        "aves_broiler": {
+          "inicial": 0,
+          "crecimiento": 0,
+          "final": 0,
+          "max": 0
+        },
+        "aves_ponedora": {
+          "practical": 0,
+          "max": 0
+        },
+        "cerdos": {
+          "inicial": 20,
+          "crecimiento": 7,
+          "terminacion": 0,
+          "gestacion": 0,
+          "lactacion": 0
+        }
+      },
+      "estimatedFields": [
+        "en_cerdos",
+        "en_cerdas"
+      ],
+      "auditNote": "Valores completados o corregidos con tablas internacionales (NRC / NASEM / FEDNA / INRA). Editables manualmente."
+    },
+    {
+      "id": "levadura_cerveza",
+      "name": "Levadura de Cerveza",
+      "category": "levadura",
+      "source": "Tabla 1.01",
+      "composition": {
+        "ms": 90,
+        "pb": 41.8,
+        "ee": 1.6,
+        "fb": 1.33,
+        "fdn": 6.2,
+        "fda": 1.8,
+        "almidon": 1,
+        "mm": 3.64
+      },
+      "energy": {
+        "eb": 4339,
+        "em_aves": 3240,
+        "em_gallinas": 3360,
+        "em_cerdos": 2590,
+        "em_cerdas": 2624,
+        "en_aves": 2035,
+        "en_gallinas": 2182,
+        "en_cerdos": 2094,
+        "en_cerdas": 2069,
+        "ed_cerdos": 3474,
+        "ed_cerdas": 3638
+      },
+      "minerals": {
+        "ca_total": 0.26,
+        "p_total": 0.77,
+        "p_fitico": 0.52,
+        "p_disponible": 0.25,
+        "p_dig_estd_aves": 0.35,
+        "p_dig_estd_cerdos": 0.35,
+        "coef_dig_p_aves": 45.9,
+        "coef_dig_p_cerdos": 45.9,
+        "na": 0.19,
+        "k": 1.32
+      },
+      "aminoAcids": {
+        "lys_dig_aves": 2.57,
+        "lys_dig_cerdos": 2.94,
+        "met_dig_aves": 0.42,
+        "met_dig_cerdos": 0.53,
+        "met_cis_dig_aves": 0.51,
+        "met_cis_dig_cerdos": 0.78,
+        "thr_dig_aves": 1.23,
+        "thr_dig_cerdos": 1.63,
+        "trp_dig_aves": 0.3,
+        "trp_dig_cerdos": 0.4,
+        "arg_dig_aves": 1.59,
+        "arg_dig_cerdos": 1.79,
+        "val_dig_aves": 1.49,
+        "val_dig_cerdos": 1.72,
+        "ile_dig_aves": 1.59,
+        "ile_dig_cerdos": 1.83,
+        "leu_dig_aves": 2.15,
+        "leu_dig_cerdos": 2.39,
+        "his_dig_aves": 0.65,
+        "his_dig_cerdos": 0.77,
+        "phe_dig_aves": 1.29,
+        "phe_dig_cerdos": 1.37,
+        "phe_tir_dig_aves": 2.14,
+        "phe_tir_dig_cerdos": 2.36
+      },
+      "fattyAcids": {},
+      "recommendation": {
+        "aves_broiler": {
+          "inicial": 2,
+          "crecimiento": 3,
+          "final": 3,
+          "max": 8
+        },
+        "aves_ponedora": {
+          "practical": 3,
+          "max": 15
+        },
+        "cerdos": {
+          "inicial": 2,
+          "crecimiento": 4,
+          "terminacion": 4,
+          "gestacion": 8,
+          "lactacion": 10
+        }
+      },
+      "estimatedFields": [
+        "ee"
+      ],
+      "auditNote": "Valores completados o corregidos con tablas internacionales (NRC / NASEM / FEDNA / INRA). Editables manualmente."
+    },
+    {
+      "id": "l_lisina_hcl",
+      "name": "L-Lisina HCl",
+      "category": "aa",
+      "source": "Tabla 1.08",
+      "composition": {
+        "n": 19.16,
+        "pb_n_x_625": 119.77,
+        "digestibilidad_estd": 99.8
+      },
+      "energy": {
+        "eb": 6204,
+        "em_estd": 6191,
+        "en": 4188
+      },
+      "minerals": {},
+      "fattyAcids": {},
+      "aminoAcids": {
+        "lis_pura": 78.8,
+        "lys_dig_aves": 78.65,
+        "lys_dig_cerdos": 77.31
+      },
+      "recommendation": {
+        "aves_broiler": {
+          "inicial": 0.3,
+          "crecimiento": 0.3,
+          "final": 0.3,
+          "max": 0.5
+        },
+        "aves_ponedora": {
+          "practical": 0.2,
+          "max": 0.4
+        },
+        "aves_codorniz": {
+          "cria": 1,
+          "recria": 1,
+          "postura": 0.8,
+          "inicial": 1,
+          "crec": 1,
+          "max": 1
+        },
+        "cerdos": {
+          "inicial": 0.4,
+          "crecimiento": 0.4,
+          "terminacion": 0.3,
+          "gestacion": 0.2,
+          "lactacion": 0.3
+        }
+      }
+    },
+    {
+      "id": "dl_metionina",
+      "name": "DL-Metionina",
+      "category": "aa",
+      "source": "Tabla 1.08",
+      "composition": {
+        "n": 9.39,
+        "pb_n_x_625": 58.67,
+        "digestibilidad_estd": 99.2
+      },
+      "energy": {
+        "eb": 5684,
+        "em_estd": 5639,
+        "en": 4071
+      },
+      "minerals": {},
+      "fattyAcids": {},
+      "aminoAcids": {
+        "met_pura": 99,
+        "met_dig_aves": 98.21,
+        "met_dig_cerdos": 98.51,
+        "met_cis_dig_aves": 98.21,
+        "met_cis_dig_cerdos": 98.51
+      },
+      "recommendation": {
+        "aves_broiler": {
+          "inicial": 0.3,
+          "crecimiento": 0.3,
+          "final": 0.3,
+          "max": 0.5
+        },
+        "aves_ponedora": {
+          "practical": 0.15,
+          "max": 0.3
+        },
+        "aves_codorniz": {
+          "cria": 0.8,
+          "recria": 0.8,
+          "postura": 0.5,
+          "inicial": 0.8,
+          "crec": 0.8,
+          "max": 0.8
+        },
+        "cerdos": {
+          "inicial": 0.2,
+          "crecimiento": 0.2,
+          "terminacion": 0.15,
+          "gestacion": 0.1,
+          "lactacion": 0.15
+        }
+      }
+    },
+    {
+      "id": "l_treonina",
+      "name": "L-Treonina",
+      "category": "aa",
+      "source": "Tabla 1.08",
+      "composition": {
+        "n": 11.76,
+        "pb_n_x_625": 73.49,
+        "digestibilidad_estd": 98.1
+      },
+      "energy": {
+        "eb": 4173,
+        "em_estd": 4094,
+        "en": 2798
+      },
+      "minerals": {},
+      "fattyAcids": {},
+      "aminoAcids": {
+        "thr_pura": 98.5,
+        "thr_dig_aves": 96.63,
+        "thr_dig_cerdos": 95.35
+      },
+      "recommendation": {
+        "aves_broiler": {
+          "inicial": 0.15,
+          "crecimiento": 0.15,
+          "final": 0.15,
+          "max": 0.3
+        },
+        "aves_ponedora": {
+          "practical": 0.1,
+          "max": 0.2
+        },
+        "aves_codorniz": {
+          "cria": 0.8,
+          "recria": 0.8,
+          "postura": 0.6,
+          "inicial": 0.8,
+          "crec": 0.8,
+          "max": 0.8
+        },
+        "cerdos": {
+          "inicial": 0.15,
+          "crecimiento": 0.15,
+          "terminacion": 0.1,
+          "gestacion": 0.1,
+          "lactacion": 0.1
+        }
+      }
+    },
+    {
+      "id": "l_triptofano",
+      "name": "L-Triptófano",
+      "category": "aa",
+      "source": "Tabla 1.08",
+      "composition": {
+        "n": 13.72,
+        "pb_n_x_625": 85.73,
+        "digestibilidad_estd": 99.3
+      },
+      "energy": {
+        "eb": 6506,
+        "em_estd": 6460,
+        "en": 4570
+      },
+      "minerals": {},
+      "fattyAcids": {},
+      "aminoAcids": {
+        "trp_pura": 99,
+        "trp_dig_aves": 98.31,
+        "trp_dig_cerdos": 98.01
+      },
+      "recommendation": {
+        "aves_broiler": {
+          "inicial": 0.05,
+          "crecimiento": 0.05,
+          "final": 0.05,
+          "max": 0.1
+        },
+        "aves_ponedora": {
+          "practical": 0.03,
+          "max": 0.08
+        },
+        "aves_codorniz": {
+          "cria": 0.3,
+          "recria": 0.3,
+          "postura": 0.2,
+          "inicial": 0.3,
+          "crec": 0.3,
+          "max": 0.3
+        },
+        "cerdos": {
+          "inicial": 0.06,
+          "crecimiento": 0.06,
+          "terminacion": 0.05,
+          "gestacion": 0.04,
+          "lactacion": 0.05
+        }
+      }
+    },
+    {
+      "id": "l_valina",
+      "name": "L-Valina",
+      "category": "aa",
+      "source": "Tabla 1.08",
+      "composition": {
+        "n": 11.96,
+        "pb_n_x_625": 74.73,
+        "digestibilidad_estd": 100
+      },
+      "energy": {
+        "eb": 6026,
+        "em_estd": 6026,
+        "en": 4289
+      },
+      "minerals": {},
+      "fattyAcids": {},
+      "aminoAcids": {
+        "val_pura": 98.5,
+        "val_dig_aves": 98.5,
+        "val_dig_cerdos": 94.07
+      },
+      "recommendation": {
+        "aves_broiler": {
+          "inicial": 0.1,
+          "crecimiento": 0.15,
+          "final": 0.15,
+          "max": 0.3
+        },
+        "aves_ponedora": {
+          "practical": 0.08,
+          "max": 0.2
+        },
+        "aves_codorniz": {
+          "cria": 0.5,
+          "recria": 0.5,
+          "postura": 0.4,
+          "inicial": 0.5,
+          "crec": 0.5,
+          "max": 0.5
+        },
+        "cerdos": {
+          "inicial": 0.1,
+          "crecimiento": 0.15,
+          "terminacion": 0.15,
+          "gestacion": 0.1,
+          "lactacion": 0.15
+        }
+      }
+    },
+    {
+      "id": "l_arginina",
+      "name": "L-Arginina",
+      "category": "aa",
+      "source": "Tabla 1.08",
+      "composition": {
+        "n": 32.16,
+        "pb_n_x_625": 201.02,
+        "digestibilidad_estd": 100
+      },
+      "energy": {
+        "eb": 4492,
+        "em_estd": 4492,
+        "en": 2802
+      },
+      "minerals": {},
+      "fattyAcids": {},
+      "aminoAcids": {
+        "arg_pura": 99,
+        "arg_dig_aves": 99,
+        "arg_dig_cerdos": 95.5
+      },
+      "recommendation": {
+        "aves_broiler": {
+          "inicial": 0.1,
+          "crecimiento": 0.15,
+          "final": 0.15,
+          "max": 0.3
+        },
+        "aves_ponedora": {
+          "practical": 0.08,
+          "max": 0.2
+        },
+        "aves_codorniz": {
+          "cria": 0.5,
+          "recria": 0.5,
+          "postura": 0.4,
+          "inicial": 0.5,
+          "crec": 0.5,
+          "max": 0.5
+        },
+        "cerdos": {
+          "inicial": 0.1,
+          "crecimiento": 0.15,
+          "terminacion": 0.15,
+          "gestacion": 0.1,
+          "lactacion": 0.15
+        }
+      }
+    },
+    {
+      "id": "l_isoleucina",
+      "name": "L-Isoleucina",
+      "category": "aa",
+      "source": "Tabla 1.08",
+      "composition": {
+        "n": 10.68,
+        "pb_n_x_625": 66.74,
+        "digestibilidad_estd": 100
+      },
+      "energy": {
+        "eb": 6605,
+        "em_estd": 6605,
+        "en": 4779
+      },
+      "minerals": {},
+      "fattyAcids": {},
+      "aminoAcids": {
+        "ile_pura": 99,
+        "ile_dig_aves": 99,
+        "ile_dig_cerdos": 97.1
+      },
+      "recommendation": {
+        "aves_broiler": {
+          "inicial": 0.1,
+          "crecimiento": 0.15,
+          "final": 0.15,
+          "max": 0.3
+        },
+        "aves_ponedora": {
+          "practical": 0.08,
+          "max": 0.2
+        },
+        "aves_codorniz": {
+          "cria": 0.3,
+          "recria": 0.3,
+          "postura": 0.3,
+          "inicial": 0.5,
+          "crec": 0.5,
+          "max": 0.5
+        },
+        "cerdos": {
+          "inicial": 0.1,
+          "crecimiento": 0.15,
+          "terminacion": 0.15,
+          "gestacion": 0.1,
+          "lactacion": 0.15
+        }
+      }
+    },
+    {
+      "id": "l_leucina",
+      "name": "L-Leucina",
+      "category": "aa",
+      "source": "Tabla 1.08",
+      "composition": {
+        "n": 10.68,
+        "pb_n_x_625": 66.74,
+        "digestibilidad_estd": 99.5
+      },
+      "energy": {
+        "eb": 6714,
+        "em_estd": 6680,
+        "en": 4837
+      },
+      "minerals": {},
+      "fattyAcids": {},
+      "aminoAcids": {
+        "leu_pura": 99,
+        "leu_dig_aves": 99.5,
+        "leu_dig_cerdos": 95.4
+      },
+      "recommendation": {
+        "aves_broiler": {
+          "inicial": 0.1,
+          "crecimiento": 0.15,
+          "final": 0.15,
+          "max": 0.3
+        },
+        "aves_ponedora": {
+          "practical": 0.08,
+          "max": 0.2
+        },
+        "cerdos": {
+          "inicial": 0.1,
+          "crecimiento": 0.15,
+          "terminacion": 0.15,
+          "gestacion": 0.1,
+          "lactacion": 0.15
+        }
+      }
+    },
+    {
+      "id": "l_histidina",
+      "name": "L-Histidina",
+      "category": "aa",
+      "source": "Tabla 1.08",
+      "composition": {
+        "n": 27.08,
+        "pb_n_x_625": 169.27,
+        "digestibilidad_estd": 99
+      },
+      "energy": {
+        "eb": 4036,
+        "em_estd": 3996,
+        "en": 2234
+      },
+      "minerals": {},
+      "fattyAcids": {},
+      "aminoAcids": {
+        "his_pura": 99,
+        "his_dig_aves": 99,
+        "his_dig_cerdos": 100
+      },
+      "recommendation": {
+        "aves_broiler": {
+          "inicial": 0.05,
+          "crecimiento": 0.08,
+          "final": 0.08,
+          "max": 0.15
+        },
+        "aves_ponedora": {
+          "practical": 0.05,
+          "max": 0.1
+        },
+        "aves_codorniz": {
+          "cria": 0.2,
+          "recria": 0.2,
+          "postura": 0.15,
+          "inicial": 0.3,
+          "crec": 0.3,
+          "max": 0.3
+        },
+        "cerdos": {
+          "inicial": 0.05,
+          "crecimiento": 0.08,
+          "terminacion": 0.08,
+          "gestacion": 0.05,
+          "lactacion": 0.08
+        }
+      }
+    },
+    {
+      "id": "silaje_maiz",
+      "name": "Silaje de Maíz (planta entera)",
+      "category": "forraj",
+      "source": "CQBAL 4.0 — referencia heredada, registro por verificar",
+      "forRuminants": true,
+      "composition": {
+        "ms": 32,
+        "pb": 7,
+        "ee": 2.5,
+        "fb": 24,
+        "fdn": 45,
+        "fda": 25,
+        "mm": 4.5
+      },
+      "energy": {
+        "ndt": 65,
+        "em_rum_mcal_kg": 2.55
+      },
+      "minerals": {
+        "ca_total": 0.28,
+        "p_total": 0.22,
+        "p_disponible": 0.15,
+        "na": 0.02,
+        "k": 1.1,
+        "mg": 0.18
+      },
+      "aminoAcids": {},
+      "fattyAcids": {
+        "linoleico": 1.1
+      },
+      "fieldSources": {
+        "base": "CQBAL 4.0 — referencia heredada; derivado, agrupamiento, región y N de observaciones aún no trazados"
+      },
+      "note": "Composición provisional heredada. Antes de usar como referencia profesional, confirmar en CQBAL el derivado exacto, región/agrupamiento, base de expresión y número de observaciones; no reemplaza análisis del alimento real.",
+      "recommendation": {
+        "rumiantes": {
+          "vacas": {
+            "practical": 50,
+            "max": 70
+          }
+        }
+      }
+    },
+    {
+      "id": "heno_alfalfa",
+      "name": "Heno de Alfalfa",
+      "category": "forraj",
+      "source": "CQBAL 4.0 — referencia heredada, registro por verificar",
+      "forRuminants": true,
+      "composition": {
+        "ms": 90,
+        "pb": 16,
+        "ee": 2,
+        "fb": 27,
+        "fdn": 45,
+        "fda": 35,
+        "mm": 10
+      },
+      "energy": {
+        "ndt": 58,
+        "em_rum_mcal_kg": 2.2
+      },
+      "minerals": {
+        "ca_total": 1.5,
+        "p_total": 0.24,
+        "p_disponible": 0.18,
+        "na": 0.05,
+        "k": 2.1,
+        "mg": 0.3
+      },
+      "aminoAcids": {},
+      "fattyAcids": {
+        "linoleico": 0.45
+      },
+      "fieldSources": {
+        "base": "CQBAL 4.0 — referencia heredada; derivado, agrupamiento, región y N de observaciones aún no trazados"
+      },
+      "note": "Composición provisional heredada. Antes de usar como referencia profesional, confirmar en CQBAL el derivado exacto, región/agrupamiento, base de expresión y número de observaciones; no reemplaza análisis del alimento real.",
+      "recommendation": {
+        "rumiantes": {
+          "vacas": {
+            "practical": 30,
+            "max": 50
+          }
+        }
+      }
+    },
+    {
+      "id": "heno_graminea",
+      "name": "Heno de Gramínea",
+      "category": "forraj",
+      "source": "CQBAL 4.0 — referencia heredada, registro por verificar",
+      "forRuminants": true,
+      "composition": {
+        "ms": 90,
+        "pb": 8,
+        "ee": 1.5,
+        "fb": 32,
+        "fdn": 70,
+        "fda": 40,
+        "mm": 6.5
+      },
+      "energy": {
+        "ndt": 52,
+        "em_rum_mcal_kg": 1.9
+      },
+      "minerals": {
+        "ca_total": 0.35,
+        "p_total": 0.18,
+        "p_disponible": 0.1,
+        "na": 0.02,
+        "k": 1.3,
+        "mg": 0.2
+      },
+      "aminoAcids": {},
+      "fattyAcids": {
+        "linoleico": 0.3
+      },
+      "fieldSources": {
+        "base": "CQBAL 4.0 — referencia heredada; derivado, agrupamiento, región y N de observaciones aún no trazados"
+      },
+      "note": "Composición provisional heredada. Antes de usar como referencia profesional, confirmar en CQBAL el derivado exacto, región/agrupamiento, base de expresión y número de observaciones; no reemplaza análisis del alimento real.",
+      "recommendation": {
+        "rumiantes": {
+          "vacas": {
+            "practical": 40,
+            "max": 80
+          }
+        }
+      }
+    },
+    {
+      "id": "pasto_brachiaria",
+      "name": "Pasto Brachiaria (verde)",
+      "category": "forraj",
+      "source": "CQBAL 4.0 — referencia heredada, registro por verificar",
+      "forRuminants": true,
+      "composition": {
+        "ms": 25,
+        "pb": 8,
+        "ee": 2,
+        "fb": 28,
+        "fdn": 70,
+        "fda": 38,
+        "mm": 8
+      },
+      "energy": {
+        "ndt": 55,
+        "em_rum_mcal_kg": 2
+      },
+      "minerals": {
+        "ca_total": 0.35,
+        "p_total": 0.2,
+        "p_disponible": 0.12,
+        "na": 0.02,
+        "k": 1.8,
+        "mg": 0.22
+      },
+      "aminoAcids": {},
+      "fattyAcids": {
+        "linoleico": 0.45
+      },
+      "fieldSources": {
+        "base": "CQBAL 4.0 — referencia heredada; derivado, agrupamiento, región y N de observaciones aún no trazados"
+      },
+      "note": "Composición provisional heredada. Antes de usar como referencia profesional, confirmar en CQBAL el derivado exacto, región/agrupamiento, base de expresión y número de observaciones; no reemplaza análisis del alimento real.",
+      "recommendation": {
+        "rumiantes": {
+          "vacas": {
+            "practical": 60,
+            "max": 100
+          }
+        }
+      }
+    },
+    {
+      "id": "urea_agricola",
+      "name": "Urea Agrícola (45% N)",
+      "category": "aditivo",
+      "source": "CQBAL 4.0 (referencia heredada)",
+      "forRuminants": true,
+      "composition": {
+        "ms": 99,
+        "pb_n_x_625": 281,
+        "n": 45,
+        "ee": 0,
+        "fdn": 0,
+        "fda": 0,
+        "pdr_pb": 99,
+        "pef": 0
+      },
+      "energy": {
+        "ndt": 0,
+        "ndt2": 0,
+        "ed_rum_mcal_kg": 0,
+        "em_rum_mcal_kg": 0
+      },
+      "minerals": {
+        "ca_total": 0,
+        "p_total": 0,
+        "mg": 0,
+        "na": 0,
+        "k": 0,
+        "s": 0,
+        "cl": 0
+      },
+      "aminoAcids": {},
+      "fattyAcids": {},
+      "fieldSources": {
+        "base": "CQBAL 4.0 (referencia heredada; la MS debe verificarse con etiqueta o análisis)",
+        "pb_n_x_625": "Cálculo N × 6,25 a partir de 45 % N; Penn State Extension 2025",
+        "pdr": "INTA EEA Balcarce 2002 — urea granulada (PDR 99 % de la PB)",
+        "safety": "Penn State Extension 2025 y University of Maryland Extension — guardarraíl de seguridad, no requerimiento BR-CORTE"
+      },
+      "note": "PB equivalente = N × 6,25 (281 %), valor respaldado por Penn State Extension 2025. Los ceros de energía, fibra, grasa y minerales son estructurales para urea pura, no valores analíticos. PDR 99 % de la PB según INTA 2002. Límite de seguridad conservador: ≤1 % de la MS total y ≤1/3 de la PB mínima; no es una restricción de BR-CORTE. No habilitada en terneros de 100–150 kg en esta versión.",
+      "recommendation": {
+        "rumiantes": {
+          "vacas": {
+            "practical": 0.5,
+            "max": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "nucleo_rumiantes",
+      "name": "Núcleo Mineral Rumiantes",
+      "category": "aditivo",
+      "source": "Tabla 1.10",
+      "forRuminants": true,
+      "composition": {
+        "ms": 98,
+        "ca_total": 18,
+        "p_total": 8,
+        "p_disponible": 8,
+        "mm": 80
+      },
+      "energy": {},
+      "minerals": {
+        "ca_total": 18,
+        "p_total": 8,
+        "p_disponible": 8,
+        "na": 6,
+        "mg": 3,
+        "zn_mg_kg": 3000,
+        "cu_mg_kg": 1500
+      },
+      "aminoAcids": {},
+      "fattyAcids": {},
+      "recommendation": {
+        "rumiantes": {
+          "vacas": {
+            "practical": 2,
+            "max": 4
+          }
+        }
+      }
+    },
+    {
+      "id": "alfalfa_verde",
+      "name": "Alfalfa verde",
+      "category": "forraj",
+      "source": "BR-CORTE 2023 T4.6 (+ Anrique 2014 / INTA 2002)",
+      "forRuminants": true,
+      "composition": {
+        "ms": 25.3,
+        "mo": 90.62,
+        "mm": 9.38,
+        "pb": 20.1,
+        "ee": 3.7,
+        "cnf": 26.08,
+        "fdn": 39.87,
+        "fda": 26.63,
+        "lig": 7.47,
+        "pida": 1.69,
+        "pidn": 4.99,
+        "pdr_pb": 60,
+        "pef": 1
+      },
+      "energy": {
+        "ndt": 60.1,
+        "ndt2": 62.2,
+        "ed_rum_mcal_kg": 2.86,
+        "em_rum_mcal_kg": 2.39
+      },
+      "minerals": {
+        "ca_total": 1.2,
+        "p_total": 0.6,
+        "mg": null,
+        "na": null,
+        "k": null,
+        "s": null,
+        "cl": null
+      },
+      "aminoAcids": {},
+      "fattyAcids": {},
+      "recommendation": {
+        "rumiantes": {}
+      },
+      "fieldSources": {
+        "base": "BR-CORTE 2023 Tabla 4.6",
+        "minerales": "INTA EEA Balcarce 2002 — pastura base alfalfa, ene-mar (Ca, P)",
+        "pdr": "INTA EEA Balcarce 2002 — pastura base alfalfa, ene-mar (% de la PB)",
+        "pef": "Factor por tipo físico (forraje verde / largo), criterio Mertens 1997 — estimación editable"
+      },
+      "note": "BR-CORTE 2023 Tabla 4.6 publica PB = 90,97 % (errata evidente). PB cargada como null: editala con tu análisis.",
+      "estimatedFields": [
+        "pb"
+      ],
+      "auditNote": "Valores completados o corregidos con tablas internacionales (NRC / NASEM / FEDNA / INRA). Editables manualmente."
+    },
+    {
+      "id": "avena_negra_verde",
+      "name": "Avena negra verde",
+      "category": "forraj",
+      "source": "BR-CORTE 2023 T4.6 (+ Anrique 2014 / INTA 2002)",
+      "forRuminants": true,
+      "composition": {
+        "ms": 19.43,
+        "mo": 90.45,
+        "mm": 9.55,
+        "pb": 18.78,
+        "ee": 3.22,
+        "cnf": 21.83,
+        "fdn": 46.62,
+        "fda": 27.41,
+        "lig": 4.06,
+        "pida": 0.72,
+        "pidn": 5.28,
+        "pdr_pb": 80,
+        "pef": 1
+      },
+      "energy": {
+        "ndt": 60.9,
+        "ndt2": 60.5,
+        "ed_rum_mcal_kg": 2.75,
+        "em_rum_mcal_kg": 2.29
+      },
+      "minerals": {
+        "ca_total": 0.3,
+        "p_total": 0.4,
+        "mg": null,
+        "na": null,
+        "k": null,
+        "s": null,
+        "cl": null
+      },
+      "aminoAcids": {},
+      "fattyAcids": {},
+      "recommendation": {
+        "rumiantes": {}
+      },
+      "fieldSources": {
+        "base": "BR-CORTE 2023 Tabla 4.6",
+        "minerales": "INTA EEA Balcarce 2002 — verdeo de avena, 1er corte (Ca, P)",
+        "pdr": "INTA EEA Balcarce 2002 — verdeo de avena, 1er corte (% de la PB)",
+        "pef": "Factor por tipo físico (forraje verde / largo), criterio Mertens 1997 — estimación editable"
+      }
+    },
+    {
+      "id": "brizantha_0_30",
+      "name": "Brachiaria brizantha verde (0-30 d)",
+      "category": "forraj",
+      "source": "BR-CORTE 2023 T4.6 (+ Anrique 2014 / INTA 2002)",
+      "forRuminants": true,
+      "composition": {
+        "ms": 17.15,
+        "mo": 89.98,
+        "mm": 10.02,
+        "pb": 12.32,
+        "ee": 1.2,
+        "cnf": 15.28,
+        "fdn": 61.18,
+        "fda": 34.68,
+        "lig": 4.44,
+        "pida": 2.55,
+        "pidn": 3,
+        "pdr_pb": 65,
+        "pef": 1
+      },
+      "energy": {
+        "ndt": 54.7,
+        "ndt2": 55.5,
+        "ed_rum_mcal_kg": 2.47,
+        "em_rum_mcal_kg": 2.02
+      },
+      "minerals": {
+        "ca_total": 0.39,
+        "p_total": 0.21,
+        "mg": null,
+        "na": null,
+        "k": null,
+        "s": null,
+        "cl": null
+      },
+      "aminoAcids": {},
+      "fattyAcids": {},
+      "recommendation": {
+        "rumiantes": {}
+      },
+      "fieldSources": {
+        "base": "BR-CORTE 2023 Tabla 4.6",
+        "pef": "Factor por tipo físico (forraje verde / largo), criterio Mertens 1997 — estimación editable"
+      },
+      "estimatedFields": [
+        "pdr_pb",
+        "ca_total",
+        "p_total"
+      ],
+      "auditNote": "Valores completados o corregidos con tablas internacionales (NRC / NASEM / FEDNA / INRA). Editables manualmente."
+    },
+    {
+      "id": "brizantha_91_120",
+      "name": "Brachiaria brizantha verde (91-120 d)",
+      "category": "forraj",
+      "source": "BR-CORTE 2023 T4.6 (+ Anrique 2014 / INTA 2002)",
+      "forRuminants": true,
+      "composition": {
+        "ms": 27.72,
+        "mo": 92.3,
+        "mm": 7.7,
+        "pb": 4.8,
+        "ee": 1.16,
+        "cnf": 10.87,
+        "fdn": 75.47,
+        "fda": 42.87,
+        "lig": 6.41,
+        "pida": 1.59,
+        "pidn": 3.87,
+        "pdr_pb": 58,
+        "pef": 1
+      },
+      "energy": {
+        "ndt": 49.4,
+        "ndt2": 54,
+        "ed_rum_mcal_kg": 2.3,
+        "em_rum_mcal_kg": 1.88
+      },
+      "minerals": {
+        "ca_total": 0.33,
+        "p_total": 0.14,
+        "mg": null,
+        "na": null,
+        "k": null,
+        "s": null,
+        "cl": null
+      },
+      "aminoAcids": {},
+      "fattyAcids": {},
+      "recommendation": {
+        "rumiantes": {}
+      },
+      "fieldSources": {
+        "base": "BR-CORTE 2023 Tabla 4.6",
+        "pef": "Factor por tipo físico (forraje verde / largo), criterio Mertens 1997 — estimación editable"
+      },
+      "estimatedFields": [
+        "pdr_pb",
+        "ca_total",
+        "p_total"
+      ],
+      "auditNote": "Valores completados o corregidos con tablas internacionales (NRC / NASEM / FEDNA / INRA). Editables manualmente."
+    },
+    {
+      "id": "decumbens_31_45",
+      "name": "Brachiaria decumbens verde (31-45 d)",
+      "category": "forraj",
+      "source": "BR-CORTE 2023 T4.6 (+ Anrique 2014 / INTA 2002)",
+      "forRuminants": true,
+      "composition": {
+        "ms": 22.39,
+        "mo": 90.33,
+        "mm": 9.67,
+        "pb": 11.66,
+        "ee": 1.79,
+        "cnf": 21.48,
+        "fdn": 55.4,
+        "fda": 28.19,
+        "lig": 3.82,
+        "pida": 0.9,
+        "pidn": 5.14,
+        "pdr_pb": 62,
+        "pef": 1
+      },
+      "energy": {
+        "ndt": 57.1,
+        "ndt2": 58.2,
+        "ed_rum_mcal_kg": 2.56,
+        "em_rum_mcal_kg": 2.12
+      },
+      "minerals": {
+        "ca_total": 0.38,
+        "p_total": 0.19,
+        "mg": null,
+        "na": null,
+        "k": null,
+        "s": null,
+        "cl": null
+      },
+      "aminoAcids": {},
+      "fattyAcids": {},
+      "recommendation": {
+        "rumiantes": {}
+      },
+      "fieldSources": {
+        "base": "BR-CORTE 2023 Tabla 4.6",
+        "pef": "Factor por tipo físico (forraje verde / largo), criterio Mertens 1997 — estimación editable"
+      },
+      "estimatedFields": [
+        "pdr_pb",
+        "ca_total",
+        "p_total"
+      ],
+      "auditNote": "Valores completados o corregidos con tablas internacionales (NRC / NASEM / FEDNA / INRA). Editables manualmente."
+    },
+    {
+      "id": "decumbens_46_60",
+      "name": "Brachiaria decumbens verde (46-60 d)",
+      "category": "forraj",
+      "source": "BR-CORTE 2023 T4.6 (+ Anrique 2014 / INTA 2002)",
+      "forRuminants": true,
+      "composition": {
+        "ms": 27.14,
+        "mo": 91.04,
+        "mm": 8.96,
+        "pb": 9.39,
+        "ee": 2.23,
+        "cnf": 19.84,
+        "fdn": 59.58,
+        "fda": 36.76,
+        "lig": 5.18,
+        "pida": 2.28,
+        "pidn": 3.38,
+        "pdr_pb": 60,
+        "pef": 1
+      },
+      "energy": {
+        "ndt": 56,
+        "ndt2": 56.8,
+        "ed_rum_mcal_kg": 2.48,
+        "em_rum_mcal_kg": 2.04
+      },
+      "minerals": {
+        "ca_total": 0.35,
+        "p_total": 0.16,
+        "mg": null,
+        "na": null,
+        "k": null,
+        "s": null,
+        "cl": null
+      },
+      "aminoAcids": {},
+      "fattyAcids": {},
+      "recommendation": {
+        "rumiantes": {}
+      },
+      "fieldSources": {
+        "base": "BR-CORTE 2023 Tabla 4.6",
+        "pef": "Factor por tipo físico (forraje verde / largo), criterio Mertens 1997 — estimación editable"
+      },
+      "estimatedFields": [
+        "pdr_pb",
+        "ca_total",
+        "p_total"
+      ],
+      "auditNote": "Valores completados o corregidos con tablas internacionales (NRC / NASEM / FEDNA / INRA). Editables manualmente."
+    },
+    {
+      "id": "cana_azucar",
+      "name": "Caña de azúcar (picada)",
+      "category": "forraj",
+      "source": "BR-CORTE 2023 T4.6 (+ Anrique 2014 / INTA 2002)",
+      "forRuminants": true,
+      "composition": {
+        "ms": 28.77,
+        "mo": 96.55,
+        "mm": 3.45,
+        "pb": 2.76,
+        "ee": 1.34,
+        "cnf": 42.72,
+        "fdn": 49.73,
+        "fda": 33.52,
+        "lig": 5.86,
+        "pida": 0.12,
+        "pidn": 0.46,
+        "pdr_pb": 64,
+        "pef": 1
+      },
+      "energy": {
+        "ndt": 63.1,
+        "ndt2": 63,
+        "ed_rum_mcal_kg": 2.66,
+        "em_rum_mcal_kg": 2.21
+      },
+      "minerals": {
+        "ca_total": 0.26,
+        "p_total": 0.08,
+        "mg": null,
+        "na": null,
+        "k": null,
+        "s": null,
+        "cl": null
+      },
+      "aminoAcids": {},
+      "fattyAcids": {},
+      "recommendation": {
+        "rumiantes": {}
+      },
+      "fieldSources": {
+        "base": "BR-CORTE 2023 Tabla 4.6",
+        "pef": "Factor por tipo físico (forraje verde / largo), criterio Mertens 1997 — estimación editable"
+      },
+      "estimatedFields": [
+        "pdr_pb",
+        "ca_total",
+        "p_total"
+      ],
+      "auditNote": "Valores completados o corregidos con tablas internacionales (NRC / NASEM / FEDNA / INRA). Editables manualmente."
+    },
+    {
+      "id": "coastcross_verde",
+      "name": "Coast-cross verde",
+      "category": "forraj",
+      "source": "BR-CORTE 2023 T4.6 (+ Anrique 2014 / INTA 2002)",
+      "forRuminants": true,
+      "composition": {
+        "ms": 32.62,
+        "mo": 91.49,
+        "mm": 8.51,
+        "pb": 12.03,
+        "ee": 2.5,
+        "cnf": 7.73,
+        "fdn": 69.23,
+        "fda": 35.78,
+        "lig": 6.13,
+        "pida": 1.93,
+        "pidn": 5.81,
+        "pdr_pb": 65,
+        "pef": 1
+      },
+      "energy": {
+        "ndt": 51.8,
+        "ndt2": 56.7,
+        "ed_rum_mcal_kg": 2.51,
+        "em_rum_mcal_kg": 2.07
+      },
+      "minerals": {
+        "ca_total": 0.42,
+        "p_total": 0.24,
+        "mg": null,
+        "na": null,
+        "k": null,
+        "s": null,
+        "cl": null
+      },
+      "aminoAcids": {},
+      "fattyAcids": {},
+      "recommendation": {
+        "rumiantes": {}
+      },
+      "fieldSources": {
+        "base": "BR-CORTE 2023 Tabla 4.6",
+        "pef": "Factor por tipo físico (forraje verde / largo), criterio Mertens 1997 — estimación editable"
+      },
+      "estimatedFields": [
+        "pdr_pb",
+        "ca_total",
+        "p_total"
+      ],
+      "auditNote": "Valores completados o corregidos con tablas internacionales (NRC / NASEM / FEDNA / INRA). Editables manualmente."
+    },
+    {
+      "id": "elefante_camerun",
+      "name": "Pasto elefante Camerún (61-90 d)",
+      "category": "forraj",
+      "source": "BR-CORTE 2023 T4.6 (+ Anrique 2014 / INTA 2002)",
+      "forRuminants": true,
+      "composition": {
+        "ms": 16.68,
+        "mo": 90.22,
+        "mm": 9.78,
+        "pb": 8.89,
+        "ee": 2.41,
+        "cnf": 10.85,
+        "fdn": 68.07,
+        "fda": 43.91,
+        "lig": 7.1,
+        "pida": 0.97,
+        "pidn": 2.56,
+        "pdr_pb": 68,
+        "pef": 1
+      },
+      "energy": {
+        "ndt": 50.4,
+        "ndt2": 53.4,
+        "ed_rum_mcal_kg": 2.33,
+        "em_rum_mcal_kg": 1.9
+      },
+      "minerals": {
+        "ca_total": 0.36,
+        "p_total": 0.22,
+        "mg": null,
+        "na": null,
+        "k": null,
+        "s": null,
+        "cl": null
+      },
+      "aminoAcids": {},
+      "fattyAcids": {},
+      "recommendation": {
+        "rumiantes": {}
+      },
+      "fieldSources": {
+        "base": "BR-CORTE 2023 Tabla 4.6",
+        "pef": "Factor por tipo físico (forraje verde / largo), criterio Mertens 1997 — estimación editable"
+      },
+      "estimatedFields": [
+        "pdr_pb",
+        "ca_total",
+        "p_total"
+      ],
+      "auditNote": "Valores completados o corregidos con tablas internacionales (NRC / NASEM / FEDNA / INRA). Editables manualmente."
+    },
+    {
+      "id": "tifton85_verde",
+      "name": "Tifton 85 verde",
+      "category": "forraj",
+      "source": "BR-CORTE 2023 T4.6 (+ Anrique 2014 / INTA 2002)",
+      "forRuminants": true,
+      "composition": {
+        "ms": 26.96,
+        "mo": 90.91,
+        "mm": 9.09,
+        "pb": 12.91,
+        "ee": 2,
+        "cnf": 10.68,
+        "fdn": 65.32,
+        "fda": 36.91,
+        "lig": 7.49,
+        "pida": 3.75,
+        "pidn": 6.81,
+        "pdr_pb": 63,
+        "pef": 1
+      },
+      "energy": {
+        "ndt": 51,
+        "ndt2": 55.5,
+        "ed_rum_mcal_kg": 2.47,
+        "em_rum_mcal_kg": 2.03
+      },
+      "minerals": {
+        "ca_total": 0.44,
+        "p_total": 0.26,
+        "mg": null,
+        "na": null,
+        "k": null,
+        "s": null,
+        "cl": null
+      },
+      "aminoAcids": {},
+      "fattyAcids": {},
+      "recommendation": {
+        "rumiantes": {}
+      },
+      "fieldSources": {
+        "base": "BR-CORTE 2023 Tabla 4.6",
+        "pef": "Factor por tipo físico (forraje verde / largo), criterio Mertens 1997 — estimación editable"
+      },
+      "estimatedFields": [
+        "pdr_pb",
+        "ca_total",
+        "p_total"
+      ],
+      "auditNote": "Valores completados o corregidos con tablas internacionales (NRC / NASEM / FEDNA / INRA). Editables manualmente."
+    },
+    {
+      "id": "tanzania_verde",
+      "name": "Pasto Tanzania verde",
+      "category": "forraj",
+      "source": "BR-CORTE 2023 T4.6 (+ Anrique 2014 / INTA 2002)",
+      "forRuminants": true,
+      "composition": {
+        "ms": 23.31,
+        "mo": 88.63,
+        "mm": 11.37,
+        "pb": 9.45,
+        "ee": 2.53,
+        "cnf": 7.59,
+        "fdn": 69.06,
+        "fda": 41.58,
+        "lig": 5.89,
+        "pida": 1.31,
+        "pidn": 3.3,
+        "pdr_pb": 66,
+        "pef": 1
+      },
+      "energy": {
+        "ndt": 50.1,
+        "ndt2": 52.7,
+        "ed_rum_mcal_kg": 2.31,
+        "em_rum_mcal_kg": 1.88
+      },
+      "minerals": {
+        "ca_total": 0.43,
+        "p_total": 0.23,
+        "mg": null,
+        "na": null,
+        "k": null,
+        "s": null,
+        "cl": null
+      },
+      "aminoAcids": {},
+      "fattyAcids": {},
+      "recommendation": {
+        "rumiantes": {}
+      },
+      "fieldSources": {
+        "base": "BR-CORTE 2023 Tabla 4.6",
+        "pef": "Factor por tipo físico (forraje verde / largo), criterio Mertens 1997 — estimación editable"
+      },
+      "estimatedFields": [
+        "pdr_pb",
+        "ca_total",
+        "p_total"
+      ],
+      "auditNote": "Valores completados o corregidos con tablas internacionales (NRC / NASEM / FEDNA / INRA). Editables manualmente."
+    },
+    {
+      "id": "palma_forrajera",
+      "name": "Palma forrajera (cactus)",
+      "category": "forraj",
+      "source": "BR-CORTE 2023 T4.6 (+ Anrique 2014 / INTA 2002)",
+      "forRuminants": true,
+      "composition": {
+        "ms": 11.3,
+        "mo": 88.04,
+        "mm": 11.96,
+        "pb": 4.24,
+        "ee": 1.8,
+        "cnf": 52.92,
+        "fdn": 29.08,
+        "fda": 18.61,
+        "lig": 4.93,
+        "pida": 0.82,
+        "pidn": 1.4,
+        "pdr_pb": 70,
+        "pef": 1
+      },
+      "energy": {
+        "ndt": 62.8,
+        "ndt2": 63.2,
+        "ed_rum_mcal_kg": 2.68,
+        "em_rum_mcal_kg": 2.23
+      },
+      "minerals": {
+        "ca_total": 2.15,
+        "p_total": 0.13,
+        "mg": null,
+        "na": null,
+        "k": null,
+        "s": null,
+        "cl": null
+      },
+      "aminoAcids": {},
+      "fattyAcids": {},
+      "recommendation": {
+        "rumiantes": {}
+      },
+      "fieldSources": {
+        "base": "BR-CORTE 2023 Tabla 4.6",
+        "pef": "Factor por tipo físico (forraje verde / largo), criterio Mertens 1997 — estimación editable"
+      },
+      "estimatedFields": [
+        "pdr_pb",
+        "ca_total",
+        "p_total"
+      ],
+      "auditNote": "Valores completados o corregidos con tablas internacionales (NRC / NASEM / FEDNA / INRA). Editables manualmente."
+    },
+    {
+      "id": "heno_alfalfa_brc",
+      "name": "Heno de alfalfa (BR-CORTE)",
+      "category": "forraj",
+      "source": "BR-CORTE 2023 T4.7 (+ Anrique 2014 / INTA 2002)",
+      "forRuminants": true,
+      "composition": {
+        "ms": 89.32,
+        "mo": 88.38,
+        "mm": 11.62,
+        "pb": 18.77,
+        "ee": 2.85,
+        "cnf": 23.77,
+        "fdn": 42.99,
+        "fda": 37.52,
+        "lig": 9.74,
+        "pida": 2.14,
+        "pidn": 3.94,
+        "pdr_pb": 75,
+        "pef": 1
+      },
+      "energy": {
+        "ndt": 54,
+        "ndt2": 55.1,
+        "ed_rum_mcal_kg": 2.53,
+        "em_rum_mcal_kg": 2.09
+      },
+      "minerals": {
+        "ca_total": 0.47,
+        "p_total": 0.25,
+        "mg": 0.6,
+        "na": null,
+        "k": null,
+        "s": null,
+        "cl": null
+      },
+      "aminoAcids": {},
+      "fattyAcids": {},
+      "recommendation": {
+        "rumiantes": {}
+      },
+      "fieldSources": {
+        "base": "BR-CORTE 2023 Tabla 4.7",
+        "minerales": "Anrique et al. 2014 (Chile) — \"Alfalfa, heno de (PC > 15%)\" (Ca, P, Mg)",
+        "pdr": "INTA EEA Balcarce 2002 — fardo de alfalfa (17 % PB) (% de la PB)",
+        "pef": "Factor por tipo físico (heno largo), criterio Mertens 1997 — estimación editable"
+      }
+    },
+    {
+      "id": "heno_avena",
+      "name": "Heno de avena",
+      "category": "forraj",
+      "source": "BR-CORTE 2023 T4.7 (+ Anrique 2014 / INTA 2002)",
+      "forRuminants": true,
+      "composition": {
+        "ms": 87.42,
+        "mo": 91.82,
+        "mm": 8.18,
+        "pb": 11.96,
+        "ee": 1.77,
+        "cnf": 27.93,
+        "fdn": 50.16,
+        "fda": 41.13,
+        "lig": 7.04,
+        "pida": 2.15,
+        "pidn": 3.63,
+        "pdr_pb": 45,
+        "pef": 1
+      },
+      "energy": {
+        "ndt": 56.8,
+        "ndt2": 56.2,
+        "ed_rum_mcal_kg": 2.49,
+        "em_rum_mcal_kg": 2.05
+      },
+      "minerals": {
+        "ca_total": 0.32,
+        "p_total": 0.23,
+        "mg": null,
+        "na": null,
+        "k": null,
+        "s": null,
+        "cl": null
+      },
+      "aminoAcids": {},
+      "fattyAcids": {},
+      "recommendation": {
+        "rumiantes": {}
+      },
+      "fieldSources": {
+        "base": "BR-CORTE 2023 Tabla 4.7",
+        "minerales": "Anrique et al. 2014 (Chile) — \"Avena verde, heno de\" (Ca, P, Mg)",
+        "pdr": "INTA EEA Balcarce 2002 — fardo de avena, grano lechoso (% de la PB)",
+        "pef": "Factor por tipo físico (heno largo), criterio Mertens 1997 — estimación editable"
+      },
+      "estimatedFields": [
+        "ca_total",
+        "p_total"
+      ],
+      "auditNote": "Valores completados o corregidos con tablas internacionales (NRC / NASEM / FEDNA / INRA). Editables manualmente."
+    },
+    {
+      "id": "heno_brizantha",
+      "name": "Heno de Brachiaria brizantha",
+      "category": "forraj",
+      "source": "BR-CORTE 2023 T4.7 (+ Anrique 2014 / INTA 2002)",
+      "forRuminants": true,
+      "composition": {
+        "ms": 87.95,
+        "mo": 93.3,
+        "mm": 6.7,
+        "pb": 4.13,
+        "ee": 1.22,
+        "cnf": 8.82,
+        "fdn": 79.13,
+        "fda": 49.59,
+        "lig": 7.26,
+        "pida": 0.36,
+        "pidn": 0.58,
+        "pdr_pb": 56,
+        "pef": 1
+      },
+      "energy": {
+        "ndt": 49.2,
+        "ndt2": 53.7,
+        "ed_rum_mcal_kg": 2.29,
+        "em_rum_mcal_kg": 1.86
+      },
+      "minerals": {
+        "ca_total": 0.34,
+        "p_total": 0.16,
+        "mg": null,
+        "na": null,
+        "k": null,
+        "s": null,
+        "cl": null
+      },
+      "aminoAcids": {},
+      "fattyAcids": {},
+      "recommendation": {
+        "rumiantes": {}
+      },
+      "fieldSources": {
+        "base": "BR-CORTE 2023 Tabla 4.7",
+        "pef": "Factor por tipo físico (heno largo), criterio Mertens 1997 — estimación editable"
+      },
+      "estimatedFields": [
+        "pdr_pb",
+        "ca_total",
+        "p_total"
+      ],
+      "auditNote": "Valores completados o corregidos con tablas internacionales (NRC / NASEM / FEDNA / INRA). Editables manualmente."
+    },
+    {
+      "id": "heno_decumbens",
+      "name": "Heno de Brachiaria decumbens",
+      "category": "forraj",
+      "source": "BR-CORTE 2023 T4.7 (+ Anrique 2014 / INTA 2002)",
+      "forRuminants": true,
+      "composition": {
+        "ms": 88.68,
+        "mo": 93.26,
+        "mm": 6.74,
+        "pb": 6.64,
+        "ee": 1.77,
+        "cnf": 6.64,
+        "fdn": 78.21,
+        "fda": 46.52,
+        "lig": 6.82,
+        "pida": 0.8,
+        "pidn": 3.83,
+        "pdr_pb": 55,
+        "pef": 1
+      },
+      "energy": {
+        "ndt": 49.3,
+        "ndt2": 54.2,
+        "ed_rum_mcal_kg": 2.33,
+        "em_rum_mcal_kg": 1.9
+      },
+      "minerals": {
+        "ca_total": 0.33,
+        "p_total": 0.15,
+        "mg": null,
+        "na": null,
+        "k": null,
+        "s": null,
+        "cl": null
+      },
+      "aminoAcids": {},
+      "fattyAcids": {},
+      "recommendation": {
+        "rumiantes": {}
+      },
+      "fieldSources": {
+        "base": "BR-CORTE 2023 Tabla 4.7",
+        "pef": "Factor por tipo físico (heno largo), criterio Mertens 1997 — estimación editable"
+      },
+      "estimatedFields": [
+        "pdr_pb",
+        "ca_total",
+        "p_total"
+      ],
+      "auditNote": "Valores completados o corregidos con tablas internacionales (NRC / NASEM / FEDNA / INRA). Editables manualmente."
+    },
+    {
+      "id": "heno_coastcross",
+      "name": "Heno de Coast-cross",
+      "category": "forraj",
+      "source": "BR-CORTE 2023 T4.7 (+ Anrique 2014 / INTA 2002)",
+      "forRuminants": true,
+      "composition": {
+        "ms": 88.9,
+        "mo": 92.91,
+        "mm": 7.09,
+        "pb": 8.57,
+        "ee": 1.48,
+        "cnf": 10.14,
+        "fdn": 72.72,
+        "fda": 40.59,
+        "lig": 6.05,
+        "pida": 1.75,
+        "pidn": 3.45,
+        "pdr_pb": 58,
+        "pef": 1
+      },
+      "energy": {
+        "ndt": 51.8,
+        "ndt2": 55.8,
+        "ed_rum_mcal_kg": 2.43,
+        "em_rum_mcal_kg": 1.99
+      },
+      "minerals": {
+        "ca_total": 0.4,
+        "p_total": 0.22,
+        "mg": null,
+        "na": null,
+        "k": null,
+        "s": null,
+        "cl": null
+      },
+      "aminoAcids": {},
+      "fattyAcids": {},
+      "recommendation": {
+        "rumiantes": {}
+      },
+      "fieldSources": {
+        "base": "BR-CORTE 2023 Tabla 4.7",
+        "pef": "Factor por tipo físico (heno largo), criterio Mertens 1997 — estimación editable"
+      },
+      "estimatedFields": [
+        "pdr_pb",
+        "ca_total",
+        "p_total"
+      ],
+      "auditNote": "Valores completados o corregidos con tablas internacionales (NRC / NASEM / FEDNA / INRA). Editables manualmente."
+    },
+    {
+      "id": "heno_tifton85",
+      "name": "Heno de Tifton 85",
+      "category": "forraj",
+      "source": "BR-CORTE 2023 T4.7 (+ Anrique 2014 / INTA 2002)",
+      "forRuminants": true,
+      "composition": {
+        "ms": 88.94,
+        "mo": 92.2,
+        "mm": 7.8,
+        "pb": 9.69,
+        "ee": 1.55,
+        "cnf": 9.92,
+        "fdn": 71.04,
+        "fda": 38.72,
+        "lig": 6.13,
+        "pida": 1.16,
+        "pidn": 4.74,
+        "pdr_pb": 57,
+        "pef": 1
+      },
+      "energy": {
+        "ndt": 51,
+        "ndt2": 55.4,
+        "ed_rum_mcal_kg": 2.42,
+        "em_rum_mcal_kg": 1.98
+      },
+      "minerals": {
+        "ca_total": 0.41,
+        "p_total": 0.24,
+        "mg": null,
+        "na": null,
+        "k": null,
+        "s": null,
+        "cl": null
+      },
+      "aminoAcids": {},
+      "fattyAcids": {},
+      "recommendation": {
+        "rumiantes": {}
+      },
+      "fieldSources": {
+        "base": "BR-CORTE 2023 Tabla 4.7",
+        "pef": "Factor por tipo físico (heno largo), criterio Mertens 1997 — estimación editable"
+      },
+      "estimatedFields": [
+        "pdr_pb",
+        "ca_total",
+        "p_total"
+      ],
+      "auditNote": "Valores completados o corregidos con tablas internacionales (NRC / NASEM / FEDNA / INRA). Editables manualmente."
+    },
+    {
+      "id": "silaje_cana",
+      "name": "Silaje de caña de azúcar",
+      "category": "forraj",
+      "source": "BR-CORTE 2023 T4.7 (+ Anrique 2014 / INTA 2002)",
+      "forRuminants": true,
+      "composition": {
+        "ms": 26.12,
+        "mo": 95.14,
+        "mm": 4.86,
+        "pb": 3.77,
+        "ee": 1.71,
+        "cnf": 27.64,
+        "fdn": 62.02,
+        "fda": 43.03,
+        "lig": 8.13,
+        "pida": 0.38,
+        "pidn": 0.61,
+        "pdr_pb": 66,
+        "pef": 0.85
+      },
+      "energy": {
+        "ndt": 55.5,
+        "ndt2": 58,
+        "ed_rum_mcal_kg": 2.46,
+        "em_rum_mcal_kg": 2.03
+      },
+      "minerals": {
+        "ca_total": 0.28,
+        "p_total": 0.09,
+        "mg": null,
+        "na": null,
+        "k": null,
+        "s": null,
+        "cl": null
+      },
+      "aminoAcids": {},
+      "fattyAcids": {},
+      "recommendation": {
+        "rumiantes": {}
+      },
+      "fieldSources": {
+        "base": "BR-CORTE 2023 Tabla 4.7",
+        "pef": "Factor por tipo físico (ensilaje / pre-secado, picado normal), criterio Mertens 1997 — estimación editable"
+      },
+      "estimatedFields": [
+        "pdr_pb",
+        "ca_total",
+        "p_total"
+      ],
+      "auditNote": "Valores completados o corregidos con tablas internacionales (NRC / NASEM / FEDNA / INRA). Editables manualmente."
+    },
+    {
+      "id": "silaje_elefante",
+      "name": "Silaje de pasto elefante",
+      "category": "forraj",
+      "source": "BR-CORTE 2023 T4.7 (+ Anrique 2014 / INTA 2002)",
+      "forRuminants": true,
+      "composition": {
+        "ms": 27.7,
+        "mo": 90.29,
+        "mm": 9.71,
+        "pb": 5.47,
+        "ee": 2.23,
+        "cnf": 15.32,
+        "fdn": 67.27,
+        "fda": 48.71,
+        "lig": 7.47,
+        "pida": 0.76,
+        "pidn": 1.19,
+        "pdr_pb": 70,
+        "pef": 0.85
+      },
+      "energy": {
+        "ndt": 50.5,
+        "ndt2": 52.5,
+        "ed_rum_mcal_kg": 2.25,
+        "em_rum_mcal_kg": 1.83
+      },
+      "minerals": {
+        "ca_total": 0.38,
+        "p_total": 0.2,
+        "mg": null,
+        "na": null,
+        "k": null,
+        "s": null,
+        "cl": null
+      },
+      "aminoAcids": {},
+      "fattyAcids": {},
+      "recommendation": {
+        "rumiantes": {}
+      },
+      "fieldSources": {
+        "base": "BR-CORTE 2023 Tabla 4.7",
+        "pef": "Factor por tipo físico (ensilaje / pre-secado, picado normal), criterio Mertens 1997 — estimación editable"
+      },
+      "estimatedFields": [
+        "pdr_pb",
+        "ca_total",
+        "p_total"
+      ],
+      "auditNote": "Valores completados o corregidos con tablas internacionales (NRC / NASEM / FEDNA / INRA). Editables manualmente."
+    },
+    {
+      "id": "silaje_maiz_brc",
+      "name": "Silaje de maíz (BR-CORTE)",
+      "category": "forraj",
+      "source": "BR-CORTE 2023 T4.7 (+ Anrique 2014 / INTA 2002)",
+      "forRuminants": true,
+      "composition": {
+        "ms": 31.11,
+        "mo": 94.23,
+        "mm": 5.77,
+        "pb": 7.24,
+        "ee": 2.84,
+        "cnf": 33.81,
+        "fdn": 50.34,
+        "fda": 30.26,
+        "lig": 4.87,
+        "pida": 0.87,
+        "pidn": 1.31,
+        "pdr_pb": 75,
+        "pef": 0.85
+      },
+      "energy": {
+        "ndt": 63.3,
+        "ndt2": 63.2,
+        "ed_rum_mcal_kg": 2.72,
+        "em_rum_mcal_kg": 2.27
+      },
+      "minerals": {
+        "ca_total": 0.4,
+        "p_total": 0.2,
+        "mg": null,
+        "na": null,
+        "k": null,
+        "s": null,
+        "cl": null
+      },
+      "aminoAcids": {},
+      "fattyAcids": {},
+      "recommendation": {
+        "rumiantes": {}
+      },
+      "fieldSources": {
+        "base": "BR-CORTE 2023 Tabla 4.7",
+        "minerales": "INTA EEA Balcarce 2002 — silaje de maíz picado fino, grano pastoso (Ca, P)",
+        "pdr": "INTA EEA Balcarce 2002 — silaje de maíz picado fino, grano pastoso (% de la PB)",
+        "pef": "Factor por tipo físico (ensilaje / pre-secado, picado normal), criterio Mertens 1997 — estimación editable"
+      }
+    },
+    {
+      "id": "silaje_soja",
+      "name": "Silaje de soja",
+      "category": "forraj",
+      "source": "BR-CORTE 2023 T4.7 (+ Anrique 2014 / INTA 2002)",
+      "forRuminants": true,
+      "composition": {
+        "ms": 25.83,
+        "mo": 91.78,
+        "mm": 8.22,
+        "pb": 17.79,
+        "ee": 9.45,
+        "cnf": 15.43,
+        "fdn": 49.11,
+        "fda": 35.69,
+        "lig": 8.91,
+        "pida": 1.95,
+        "pidn": 3.11,
+        "pdr_pb": 74,
+        "pef": 0.85
+      },
+      "energy": {
+        "ndt": 62.8,
+        "ndt2": 65.1,
+        "ed_rum_mcal_kg": 2.94,
+        "em_rum_mcal_kg": 2.48
+      },
+      "minerals": {
+        "ca_total": 1.05,
+        "p_total": 0.31,
+        "mg": null,
+        "na": null,
+        "k": null,
+        "s": null,
+        "cl": null
+      },
+      "aminoAcids": {},
+      "fattyAcids": {},
+      "recommendation": {
+        "rumiantes": {}
+      },
+      "fieldSources": {
+        "base": "BR-CORTE 2023 Tabla 4.7",
+        "pef": "Factor por tipo físico (ensilaje / pre-secado, picado normal), criterio Mertens 1997 — estimación editable"
+      },
+      "estimatedFields": [
+        "pdr_pb",
+        "ca_total",
+        "p_total"
+      ],
+      "auditNote": "Valores completados o corregidos con tablas internacionales (NRC / NASEM / FEDNA / INRA). Editables manualmente."
+    },
+    {
+      "id": "silaje_sorgo",
+      "name": "Silaje de sorgo",
+      "category": "forraj",
+      "source": "BR-CORTE 2023 T4.7 (+ Anrique 2014 / INTA 2002)",
+      "forRuminants": true,
+      "composition": {
+        "ms": 29.76,
+        "mo": 93.59,
+        "mm": 6.41,
+        "pb": 6.45,
+        "ee": 2.53,
+        "cnf": 26.02,
+        "fdn": 58.59,
+        "fda": 31.27,
+        "lig": 5.1,
+        "pida": 0.93,
+        "pidn": 2.37,
+        "pdr_pb": 70,
+        "pef": 0.85
+      },
+      "energy": {
+        "ndt": 59.2,
+        "ndt2": 61.2,
+        "ed_rum_mcal_kg": 2.62,
+        "em_rum_mcal_kg": 2.18
+      },
+      "minerals": {
+        "ca_total": 0.3,
+        "p_total": 0.1,
+        "mg": null,
+        "na": null,
+        "k": null,
+        "s": null,
+        "cl": null
+      },
+      "aminoAcids": {},
+      "fattyAcids": {},
+      "recommendation": {
+        "rumiantes": {}
+      },
+      "fieldSources": {
+        "base": "BR-CORTE 2023 Tabla 4.7",
+        "minerales": "INTA EEA Balcarce 2002 — silaje de sorgo granífero (Ca, P)",
+        "pdr": "INTA EEA Balcarce 2002 — silaje de sorgo granífero (% de la PB)",
+        "pef": "Factor por tipo físico (ensilaje / pre-secado, picado normal), criterio Mertens 1997 — estimación editable"
+      }
+    },
+    {
+      "id": "presecado_tifton85",
+      "name": "Pre-secado (henolaje) de Tifton 85",
+      "category": "forraj",
+      "source": "BR-CORTE 2023 T4.7 (+ Anrique 2014 / INTA 2002)",
+      "forRuminants": true,
+      "composition": {
+        "ms": 47.76,
+        "mo": 91.12,
+        "mm": 8.88,
+        "pb": 16.62,
+        "ee": 2.41,
+        "cnf": 10.6,
+        "fdn": 61.49,
+        "fda": 32,
+        "lig": 4.76,
+        "pida": 1.14,
+        "pidn": 5.53,
+        "pdr_pb": 65,
+        "pef": 0.85
+      },
+      "energy": {
+        "ndt": 55.4,
+        "ndt2": 57.8,
+        "ed_rum_mcal_kg": 2.61,
+        "em_rum_mcal_kg": 2.17
+      },
+      "minerals": {
+        "ca_total": 0.43,
+        "p_total": 0.25,
+        "mg": null,
+        "na": null,
+        "k": null,
+        "s": null,
+        "cl": null
+      },
+      "aminoAcids": {},
+      "fattyAcids": {},
+      "recommendation": {
+        "rumiantes": {}
+      },
+      "fieldSources": {
+        "base": "BR-CORTE 2023 Tabla 4.7",
+        "pef": "Factor por tipo físico (ensilaje / pre-secado, picado normal), criterio Mertens 1997 — estimación editable"
+      },
+      "estimatedFields": [
+        "pdr_pb",
+        "ca_total",
+        "p_total"
+      ],
+      "auditNote": "Valores completados o corregidos con tablas internacionales (NRC / NASEM / FEDNA / INRA). Editables manualmente."
+    },
+    {
+      "id": "avena_grano_rum",
+      "name": "Avena grano (rumiantes)",
+      "category": "energetico",
+      "source": "BR-CORTE 2023 T4.8 (+ Anrique 2014 / INTA 2002)",
+      "forRuminants": true,
+      "composition": {
+        "ms": 90.44,
+        "mo": 93.59,
+        "mm": 6.41,
+        "pb": 14.06,
+        "ee": 3.82,
+        "cnf": 48.09,
+        "fdn": 27.62,
+        "fda": 22.92,
+        "lig": 3.51,
+        "pida": 0.14,
+        "pidn": 1.57,
+        "pdr_pb": 55,
+        "pef": 0.4
+      },
+      "energy": {
+        "ndt": 72.2,
+        "ndt2": 80.4,
+        "ed_rum_mcal_kg": 3.53,
+        "em_rum_mcal_kg": 3.04
+      },
+      "minerals": {
+        "ca_total": 0.09,
+        "p_total": 0.25,
+        "mg": 0.22,
+        "na": null,
+        "k": null,
+        "s": null,
+        "cl": null
+      },
+      "aminoAcids": {},
+      "fattyAcids": {},
+      "recommendation": {
+        "rumiantes": {}
+      },
+      "fieldSources": {
+        "base": "BR-CORTE 2023 Tabla 4.8",
+        "minerales": "Anrique et al. 2014 (Chile) — \"Avena rubia, grano de\" (Ca, P, Mg)",
+        "pdr": "INTA EEA Balcarce 2002 — grano de avena (% de la PB)",
+        "pef": "Factor por tipo físico (concentrado / subproducto fino), criterio Mertens 1997 — estimación editable"
+      }
+    },
+    {
+      "id": "cascara_soja_rum",
+      "name": "Cáscara de soja (rumiantes)",
+      "category": "energetico",
+      "source": "BR-CORTE 2023 T4.8 (+ Anrique 2014 / INTA 2002)",
+      "forRuminants": true,
+      "composition": {
+        "ms": 90.3,
+        "mo": 94.18,
+        "mm": 5.82,
+        "pb": 12.73,
+        "ee": 2.2,
+        "cnf": 15.88,
+        "fdn": 63.37,
+        "fda": 49.15,
+        "lig": 3.64,
+        "pida": 2.29,
+        "pidn": 5.61,
+        "pdr_pb": 55,
+        "pef": 0.4
+      },
+      "energy": {
+        "ndt": 69.5,
+        "ndt2": 74.8,
+        "ed_rum_mcal_kg": 3.27,
+        "em_rum_mcal_kg": 2.79
+      },
+      "minerals": {
+        "ca_total": 0.62,
+        "p_total": 0.14,
+        "mg": 0.22,
+        "na": null,
+        "k": null,
+        "s": null,
+        "cl": null
+      },
+      "aminoAcids": {},
+      "fattyAcids": {},
+      "recommendation": {
+        "rumiantes": {}
+      },
+      "fieldSources": {
+        "base": "BR-CORTE 2023 Tabla 4.8",
+        "minerales": "Anrique et al. 2014 (Chile) — \"Soya, cáscara de\" (Ca, P, Mg)",
+        "pef": "Factor por tipo físico (concentrado / subproducto fino), criterio Mertens 1997 — estimación editable"
+      },
+      "estimatedFields": [
+        "pdr_pb"
+      ],
+      "auditNote": "Valores completados o corregidos con tablas internacionales (NRC / NASEM / FEDNA / INRA). Editables manualmente."
+    },
+    {
+      "id": "salvado_arroz_rum",
+      "name": "Salvado / harinilla de arroz (rumiantes)",
+      "category": "energetico",
+      "source": "BR-CORTE 2023 T4.8 (+ Anrique 2014 / INTA 2002)",
+      "forRuminants": true,
+      "composition": {
+        "ms": 89.03,
+        "mo": 89.17,
+        "mm": 10.83,
+        "pb": 13.22,
+        "ee": 16.32,
+        "cnf": 39.02,
+        "fdn": 20.6,
+        "fda": 11.88,
+        "lig": 4.49,
+        "pida": 0.55,
+        "pidn": 1.81,
+        "pdr_pb": 75,
+        "pef": 0.4
+      },
+      "energy": {
+        "ndt": 83.7,
+        "ndt2": 81,
+        "ed_rum_mcal_kg": 3.54,
+        "em_rum_mcal_kg": 3.04
+      },
+      "minerals": {
+        "ca_total": 0.06,
+        "p_total": 1.7,
+        "mg": 0.58,
+        "na": null,
+        "k": null,
+        "s": null,
+        "cl": null
+      },
+      "aminoAcids": {},
+      "fattyAcids": {},
+      "recommendation": {
+        "rumiantes": {}
+      },
+      "fieldSources": {
+        "base": "BR-CORTE 2023 Tabla 4.8",
+        "minerales": "Anrique et al. 2014 (Chile) — \"Arroz, harinilla de\" (Ca, P, Mg)",
+        "pdr": "INTA EEA Balcarce 2002 — afrecho de arroz (% de la PB)",
+        "pef": "Factor por tipo físico (concentrado / subproducto fino), criterio Mertens 1997 — estimación editable"
+      }
+    },
+    {
+      "id": "afrechillo_trigo_rum",
+      "name": "Afrechillo de trigo (rumiantes)",
+      "category": "energetico",
+      "source": "BR-CORTE 2023 T4.8 (+ Anrique 2014 / INTA 2002)",
+      "forRuminants": true,
+      "composition": {
+        "ms": 87.97,
+        "mo": 93.32,
+        "mm": 6.68,
+        "pb": 17.13,
+        "ee": 3.51,
+        "cnf": 33.07,
+        "fdn": 39.61,
+        "fda": 13.19,
+        "lig": 3.8,
+        "pida": 0.94,
+        "pidn": 0.28,
+        "pdr_pb": 80,
+        "pef": 0.4
+      },
+      "energy": {
+        "ndt": 68.5,
+        "ndt2": 71.2,
+        "ed_rum_mcal_kg": 3.2,
+        "em_rum_mcal_kg": 2.72
+      },
+      "minerals": {
+        "ca_total": 0.14,
+        "p_total": 0.83,
+        "mg": 0.61,
+        "na": null,
+        "k": null,
+        "s": null,
+        "cl": null
+      },
+      "aminoAcids": {},
+      "fattyAcids": {},
+      "recommendation": {
+        "rumiantes": {}
+      },
+      "fieldSources": {
+        "base": "BR-CORTE 2023 Tabla 4.8",
+        "minerales": "Anrique et al. 2014 (Chile) — \"Trigo, afrechillo de\" (Ca, P, Mg)",
+        "pdr": "INTA EEA Balcarce 2002 — afrechillo de trigo (pellet) (% de la PB)",
+        "pef": "Factor por tipo físico (concentrado / subproducto fino), criterio Mertens 1997 — estimación editable"
+      }
+    },
+    {
+      "id": "mijo_grano_rum",
+      "name": "Mijo grano (rumiantes)",
+      "category": "energetico",
+      "source": "BR-CORTE 2023 T4.8 (+ Anrique 2014 / INTA 2002)",
+      "forRuminants": true,
+      "composition": {
+        "ms": 88.95,
+        "mo": 94.19,
+        "mm": 5.81,
+        "pb": 13.35,
+        "ee": 4.49,
+        "cnf": 53.95,
+        "fdn": 22.4,
+        "fda": 7.21,
+        "lig": 1.41,
+        "pida": 1.4,
+        "pidn": 2.41,
+        "pdr_pb": 48,
+        "pef": 0.4
+      },
+      "energy": {
+        "ndt": 77.7,
+        "ndt2": 82.9,
+        "ed_rum_mcal_kg": 3.63,
+        "em_rum_mcal_kg": 3.13
+      },
+      "minerals": {
+        "ca_total": 0.05,
+        "p_total": 0.31,
+        "mg": null,
+        "na": null,
+        "k": null,
+        "s": null,
+        "cl": null
+      },
+      "aminoAcids": {},
+      "fattyAcids": {},
+      "recommendation": {
+        "rumiantes": {}
+      },
+      "fieldSources": {
+        "base": "BR-CORTE 2023 Tabla 4.8",
+        "pef": "Factor por tipo físico (concentrado / subproducto fino), criterio Mertens 1997 — estimación editable"
+      },
+      "estimatedFields": [
+        "pdr_pb",
+        "ca_total",
+        "p_total"
+      ],
+      "auditNote": "Valores completados o corregidos con tablas internacionales (NRC / NASEM / FEDNA / INRA). Editables manualmente."
+    },
+    {
+      "id": "maiz_grano_rum",
+      "name": "Maíz grano (rumiantes)",
+      "category": "energetico",
+      "source": "BR-CORTE 2023 T4.8 (+ Anrique 2014 / INTA 2002)",
+      "forRuminants": true,
+      "composition": {
+        "ms": 87.91,
+        "mo": 97.54,
+        "mm": 2.46,
+        "pb": 9.05,
+        "ee": 4.02,
+        "cnf": 72.48,
+        "fdn": 11.99,
+        "fda": 4,
+        "lig": 1.18,
+        "pida": 0.18,
+        "pidn": 1.39,
+        "pdr_pb": 60,
+        "pef": 0.4
+      },
+      "energy": {
+        "ndt": 83.8,
+        "ndt2": 86.6,
+        "ed_rum_mcal_kg": 3.73,
+        "em_rum_mcal_kg": 3.22
+      },
+      "minerals": {
+        "ca_total": 0.03,
+        "p_total": 0.27,
+        "mg": 0.15,
+        "na": null,
+        "k": null,
+        "s": null,
+        "cl": null
+      },
+      "aminoAcids": {},
+      "fattyAcids": {},
+      "recommendation": {
+        "rumiantes": {}
+      },
+      "fieldSources": {
+        "base": "BR-CORTE 2023 Tabla 4.8",
+        "minerales": "Anrique et al. 2014 (Chile) — \"Maíz, Grano de\" (Ca, P, Mg)",
+        "pdr": "INTA EEA Balcarce 2002 — grano de maíz (% de la PB)",
+        "pef": "Factor por tipo físico (concentrado / subproducto fino), criterio Mertens 1997 — estimación editable"
+      }
+    },
+    {
+      "id": "sorgo_grano_rum",
+      "name": "Sorgo grano (rumiantes)",
+      "category": "energetico",
+      "source": "BR-CORTE 2023 T4.8 (+ Anrique 2014 / INTA 2002)",
+      "forRuminants": true,
+      "composition": {
+        "ms": 88.12,
+        "mo": 97.87,
+        "mm": 2.13,
+        "pb": 9.67,
+        "ee": 2.94,
+        "cnf": 73.9,
+        "fdn": 11.36,
+        "fda": 6.07,
+        "lig": 1.8,
+        "pida": 0.05,
+        "pidn": 0.87,
+        "pdr_pb": 40,
+        "pef": 0.4
+      },
+      "energy": {
+        "ndt": 82.8,
+        "ndt2": 86,
+        "ed_rum_mcal_kg": 3.71,
+        "em_rum_mcal_kg": 3.21
+      },
+      "minerals": {
+        "ca_total": 0.05,
+        "p_total": 0.24,
+        "mg": 0.2,
+        "na": null,
+        "k": null,
+        "s": null,
+        "cl": null
+      },
+      "aminoAcids": {},
+      "fattyAcids": {},
+      "recommendation": {
+        "rumiantes": {}
+      },
+      "fieldSources": {
+        "base": "BR-CORTE 2023 Tabla 4.8",
+        "minerales": "Anrique et al. 2014 (Chile) — \"Sorgo, grano de\" (Ca, P, Mg)",
+        "pdr": "INTA EEA Balcarce 2002 — grano de sorgo (% de la PB)",
+        "pef": "Factor por tipo físico (concentrado / subproducto fino), criterio Mertens 1997 — estimación editable"
+      }
+    },
+    {
+      "id": "pulpa_citrica_rum",
+      "name": "Pulpa cítrica (rumiantes)",
+      "category": "energetico",
+      "source": "BR-CORTE 2023 T4.8 (+ Anrique 2014 / INTA 2002)",
+      "forRuminants": true,
+      "composition": {
+        "ms": 88.45,
+        "mo": 91.72,
+        "mm": 8.28,
+        "pb": 6.93,
+        "ee": 3.11,
+        "cnf": 60.36,
+        "fdn": 21.32,
+        "fda": 20.76,
+        "lig": 1.84,
+        "pida": 0.08,
+        "pidn": 2.72,
+        "pdr_pb": 62,
+        "pef": 0.4
+      },
+      "energy": {
+        "ndt": 76.1,
+        "ndt2": 78,
+        "ed_rum_mcal_kg": 3.33,
+        "em_rum_mcal_kg": 2.84
+      },
+      "minerals": {
+        "ca_total": 0.1,
+        "p_total": 0.14,
+        "mg": null,
+        "na": null,
+        "k": null,
+        "s": null,
+        "cl": null
+      },
+      "aminoAcids": {},
+      "fattyAcids": {},
+      "recommendation": {
+        "rumiantes": {}
+      },
+      "fieldSources": {
+        "base": "BR-CORTE 2023 Tabla 4.8",
+        "minerales": "Anrique et al. 2014 (Chile) — \"Citricos, pulpa de\" (Ca, P, Mg)",
+        "pef": "Factor por tipo físico (concentrado / subproducto fino), criterio Mertens 1997 — estimación editable"
+      },
+      "estimatedFields": [
+        "pdr_pb"
+      ],
+      "auditNote": "Valores completados o corregidos con tablas internacionales (NRC / NASEM / FEDNA / INRA). Editables manualmente."
+    },
+    {
+      "id": "mandioca_raspa_rum",
+      "name": "Raspa de mandioca (rumiantes)",
+      "category": "energetico",
+      "source": "BR-CORTE 2023 T4.8 (+ Anrique 2014 / INTA 2002)",
+      "forRuminants": true,
+      "composition": {
+        "ms": 87.66,
+        "mo": 95.83,
+        "mm": 4.17,
+        "pb": 2.8,
+        "ee": 0.45,
+        "cnf": 78.97,
+        "fdn": 13.61,
+        "fda": 7.19,
+        "lig": 1.64,
+        "pida": 0.47,
+        "pidn": 0.64,
+        "pdr_pb": 62,
+        "pef": 0.4
+      },
+      "energy": {
+        "ndt": 79.7,
+        "ndt2": 81.6,
+        "ed_rum_mcal_kg": 3.44,
+        "em_rum_mcal_kg": 2.95
+      },
+      "minerals": {
+        "ca_total": 0.18,
+        "p_total": 0.1,
+        "mg": null,
+        "na": null,
+        "k": null,
+        "s": null,
+        "cl": null
+      },
+      "aminoAcids": {},
+      "fattyAcids": {},
+      "recommendation": {
+        "rumiantes": {}
+      },
+      "fieldSources": {
+        "base": "BR-CORTE 2023 Tabla 4.8",
+        "pef": "Factor por tipo físico (concentrado / subproducto fino), criterio Mertens 1997 — estimación editable"
+      },
+      "estimatedFields": [
+        "pdr_pb",
+        "ca_total",
+        "p_total"
+      ],
+      "auditNote": "Valores completados o corregidos con tablas internacionales (NRC / NASEM / FEDNA / INRA). Editables manualmente."
+    },
+    {
+      "id": "semilla_algodon_rum",
+      "name": "Semilla de algodón (rumiantes)",
+      "category": "proteico_veg",
+      "source": "BR-CORTE 2023 T4.9 (+ Anrique 2014 / INTA 2002)",
+      "forRuminants": true,
+      "composition": {
+        "ms": 90.76,
+        "mo": 95.78,
+        "mm": 4.22,
+        "pb": 22.99,
+        "ee": 19.32,
+        "cnf": 7.71,
+        "fdn": 45.76,
+        "fda": 35.24,
+        "lig": 7.39,
+        "pida": 2.06,
+        "pidn": 3.33,
+        "pdr_pb": 75,
+        "pef": 1
+      },
+      "energy": {
+        "ndt": 84.9,
+        "ndt2": 87,
+        "ed_rum_mcal_kg": 3.92,
+        "em_rum_mcal_kg": 3.4
+      },
+      "minerals": {
+        "ca_total": 2.8,
+        "p_total": 0.61,
+        "mg": 0.48,
+        "na": null,
+        "k": null,
+        "s": null,
+        "cl": null
+      },
+      "aminoAcids": {},
+      "fattyAcids": {},
+      "recommendation": {
+        "rumiantes": {
+          "max": 15
+        }
+      },
+      "fieldSources": {
+        "base": "BR-CORTE 2023 Tabla 4.9",
+        "minerales": "Anrique et al. 2014 (Chile) — \"Algodón, semilla de\" (Ca, P, Mg)",
+        "pdr": "INTA EEA Balcarce 2002 — semilla de algodón (% de la PB)",
+        "pef": "Factor por tipo físico (semilla entera (fibra larga)), criterio Mertens 1997 — estimación editable"
+      }
+    },
+    {
+      "id": "harina_algodon38_rum",
+      "name": "Harina de algodón 38 % (rumiantes)",
+      "category": "proteico_veg",
+      "source": "BR-CORTE 2023 T4.9 (+ Anrique 2014 / INTA 2002)",
+      "forRuminants": true,
+      "composition": {
+        "ms": 89.92,
+        "mo": 91.07,
+        "mm": 8.93,
+        "pb": 39.63,
+        "ee": 1.43,
+        "cnf": 20.55,
+        "fdn": 29.46,
+        "fda": 22.94,
+        "lig": 3.66,
+        "pida": 1.05,
+        "pidn": 3.38,
+        "pdr_pb": 57,
+        "pef": 0.4
+      },
+      "energy": {
+        "ndt": 67,
+        "ndt2": 66.7,
+        "ed_rum_mcal_kg": 3.29,
+        "em_rum_mcal_kg": 2.81
+      },
+      "minerals": {
+        "ca_total": 0.23,
+        "p_total": 1.32,
+        "mg": 0.4,
+        "na": null,
+        "k": null,
+        "s": null,
+        "cl": null
+      },
+      "aminoAcids": {},
+      "fattyAcids": {},
+      "recommendation": {
+        "rumiantes": {}
+      },
+      "fieldSources": {
+        "base": "BR-CORTE 2023 Tabla 4.9",
+        "minerales": "Anrique et al. 2014 (Chile) — \"Algodón, afrecho de\" (Ca, P, Mg)",
+        "pef": "Factor por tipo físico (concentrado / subproducto fino), criterio Mertens 1997 — estimación editable"
+      },
+      "estimatedFields": [
+        "pdr_pb"
+      ],
+      "auditNote": "Valores completados o corregidos con tablas internacionales (NRC / NASEM / FEDNA / INRA). Editables manualmente."
+    },
+    {
+      "id": "torta_algodon_rum",
+      "name": "Torta/expeller de algodón (rumiantes)",
+      "category": "proteico_veg",
+      "source": "BR-CORTE 2023 T4.9 (+ Anrique 2014 / INTA 2002)",
+      "forRuminants": true,
+      "composition": {
+        "ms": 90.68,
+        "mo": 95.14,
+        "mm": 4.86,
+        "pb": 29.74,
+        "ee": 9.43,
+        "cnf": 10.05,
+        "fdn": 45.92,
+        "fda": 34.92,
+        "lig": 9.68,
+        "pida": 1.67,
+        "pidn": 5.73,
+        "pdr_pb": 63,
+        "pef": 0.4
+      },
+      "energy": {
+        "ndt": 71.04,
+        "ndt2": 84.73,
+        "ed_rum_mcal_kg": 3.91,
+        "em_rum_mcal_kg": 3.39
+      },
+      "minerals": {
+        "ca_total": 0.4,
+        "p_total": 1.2,
+        "mg": null,
+        "na": null,
+        "k": null,
+        "s": null,
+        "cl": null
+      },
+      "aminoAcids": {},
+      "fattyAcids": {},
+      "recommendation": {
+        "rumiantes": {}
+      },
+      "fieldSources": {
+        "base": "BR-CORTE 2023 Tabla 4.9",
+        "minerales": "INTA EEA Balcarce 2002 — expeller de algodón (Ca, P)",
+        "pdr": "INTA EEA Balcarce 2002 — expeller de algodón (% de la PB)",
+        "pef": "Factor por tipo físico (concentrado / subproducto fino), criterio Mertens 1997 — estimación editable"
+      }
+    },
+    {
+      "id": "harina_girasol_rum",
+      "name": "Harina de girasol (rumiantes)",
+      "category": "proteico_veg",
+      "source": "BR-CORTE 2023 T4.9 (+ Anrique 2014 / INTA 2002)",
+      "forRuminants": true,
+      "composition": {
+        "ms": 91.06,
+        "mo": 93,
+        "mm": 7,
+        "pb": 31.81,
+        "ee": 1.94,
+        "cnf": 10.76,
+        "fdn": 48.49,
+        "fda": 34.64,
+        "lig": 5.4,
+        "pida": 0.91,
+        "pidn": 4.22,
+        "pdr_pb": 75,
+        "pef": 0.4
+      },
+      "energy": {
+        "ndt": 67.5,
+        "ndt2": 66.5,
+        "ed_rum_mcal_kg": 3.18,
+        "em_rum_mcal_kg": 2.7
+      },
+      "minerals": {
+        "ca_total": 0.413,
+        "p_total": 1.3255,
+        "mg": null,
+        "na": null,
+        "k": null,
+        "s": null,
+        "cl": null
+      },
+      "aminoAcids": {},
+      "fattyAcids": {},
+      "recommendation": {
+        "rumiantes": {}
+      },
+      "fieldSources": {
+        "base": "BR-CORTE 2023 Tabla 4.9",
+        "minerales": "Anrique et al. 2014 (Chile) — \"Maravilla con cáscara, afrecho de (> 40% FDN)\" (Ca, P, Mg)",
+        "pdr": "INTA EEA Balcarce 2002 — pellets de girasol (% de la PB)",
+        "pef": "Factor por tipo físico (concentrado / subproducto fino), criterio Mertens 1997 — estimación editable"
+      }
+    },
+    {
+      "id": "gluten21_rum",
+      "name": "Gluten feed de maíz 21 % (rumiantes)",
+      "category": "proteico_veg",
+      "source": "BR-CORTE 2023 T4.9 (+ Anrique 2014 / INTA 2002)",
+      "forRuminants": true,
+      "composition": {
+        "ms": 88.77,
+        "mo": 92.2,
+        "mm": 7.8,
+        "pb": 23.93,
+        "ee": 2.78,
+        "cnf": 29.79,
+        "fdn": 35.7,
+        "fda": 10.68,
+        "lig": 1.19,
+        "pida": 0.25,
+        "pidn": 3.09,
+        "pdr_pb": 75,
+        "pef": 0.4
+      },
+      "energy": {
+        "ndt": 70.2,
+        "ndt2": 77.3,
+        "ed_rum_mcal_kg": 3.52,
+        "em_rum_mcal_kg": 3.03
+      },
+      "minerals": {
+        "ca_total": 0.16,
+        "p_total": 1.16,
+        "mg": 0.5,
+        "na": null,
+        "k": null,
+        "s": null,
+        "cl": null
+      },
+      "aminoAcids": {},
+      "fattyAcids": {},
+      "recommendation": {
+        "rumiantes": {}
+      },
+      "fieldSources": {
+        "base": "BR-CORTE 2023 Tabla 4.9",
+        "minerales": "Anrique et al. 2014 (Chile) — \"Maíz, gluten feed\" (Ca, P, Mg)",
+        "pdr": "INTA EEA Balcarce 2002 — gluten feed (% de la PB)",
+        "pef": "Factor por tipo físico (concentrado / subproducto fino), criterio Mertens 1997 — estimación editable"
+      }
+    },
+    {
+      "id": "glutenose60_rum",
+      "name": "Gluten meal de maíz 60 % (rumiantes)",
+      "category": "proteico_veg",
+      "source": "BR-CORTE 2023 T4.9 (+ Anrique 2014 / INTA 2002)",
+      "forRuminants": true,
+      "composition": {
+        "ms": 90.57,
+        "mo": 96.81,
+        "mm": 3.19,
+        "pb": 63.9,
+        "ee": 2.73,
+        "cnf": 23.93,
+        "fdn": 6.25,
+        "fda": 3.75,
+        "lig": 0.26,
+        "pida": 2.13,
+        "pidn": 4.48,
+        "pdr_pb": 45,
+        "pef": 0.4
+      },
+      "energy": {
+        "ndt": 85.75,
+        "ndt2": 84.84,
+        "ed_rum_mcal_kg": 4.38,
+        "em_rum_mcal_kg": 3.84
+      },
+      "minerals": {
+        "ca_total": 1.5,
+        "p_total": 0.48,
+        "mg": 0.04,
+        "na": null,
+        "k": null,
+        "s": null,
+        "cl": null
+      },
+      "aminoAcids": {},
+      "fattyAcids": {},
+      "recommendation": {
+        "rumiantes": {}
+      },
+      "fieldSources": {
+        "base": "BR-CORTE 2023 Tabla 4.9",
+        "minerales": "Anrique et al. 2014 (Chile) — \"Maíz, gluten meal\" (Ca, P, Mg)",
+        "pdr": "INTA EEA Balcarce 2002 — gluten meal (% de la PB)",
+        "pef": "Factor por tipo físico (concentrado / subproducto fino), criterio Mertens 1997 — estimación editable"
+      }
+    },
+    {
+      "id": "harina_mani_rum",
+      "name": "Harina de maní (rumiantes)",
+      "category": "proteico_veg",
+      "source": "BR-CORTE 2023 T4.9 (+ Anrique 2014 / INTA 2002)",
+      "forRuminants": true,
+      "composition": {
+        "ms": 89.23,
+        "mo": 92.47,
+        "mm": 7.53,
+        "pb": 58.38,
+        "ee": 0.4,
+        "cnf": 11.5,
+        "fdn": 22.19,
+        "fda": 10.96,
+        "lig": 2.22,
+        "pida": 1.12,
+        "pidn": 3.13,
+        "pdr_pb": 70,
+        "pef": 0.4
+      },
+      "energy": {
+        "ndt": 74,
+        "ndt2": 77.8,
+        "ed_rum_mcal_kg": 3.45,
+        "em_rum_mcal_kg": 2.96
+      },
+      "minerals": {
+        "ca_total": 0.1,
+        "p_total": 0.59,
+        "mg": 0.34,
+        "na": null,
+        "k": null,
+        "s": null,
+        "cl": null
+      },
+      "aminoAcids": {},
+      "fattyAcids": {},
+      "recommendation": {
+        "rumiantes": {}
+      },
+      "fieldSources": {
+        "base": "BR-CORTE 2023 Tabla 4.9",
+        "minerales": "Anrique et al. 2014 (Chile) — \"Maní, afrecho de, extracción por solvente\" (Ca, P, Mg)",
+        "pef": "Factor por tipo físico (concentrado / subproducto fino), criterio Mertens 1997 — estimación editable"
+      },
+      "estimatedFields": [
+        "pdr_pb"
+      ],
+      "auditNote": "Valores completados o corregidos con tablas internacionales (NRC / NASEM / FEDNA / INRA). Editables manualmente."
+    },
+    {
+      "id": "harina_soja_rum",
+      "name": "Harina de soja (rumiantes)",
+      "category": "proteico_veg",
+      "source": "BR-CORTE 2023 T4.9 (+ Anrique 2014 / INTA 2002)",
+      "forRuminants": true,
+      "composition": {
+        "ms": 88.57,
+        "mo": 92.89,
+        "mm": 7.11,
+        "pb": 48.71,
+        "ee": 1.86,
+        "cnf": 28.86,
+        "fdn": 13.46,
+        "fda": 9.47,
+        "lig": 1.62,
+        "pida": 0.39,
+        "pidn": 2.78,
+        "pdr_pb": 72,
+        "pef": 0.4
+      },
+      "energy": {
+        "ndt": 76.86,
+        "ndt2": 79.25,
+        "ed_rum_mcal_kg": 3.94,
+        "em_rum_mcal_kg": 3.42
+      },
+      "minerals": {
+        "ca_total": 0.46,
+        "p_total": 0.94,
+        "mg": 0.63,
+        "na": null,
+        "k": null,
+        "s": null,
+        "cl": null
+      },
+      "aminoAcids": {},
+      "fattyAcids": {},
+      "recommendation": {
+        "rumiantes": {}
+      },
+      "fieldSources": {
+        "base": "BR-CORTE 2023 Tabla 4.9",
+        "minerales": "Anrique et al. 2014 (Chile) — \"Soya, afrecho de\" (Ca, P, Mg)",
+        "pdr": "INTA EEA Balcarce 2002 — pellets de soja (% de la PB)",
+        "pef": "Factor por tipo físico (concentrado / subproducto fino), criterio Mertens 1997 — estimación editable"
+      }
+    },
+    {
+      "id": "soja_grano_rum",
+      "name": "Soja grano entero (rumiantes)",
+      "category": "proteico_veg",
+      "source": "BR-CORTE 2023 T4.9 (+ Anrique 2014 / INTA 2002)",
+      "forRuminants": true,
+      "composition": {
+        "ms": 90.88,
+        "mo": 93.71,
+        "mm": 6.29,
+        "pb": 38.46,
+        "ee": 19.05,
+        "cnf": 20.78,
+        "fdn": 15.42,
+        "fda": 12.12,
+        "lig": 2.29,
+        "pida": 2.67,
+        "pidn": 6.51,
+        "pdr_pb": 68,
+        "pef": 0.4
+      },
+      "energy": {
+        "ndt": 94.99,
+        "ndt2": 96.47,
+        "ed_rum_mcal_kg": 4.51,
+        "em_rum_mcal_kg": 3.97
+      },
+      "minerals": {
+        "ca_total": 0.25,
+        "p_total": 0.59,
+        "mg": 0.23,
+        "na": null,
+        "k": null,
+        "s": null,
+        "cl": null
+      },
+      "aminoAcids": {},
+      "fattyAcids": {},
+      "recommendation": {
+        "rumiantes": {
+          "max": 15
+        }
+      },
+      "fieldSources": {
+        "base": "BR-CORTE 2023 Tabla 4.9",
+        "minerales": "Anrique et al. 2014 (Chile) — \"Soya, grano entero de (poroto tratado con calor)\" (Ca, P, Mg)",
+        "pef": "Factor por tipo físico (concentrado / subproducto fino), criterio Mertens 1997 — estimación editable"
+      },
+      "estimatedFields": [
+        "pdr_pb"
+      ],
+      "auditNote": "Valores completados o corregidos con tablas internacionales (NRC / NASEM / FEDNA / INRA). Editables manualmente."
+    },
+    {
+      "id": "rum_carbonato_calcio",
+      "name": "Carbonato de calcio (rumiantes)",
+      "category": "mineral",
+      "source": "Anrique et al. 2014 Cuadro 15",
+      "forRuminants": true,
+      "composition": {
+        "ms": 98.7,
+        "pb": 0,
+        "ee": 0,
+        "fdn": 0,
+        "fda": 0,
+        "pdr_pb": 0,
+        "pef": 0
+      },
+      "energy": {
+        "ndt": 0,
+        "ndt2": 0,
+        "ed_rum_mcal_kg": 0,
+        "em_rum_mcal_kg": 0
+      },
+      "minerals": {
+        "ca_total": 35.39,
+        "p_total": 0.04,
+        "mg": 12.22,
+        "k": 0.03,
+        "na": 0.23,
+        "cl": 0,
+        "s": 0
+      },
+      "aminoAcids": {},
+      "fattyAcids": {},
+      "recommendation": {
+        "rumiantes": {
+          "max": 3
+        }
+      },
+      "fieldSources": {
+        "base": "Anrique et al. 2014 Cuadro 15 — \"Carbonato de calcio\" (promedio); ceros estructurales para PB/energía/fibra"
+      },
+      "note": "Anrique informa Mg 12,22 % (carbonato dolomítico en el mercado chileno). Los ceros de PB, energía y fibra son estructurales para un suplemento mineral, no análisis. Editá si tu calcáreo es calcítico."
+    },
+    {
+      "id": "rum_fosfato_dicalcico",
+      "name": "Fosfato dicálcico (rumiantes)",
+      "category": "mineral",
+      "source": "Anrique et al. 2014 Cuadro 15",
+      "forRuminants": true,
+      "composition": {
+        "ms": 97.1,
+        "pb": 0,
+        "ee": 0,
+        "fdn": 0,
+        "fda": 0,
+        "pdr_pb": 0,
+        "pef": 0
+      },
+      "energy": {
+        "ndt": 0,
+        "ndt2": 0,
+        "ed_rum_mcal_kg": 0,
+        "em_rum_mcal_kg": 0
+      },
+      "minerals": {
+        "ca_total": 22.99,
+        "p_total": 17.3,
+        "mg": 0.78,
+        "k": 0.07,
+        "na": 0.05,
+        "cl": 0,
+        "s": 0
+      },
+      "aminoAcids": {},
+      "fattyAcids": {},
+      "recommendation": {
+        "rumiantes": {
+          "max": 3
+        }
+      },
+      "fieldSources": {
+        "base": "Anrique et al. 2014 Cuadro 15 — \"Fosfato dicálcico\" (promedio); ceros estructurales para PB/energía/fibra"
+      },
+      "note": "Los ceros de PB, energía y fibra son estructurales para un suplemento mineral, no análisis."
+    },
+    {
+      "id": "rum_sal_comun",
+      "name": "Sal común — NaCl (rumiantes)",
+      "category": "mineral",
+      "source": "Anrique et al. 2014 Cuadro 15",
+      "forRuminants": true,
+      "composition": {
+        "ms": 100,
+        "pb": 0,
+        "ee": 0,
+        "fdn": 0,
+        "fda": 0,
+        "pdr_pb": 0,
+        "pef": 0
+      },
+      "energy": {
+        "ndt": 0,
+        "ndt2": 0,
+        "ed_rum_mcal_kg": 0,
+        "em_rum_mcal_kg": 0
+      },
+      "minerals": {
+        "ca_total": 0.1,
+        "p_total": 0.01,
+        "mg": 0.02,
+        "k": 0.03,
+        "na": 37.24,
+        "cl": 57.4,
+        "s": 0
+      },
+      "aminoAcids": {},
+      "fattyAcids": {},
+      "recommendation": {
+        "rumiantes": {
+          "max": 1
+        }
+      },
+      "fieldSources": {
+        "base": "Anrique et al. 2014 Cuadro 15 — \"Cloruro de sodio\" (promedio); ceros estructurales para PB/energía/fibra"
+      },
+      "note": "Los ceros de PB, energía y fibra son estructurales para NaCl puro, no análisis."
+    }
+  ]
+}
